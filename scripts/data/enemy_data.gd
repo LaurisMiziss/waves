@@ -13,6 +13,7 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var collision_shape: Shape2D
 @export var collision_shape_pos: Vector2 = Vector2(0.0, -5.0)
 @export var collision_shape_rot: float = 0.0
+@export var attack_spacing: float = 22.0
 
 @export_group("Enemy description")
 # if elite then will modify some stats
@@ -33,6 +34,8 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var first_attack_damage: float = 10.0
 @export var first_attack_range: float = 24.0
 @export var first_attack_cooldown: float = 1.2
+@export var first_attack_requires_vertical_alignment: bool = true
+@export var first_attack_y_tolerance: float = 8.0
 
 @export_group("Second attack")
 @export var has_second_attack: bool
@@ -40,18 +43,24 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var second_attack_damage: float = 10.0
 @export var second_attack_range: float = 24.0
 @export var second_attack_cooldown: float = 1.2
+@export var second_attack_requires_vertical_alignment: bool = true
+@export var second_attack_y_tolerance: float = 8.0
 
 @export_group("Third attack")
 @export var has_third_attack: bool
 @export var third_attack_damage: float = 10.0
 @export var third_attack_range: float = 24.0
 @export var third_attack_cooldown: float = 1.2
+@export var third_attack_requires_vertical_alignment: bool = true
+@export var third_attack_y_tolerance: float = 8.0
 
 @export_group("Fourth attack")
 @export var has_fourth_attack : bool
 @export var fourth_attack_damage: float = 10.0
 @export var fourth_attack_range: float = 24.0
 @export var fourth_attack_cooldown: float = 1.2
+@export var fourth_attack_requires_vertical_alignment: bool = true
+@export var fourth_attack_y_tolerance: float = 8.0
 
 @export_group("Projectile information")
 @export var projectile_speed: float = 0.0

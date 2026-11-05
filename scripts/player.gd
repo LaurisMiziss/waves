@@ -41,16 +41,17 @@ const cs_data : Dictionary = {
 @onready var hitbox : Area2D = $Hitbox
 @onready var cs : CollisionShape2D = $Hitbox/CollisionShape2D
 
-enum Action { NONE, ATTACK, DASH, HURT, DEAD }
+enum Actions { NONE, DASH, ATTACK, HURT, DEAD }
 
-var action: Action = Action.NONE
+var action: Actions = Actions.NONE
 var direction := Vector2.ZERO
 var aim_direction := Vector2.DOWN
 var last_move_direction := Vector2.DOWN
 var action_direction := Vector2.DOWN
 @export var dash_direction := Vector2.ZERO
 
-const SPEED = 60.0
+const SPEED = 160.0
+var current_hp: float = 100.0
 
 
 func _ready() -> void:
@@ -84,32 +85,28 @@ func handle_action_input() -> void:
 		try_attack()
 
 
-func can_attack() -> bool:
-	return action == Action.NONE
-
-
-func can_dash() -> bool:
-	return action == Action.NONE
+func can_make_action() -> bool:
+	return action == Actions.NONE
 
 
 func try_attack() -> void:
-	if not can_attack():
+	if not can_make_action():
 		return
 	
-	action = Action.ATTACK
-	action_direction = aim_direction
+	action = Actions.ATTACK
 
 	var animation_name: StringName = &"Attack_Idle"
 	if direction != Vector2.ZERO:
 		animation_name = &"Attack_Run"
 	
 	update_hitbox(get_attack_facing())
-	play_action_animation(animation_name, action_direction)
+	play_action_animation(animation_name, aim_direction)
 
 
 func get_attack_facing() -> Vector2:
 	if aim_direction.is_zero_approx():
 		return Vector2.DOWN
+		
 	else:
 		return Vector2(
 			round(aim_direction.x),
@@ -126,22 +123,21 @@ func update_hitbox(attack_facing: Vector2) -> void:
 
 
 func try_dash() -> void:
-	if not can_dash():
+	if not can_make_action():
 		return
 
-	action = Action.DASH
+	action = Actions.DASH
 
-	action_direction = last_move_direction
-	play_action_animation(&"Dash", action_direction)
+	play_action_animation(&"Dash", last_move_direction)
 
 
 func update_velocity() -> void:
 	match action:
-		Action.DEAD, Action.HURT:
+		Actions.DEAD, Actions.HURT:
 			velocity = Vector2.ZERO
-		Action.DASH:
+		Actions.DASH:
 			velocity = dash_direction * SPEED * 1.6
-		Action.ATTACK:
+		Actions.ATTACK:
 			velocity = direction * SPEED * 0.6
 		_:
 			velocity = direction * SPEED
@@ -177,8 +173,29 @@ func update_movement_animation() -> void:
 
 
 func finish_action() -> void:
-	if action == Action.ATTACK or action == Action.DASH:
-		action = Action.NONE
+	if action == Actions.ATTACK or action == Actions.DASH:
+		action = Actions.NONE
+
+
+func take_damage(amount: float) -> void:
+	if action == Actions.DEAD or amount <= 0.0:
+		return
+	
+	current_hp = maxf(current_hp - amount, 0.0)
+	
+	if current_hp > 0.0:
+		action = Actions.HURT
+		velocity = Vector2.ZERO
+		#play_action_animation(&"Hurt", last_move_direction)
+		await get_tree().create_timer(0.0).timeout
+		action = Actions.NONE
+
+	#health_changed.emit(current_hp, data.max_hp)
+	print(current_hp)
+	if current_hp <= 0.0:
+		#die()
+		pass
+		#get_tree().quit()
 
 
 func enable_monitoring() -> void:

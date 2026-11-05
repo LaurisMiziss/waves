@@ -319,6 +319,7 @@ sprite_pos = Vector2(0, -7)
 collision_shape = SubResource("CapsuleShape2D_md484")
 collision_shape_pos = Vector2(2, -5)
 collision_shape_rot = 90.0
+attack_spacing = 42.0
 max_hp = 75.0
 move_speed = 50.0
 mana_rps = 0.0

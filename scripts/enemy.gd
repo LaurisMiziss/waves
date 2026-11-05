@@ -15,6 +15,7 @@ enum States { IDLE, CHASE, ATTACK, HURT, DEAD }
 enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 
 @export var data: EnemyData
+@export var walls: TileMapLayer
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -27,6 +28,7 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 var player: CharacterBody2D
 
 var direction: Vector2
+var approach_side: float = -1.0
 var offset: Vector2
 var move_shape: bool = false
 
@@ -37,7 +39,11 @@ var current_mana: float
 
 var attack_set: Dictionary = {}
 var attack_cooldown_left: float = 0.0
+
 var last_basic_attack: int = Attacks.NULL
+var active_attack: Attacks = Attacks.NULL
+var hit_player_this_attack: bool = false
+var hitbox_active: bool = false
 
 @export var att_direction : Vector2 = Vector2.ZERO
 @export var att_speed : float = 0.0
@@ -84,7 +90,9 @@ func _ready() -> void:
 		"damage": data.first_attack_damage,
 		"range": data.first_attack_range,
 		"cooldown": data.first_attack_cooldown,
-		"animation": &"Attack_1"
+		"animation": &"Attack_1",
+		"requires_alignment": data.first_attack_requires_vertical_alignment,
+		"y_tolerance": data.first_attack_y_tolerance
 	}
 	
 	# Second basic attack
@@ -93,7 +101,9 @@ func _ready() -> void:
 			"damage": data.second_attack_damage,
 			"range": data.second_attack_range,
 			"cooldown": data.second_attack_cooldown,
-			"animation": &"Attack_2"
+			"animation": &"Attack_2",
+			"requires_alignment": data.second_attack_requires_vertical_alignment,
+			"y_tolerance": data.second_attack_y_tolerance
 		}
 	
 	# Dash attack
@@ -102,7 +112,9 @@ func _ready() -> void:
 			"damage": data.third_attack_damage,
 			"range": data.third_attack_range,
 			"cooldown": data.third_attack_cooldown,
-			"animation": &"Attack_3"
+			"animation": &"Attack_3",
+			"requires_alignment": data.third_attack_requires_vertical_alignment,
+			"y_tolerance": data.third_attack_y_tolerance
 		}
 	
 	# AoE
@@ -111,14 +123,16 @@ func _ready() -> void:
 			"damage": data.fourth_attack_damage,
 			"range": data.fourth_attack_range,
 			"cooldown": data.fourth_attack_cooldown,
-			"animation": &"Attack_4"
+			"animation": &"Attack_4",
+			"requires_alignment": data.fourth_attack_requires_vertical_alignment,
+			"y_tolerance": data.fourth_attack_y_tolerance
 		}
 	
 	
 func _physics_process(delta: float) -> void:
 	if state == States.DEAD:
 		return
-		
+	
 	attack_cooldown_left = maxf(
 		attack_cooldown_left - delta,
 		0.0
@@ -143,11 +157,12 @@ func update_behaviour() -> void:
 		return
 		
 	offset = player.global_position - global_position
-
+	
 	if attack_cooldown_left > 0.0:
 		state = States.IDLE
 		direction = offset.normalized()
 		return
+		
 	
 	var attack := choose_attack(offset.length())
 	
@@ -163,7 +178,8 @@ func update_behaviour() -> void:
 		return
 
 	if state != States.CHASE or path_timer.is_stopped():
-		nav_agent.target_position = player.global_position
+		approach_side = -1.0 if offset.x >= 0.0 else 1.0
+		update_chase_target()
 		path_timer.start()
 
 	state = States.CHASE
@@ -175,10 +191,15 @@ func choose_attack(distance: float) -> int:
 	var best_range: float = INF
 
 	for attack_id: int in attack_set:
-		var attack_range: float = attack_set[attack_id]["range"]
+		var entry: Dictionary = attack_set[attack_id]
+		var attack_range: float = entry["range"]
+		
 		if distance > attack_range or not validate_anim(attack_id):
 			continue
-
+			
+		if entry["requires_alignment"] and absf(offset.y) > entry["y_tolerance"]:
+			continue
+			
 		var alternate_basic := (
 			data.alternate_with_first_attack
 			and is_equal_approx(attack_range, best_range)
@@ -203,6 +224,9 @@ func is_basic_attack(attack_id: int) -> bool:
 
 
 func perform_attack(attack: Attacks) -> void:
+	hit_player_this_attack = false
+	active_attack = attack
+	
 	var entry: Dictionary = attack_set[attack]
 	
 	attack_cooldown_left = entry["cooldown"]
@@ -231,16 +255,28 @@ func take_damage(amount: float) -> void:
 
 
 func die() -> void:
+	if state == States.DEAD:
+		return
+	
+	cleanup()
+	path_timer.stop()
 	state = States.DEAD
-	animation_player.play(&"Death")
 	velocity = Vector2.ZERO
+	collision_layer = 0
+	set_collision_layer_value(10, true)
+	animation_player.play(&"Death")
 	died.emit(self)
-	#will add timer that delets a corpse after some passed time from scene tree
+	
+
+func delete_corpse(time: float = 10.0) -> void:
+	await get_tree().create_timer(time).timeout
+	call_deferred("queue_free")
 
 
 func update_att_direction() -> void:
-	offset = player.global_position - global_position
-	att_direction = offset.normalized()
+	if is_instance_valid(player):
+		offset = player.global_position - global_position
+		att_direction = offset.normalized()
 
 
 func update_velocity() -> void:
@@ -281,30 +317,49 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		&"Attack_1", &"Attack_2", &"Attack_3", &"Attack_4":
 			cleanup()
 		&"Hurt":
-			state = States.IDLE
+			if state == States.HURT:
+				state = States.IDLE
+		&"Death":
+			if state == States.DEAD:
+				delete_corpse(3.0)
 
 
 func enable_monitoring() -> void:
-	hitbox.monitoring = true
+	if state != States.ATTACK or active_attack == Attacks.NULL:
+		return
+	
+	hitbox_active = true
+	hitbox.set_deferred("monitoring", true)
 
 
 func disable_monitoring() -> void:
-	hitbox.monitoring = false
+	hitbox_active = false
+	hitbox.set_deferred("monitoring", false)
 
 
-func _on_hitbox_body_entered(body: CharacterBody2D) -> void:
-	print(body)
-	#if body.has_method("take_damage"):
-		#body.take_damage(2.0)
+func _on_hitbox_body_entered(entered_body: Node2D) -> void:
+	if not is_instance_valid(player) or entered_body != player:
+		return
+	
+	if state != States.ATTACK or not hitbox_active:
+		return
+
+	if active_attack == Attacks.NULL or hit_player_this_attack:
+		return
+
+	hit_player_this_attack = true
+	player.take_damage(attack_set[active_attack]["damage"])
 
 
 func cleanup() -> void:
 	if state == States.ATTACK:
+		disable_monitoring()
 		animation_player.stop()
+		active_attack = Attacks.NULL
+		hit_player_this_attack = false
 		att_speed = 0.0
 		att_direction = Vector2.ZERO
 		state = States.IDLE
-		disable_monitoring()
 
 
 func on_shoot() -> void:
@@ -331,8 +386,44 @@ func _on_path_timer_timeout() -> void:
 	if state != States.CHASE or not is_instance_valid(player):
 		path_timer.stop()
 		return
+	
+	update_chase_target()
 
-	nav_agent.target_position = player.global_position
+
+func update_chase_target() -> void:
+	var target := player.global_position + Vector2(
+		approach_side * data.attack_spacing,
+		0.0
+	)
+
+	if not is_wall_at(target):
+		nav_agent.target_position = target
+		return
+
+	var opposite_target := player.global_position + Vector2(
+		-approach_side * data.attack_spacing,
+		0.0
+	)
+	
+	if not is_wall_at(opposite_target):
+		approach_side *= -1.0
+		nav_agent.target_position = opposite_target
+		return
+	
+	# Both side positions are blocked.
+	# Waits and retries on the timer timeout.
+	nav_agent.target_position = global_position
+
+
+func is_wall_at(world_position: Vector2) -> bool:
+	var cell_position := walls.local_to_map(
+		walls.to_local(world_position)
+	)
+	
+	return (
+		walls.get_cell_source_id(cell_position) != -1 and
+		walls.get_cell_atlas_coords(cell_position) == Vector2i(21, 19)
+	)
 
 
 func has_line_of_sight() -> bool:

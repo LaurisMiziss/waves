@@ -1764,6 +1764,10 @@ blend_point_8/node = SubResource("AnimationNodeAnimation_2dvfe")
 blend_point_8/pos = Vector2(0, 0)
 blend_point_8/name = &"Dash_D 2"
 
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_fjrip"]
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_smehm"]
+
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hax0n"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t4otl"]
@@ -1794,17 +1798,61 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f1ej7"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oprun"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4r5pv"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_60mlk"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i4ail"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a38lo"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4ni07"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l71n6"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ke2ow"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ujl30"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_31cv2"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pf23h"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dt7fs"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wqfne"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wnwbv"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gl8cc"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_487ah"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_md1ol"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fjrip"]
 states/Attack_Idle/node = SubResource("AnimationNodeBlendSpace2D_487ah")
-states/Attack_Idle/position = Vector2(621.2001, -110.00001)
+states/Attack_Idle/position = Vector2(542.00006, -247.6)
 states/Attack_Run/node = SubResource("AnimationNodeBlendSpace2D_tuyoq")
-states/Attack_Run/position = Vector2(347.4, 72)
+states/Attack_Run/position = Vector2(68.999985, -169.6)
 states/Dash/node = SubResource("AnimationNodeBlendSpace2D_md1ol")
-states/Dash/position = Vector2(710.1921, 223.6)
-states/End/position = Vector2(552.80005, 60.7744)
-states/Start/position = Vector2(-1.5999908, 78.98752)
-transitions = ["Start", "Dash", SubResource("AnimationNodeStateMachineTransition_hax0n"), "Start", "Attack_Idle", SubResource("AnimationNodeStateMachineTransition_t4otl"), "Dash", "Attack_Idle", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "Attack_Idle", "Dash", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "Dash", "End", SubResource("AnimationNodeStateMachineTransition_tuyoq"), "Attack_Idle", "End", SubResource("AnimationNodeStateMachineTransition_fjrip"), "Start", "Attack_Run", SubResource("AnimationNodeStateMachineTransition_smehm"), "Attack_Run", "Attack_Idle", SubResource("AnimationNodeStateMachineTransition_ur7pv"), "Attack_Run", "Dash", SubResource("AnimationNodeStateMachineTransition_y4r1p"), "Dash", "Attack_Run", SubResource("AnimationNodeStateMachineTransition_d2wvv"), "Attack_Idle", "Attack_Run", SubResource("AnimationNodeStateMachineTransition_3v2ag"), "Attack_Run", "End", SubResource("AnimationNodeStateMachineTransition_jej6c")]
-graph_offset = Vector2(-122, -111.63275)
+states/Dash/position = Vector2(275.79205, 298.80002)
+states/Death/node = SubResource("AnimationNodeBlendSpace2D_fjrip")
+states/Death/position = Vector2(823.4, 287.36725)
+states/End/position = Vector2(551.5201, 0.7743988)
+states/Hurt/node = SubResource("AnimationNodeBlendSpace2D_smehm")
+states/Hurt/position = Vector2(889.6, -91.83275)
+states/Start/position = Vector2(-133.59999, 134.98752)
+transitions = ["Start", "Dash", SubResource("AnimationNodeStateMachineTransition_hax0n"), "Start", "Attack_Idle", SubResource("AnimationNodeStateMachineTransition_t4otl"), "Dash", "Attack_Idle", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "Attack_Idle", "Dash", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "Dash", "End", SubResource("AnimationNodeStateMachineTransition_tuyoq"), "Attack_Idle", "End", SubResource("AnimationNodeStateMachineTransition_fjrip"), "Start", "Attack_Run", SubResource("AnimationNodeStateMachineTransition_smehm"), "Attack_Run", "Attack_Idle", SubResource("AnimationNodeStateMachineTransition_ur7pv"), "Attack_Run", "Dash", SubResource("AnimationNodeStateMachineTransition_y4r1p"), "Dash", "Attack_Run", SubResource("AnimationNodeStateMachineTransition_d2wvv"), "Attack_Idle", "Attack_Run", SubResource("AnimationNodeStateMachineTransition_3v2ag"), "Attack_Run", "End", SubResource("AnimationNodeStateMachineTransition_jej6c"), "Hurt", "Attack_Idle", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "Attack_Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_oprun"), "Dash", "Death", SubResource("AnimationNodeStateMachineTransition_4r5pv"), "Death", "Dash", SubResource("AnimationNodeStateMachineTransition_60mlk"), "Hurt", "Death", SubResource("AnimationNodeStateMachineTransition_i4ail"), "Death", "Hurt", SubResource("AnimationNodeStateMachineTransition_a38lo"), "Hurt", "Attack_Run", SubResource("AnimationNodeStateMachineTransition_4ni07"), "Attack_Run", "Hurt", SubResource("AnimationNodeStateMachineTransition_l71n6"), "Dash", "Hurt", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "Hurt", "Dash", SubResource("AnimationNodeStateMachineTransition_ujl30"), "Death", "Attack_Run", SubResource("AnimationNodeStateMachineTransition_31cv2"), "Attack_Run", "Death", SubResource("AnimationNodeStateMachineTransition_pf23h"), "Death", "Attack_Idle", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "Attack_Idle", "Death", SubResource("AnimationNodeStateMachineTransition_wqfne"), "Hurt", "End", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "Death", "End", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "Start", "Death", SubResource("AnimationNodeStateMachineTransition_487ah"), "Start", "Hurt", SubResource("AnimationNodeStateMachineTransition_md1ol")]
+graph_offset = Vector2(82, -225.63275)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_smehm"]
 animation = &"Idle_L"
@@ -1939,6 +1987,7 @@ graph_offset = Vector2(-13, -45)
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_fjrip"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ur7pv"]
+graph_offset = Vector2(-426.00693, -23.531347)
 nodes/output/position = Vector2(304, 208)
 nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_tuyoq")
 nodes/MoveStateMachine/position = Vector2(-432, 32)
@@ -1983,6 +2032,8 @@ parameters/OneShot/request = 0
 parameters/ActionStateMachine/Attack_Idle/blend_position = Vector2(0, 0)
 parameters/ActionStateMachine/Attack_Run/blend_position = Vector2(0, 0)
 parameters/ActionStateMachine/Dash/blend_position = Vector2(0, 0)
+parameters/ActionStateMachine/Death/blend_position = Vector2(0, 0)
+parameters/ActionStateMachine/Hurt/blend_position = Vector2(0, 0)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=831226718]
 offset = Vector2(0, -11)
