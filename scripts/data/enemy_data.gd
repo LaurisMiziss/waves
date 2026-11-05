@@ -1,0 +1,66 @@
+class_name EnemyData
+extends Resource
+
+enum Types { CLOSE,  RANGED }
+enum Weights { LIGHT, MEDIUM, HEAVY }
+enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
+
+@export var display_name: String = "Enemy"
+
+@export_group("Setup")
+@export var sprite_pos: Vector2 = Vector2(0.0, 0.0)
+@export var sprite_scale: Vector2 = Vector2(1.0, 1.0)
+@export var collision_shape: Shape2D
+@export var collision_shape_pos: Vector2 = Vector2(0.0, -5.0)
+@export var collision_shape_rot: float = 0.0
+
+@export_group("Enemy description")
+# if elite then will modify some stats
+@export var is_elite: bool = false
+@export var type: Types = Types.CLOSE
+@export var weight: Weights = Weights.MEDIUM
+
+@export_group("Stats")
+@export var max_hp: float = 50.0
+@export var max_stam: float = 10.0
+@export var max_mana: float = 0.0
+@export var move_speed: float = 60.0
+@export var hp_rps : float = 0.0
+@export var stam_rps : float = 1.0
+@export var mana_rps : float = 0.5
+
+@export_group("First attack")
+@export var first_attack_damage: float = 10.0
+@export var first_attack_range: float = 24.0
+@export var first_attack_cooldown: float = 1.2
+
+@export_group("Second attack")
+@export var has_second_attack: bool
+@export var alternate_with_first_attack: bool = false
+@export var second_attack_damage: float = 10.0
+@export var second_attack_range: float = 24.0
+@export var second_attack_cooldown: float = 1.2
+
+@export_group("Third attack")
+@export var has_third_attack: bool
+@export var third_attack_damage: float = 10.0
+@export var third_attack_range: float = 24.0
+@export var third_attack_cooldown: float = 1.2
+
+@export_group("Fourth attack")
+@export var has_fourth_attack : bool
+@export var fourth_attack_damage: float = 10.0
+@export var fourth_attack_range: float = 24.0
+@export var fourth_attack_cooldown: float = 1.2
+
+@export_group("Projectile information")
+@export var projectile_speed: float = 0.0
+@export var should_disappear: bool = true
+#should be info about collision shape, when on/off
+
+@export_group("Visuals")
+# checks if this enemy has left side spritesheet
+@export var has_left_side_anim: bool = false
+@export var sprite_frames: SpriteFrames
+@export var animation_library: AnimationLibrary
+@export var projectile_frames: SpriteFrames
