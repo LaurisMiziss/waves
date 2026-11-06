@@ -14,16 +14,15 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var attack_spacing: float = 22.0
 
 @export_group("Enemy description")
-# if elite then will modify some stats
 @export var is_elite: bool = false
 @export var type: Types = Types.CLOSE
 @export var weight: Weights = Weights.MEDIUM
 
 @export_group("Stats")
+@export var move_speed: float = 60.0
 @export var max_hp: float = 50.0
 @export var max_stam: float = 10.0
 @export var max_mana: float = 0.0
-@export var move_speed: float = 60.0
 @export var hp_rps : float = 0.0
 @export var stam_rps : float = 1.0
 @export var mana_rps : float = 0.5
@@ -70,8 +69,11 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 
 @export_group("Projectile information")
 @export var projectile_speed: float = 0.0
-@export var should_disappear: bool = true
-#should be info about collision shape, when on/off
+@export var projectile_scale: Vector2 = Vector2.ONE
+@export var default_projectile_hitbox: BoxData
+@export var projectile_hitboxes: Array[BoxData]
+# what if make projectiles redirectable, if player hits with sword in right moment?
+# what if some projectiles disappear on contact, while others explode
 
 @export_group("Visuals")
 # checks if this enemy has left side spritesheet
@@ -79,3 +81,4 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var sprite_frames: SpriteFrames
 @export var animation_library: AnimationLibrary
 @export var projectile_frames: SpriteFrames
+@export var projectile_animation_library: AnimationLibrary

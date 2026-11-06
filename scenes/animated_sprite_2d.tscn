@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dp1rwjjswk7ni" path="res://graphics/entities/enemies/Demoness_A/Demoness_A/Demoness_A_Attack02.png" id="6_nxcge"]
 [ext_resource type="Texture2D" uid="uid://dn25qif7wqynr" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Attack02.png" id="6_v4qpe"]
 [ext_resource type="Texture2D" uid="uid://boy5b2habq5d5" path="res://graphics/entities/enemies/Demoness_A/Demoness_A/Demoness_A_Attack03.png" id="7_2prps"]
+[ext_resource type="Texture2D" uid="uid://dt5ak2ymlb842" path="res://graphics/entities/enemies/Blood Monster_B/Blood Monster_B/Blood Monster_B_Attack01.png" id="12_2mllv"]
 [ext_resource type="Texture2D" uid="uid://ksw3rrnrd1x4" path="res://graphics/entities/enemies/Eyeball Monster/Eyeball Monster/Eyeball Monster_Attack03(No beam effects).png" id="12_2prps"]
 [ext_resource type="AnimationLibrary" uid="uid://drdlxsp0o5ebs" path="res://data/libraries/hellhound_animations.res" id="12_nxcge"]
 [ext_resource type="Texture2D" uid="uid://vtm83xtu2t68" path="res://graphics/entities/enemies/Eyeball Monster/Beam(projectile)/Eyeball Monster_Beam.png" id="13_2kiwb"]
@@ -483,6 +484,38 @@ region = Rect2(600, 0, 100, 100)
 atlas = ExtResource("6_v4qpe")
 region = Rect2(700, 0, 100, 100)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vofnk"]
+atlas = ExtResource("12_2mllv")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57kxr"]
+atlas = ExtResource("12_2mllv")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7wkq"]
+atlas = ExtResource("12_2mllv")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2q6f"]
+atlas = ExtResource("12_2mllv")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4umx"]
+atlas = ExtResource("12_2mllv")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24wcm"]
+atlas = ExtResource("12_2mllv")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6o7wy"]
+atlas = ExtResource("12_2mllv")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_higii"]
+atlas = ExtResource("12_2mllv")
+region = Rect2(700, 0, 100, 100)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_1y66a"]
 atlas = ExtResource("12_2prps")
 region = Rect2(0, 0, 100, 100)
@@ -927,7 +960,31 @@ animations = [{
 "name": &"hound_att_2",
 "speed": 6.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vofnk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57kxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7wkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2q6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4umx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24wcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6o7wy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_higii")
+}],
 "loop": 0,
 "name": &"new_animation",
 "speed": 5.0
@@ -968,13 +1025,21 @@ animations = [{
 "loop": 1,
 "name": &"new_animation_2",
 "speed": 3.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"new_animation_3",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation_4",
+"speed": 5.0
 }]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=306346823]
 sprite_frames = SubResource("SpriteFrames_knchs")
-animation = &"new_animation_2"
-frame = 2
-frame_progress = 0.31139514
+animation = &"new_animation_4"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1796805481]
 libraries/hellhound_animations = ExtResource("12_nxcge")

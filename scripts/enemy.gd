@@ -6,9 +6,14 @@ signal died(enemy: Enemy)
 signal shoot(
 	pos: Vector2,
 	direction: Vector2,
+	hitbox: BoxData,
+	hitboxes: Array[BoxData],
 	speed: float,
-	disappear: bool,
-	sprite: SpriteFrames
+	sprite: SpriteFrames,
+	scale: Vector2,
+	anim_lib: AnimationLibrary,
+	damage: float,
+	shooter: Node2D
 )
 
 enum States { IDLE, CHASE, ATTACK, HURT, DEAD }
@@ -463,21 +468,33 @@ func cleanup() -> void:
 
 func on_shoot() -> void:
 	if state == States.ATTACK:
+		var projectile_direction := att_direction.normalized()
+		var random_skew := randf_range(0.0, 0.1)
 		shoot.emit(
 			global_position,
-			att_direction.normalized(),
+			Vector2(
+				projectile_direction.x, 
+				projectile_direction.y - random_skew
+			).normalized(),
+			data.default_projectile_hitbox,
+			data.projectile_hitboxes,
 			data.projectile_speed,
-			data.should_disappear,
-			data.projectile_frames
+			data.projectile_frames,
+			data.projectile_scale,
+			data.projectile_animation_library,
+			attack_set[active_attack]["damage"],
+			self
 		)
 
 
 func calc_nav() -> void:
 	if nav_agent.is_navigation_finished():
+		state = States.IDLE
 		direction = Vector2.ZERO
 		return
-
+	
 	var next_position := nav_agent.get_next_path_position()
+	
 	direction = global_position.direction_to(next_position)
 
 

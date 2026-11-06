@@ -2,18 +2,32 @@
 
 [ext_resource type="Script" uid="uid://etkwcdgr6r2k" path="res://scripts/projectile.gd" id="1_c8fcr"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_knchs"]
-size = Vector2(8, 8)
+[sub_resource type="SpriteFrames" id="SpriteFrames_tuyoq"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_c8fcr"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_knchs"]
+size = Vector2(6, 3)
 
 [node name="Projectile" type="Area2D" unique_id=933910907]
+z_index = 1
+collision_layer = 0
+collision_mask = 33
 script = ExtResource("1_c8fcr")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1894024466]
+scale = Vector2(0.7, 0.5)
+sprite_frames = SubResource("SpriteFrames_tuyoq")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055229286]
+position = Vector2(6, 0)
 shape = SubResource("RectangleShape2D_knchs")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1894024466]
-sprite_frames = SubResource("SpriteFrames_c8fcr")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=204451636]
 
+[node name="DisappearTimer" type="Timer" parent="." unique_id=2094472255]
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="DisappearTimer" to="." method="_on_disappear_timer_timeout"]
