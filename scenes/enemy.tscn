@@ -313,7 +313,10 @@ radius = 5.0
 height = 16.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_knchs"]
-size = Vector2(16, 16)
+size = Vector2(5, 5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ipns3"]
+radius = 5.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=757742898 groups=["Enemy"]]
 collision_layer = 4
@@ -325,8 +328,7 @@ data = ExtResource("2_md484")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1829631349]
 position = Vector2(0, -7)
 sprite_frames = SubResource("SpriteFrames_md484")
-animation = &"Attack_1"
-frame = 7
+animation = &"Attack_3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1740235633]
 position = Vector2(2, -5)
@@ -350,11 +352,17 @@ collision_mask = 3
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1079858208]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=208304220]
-position = Vector2(16, -7)
 shape = SubResource("RectangleShape2D_knchs")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=682293064]
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=623468424]
+shape = SubResource("CircleShape2D_ipns3")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="timeout" from="PathTimer" to="." method="_on_path_timer_timeout"]

@@ -22,60 +22,56 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var path_timer: Timer = $PathTimer
 @onready var vision_ray: RayCast2D = $RayCast2D
-@onready var hitbox : Area2D = $Hitbox
-@onready var cs : CollisionShape2D = $Hitbox/CollisionShape2D
+@onready var hitbox: Area2D = $Hitbox
+@onready var hitbox_cs: CollisionShape2D = $Hitbox/CollisionShape2D
+@onready var hurtbox: Area2D = $Hurtbox
+@onready var hurtbox_cs: CollisionShape2D = $Hurtbox/CollisionShape2D
 
 var player: CharacterBody2D
 
 var direction: Vector2
 var approach_side: float = -1.0
 var offset: Vector2
-var move_shape: bool = false
 
 var state: States = States.IDLE
 var current_hp: float
 var current_stamina: float
 var current_mana: float
 
+@export var att_direction : Vector2 = Vector2.ZERO
+@export var att_speed : float = 0.0
 var attack_set: Dictionary = {}
 var attack_cooldown_left: float = 0.0
-
 var last_basic_attack: int = Attacks.NULL
 var active_attack: Attacks = Attacks.NULL
 var hit_player_this_attack: bool = false
 var hitbox_active: bool = false
 
-@export var att_direction : Vector2 = Vector2.ZERO
-@export var att_speed : float = 0.0
-
+var current_hitbox: BoxData
+var current_hurtbox: BoxData
 
 func _ready() -> void:
 	if data == null:
 		push_error("Enemy needs an EnemyData resource.")
 		set_physics_process(false)
 		return
-	
-	# Hitbox
-	hitbox.monitoring = false
-	cs.shape = cs.shape.duplicate()
 		
-	# Setup
-	sprite.position = data.sprite_pos
+	# Setup sprites and boxes.
+	hitbox.monitoring = false
+	sprite.position = data.sprite_position
 	sprite.scale = data.sprite_scale
-	collision_shape.shape = data.collision_shape
-	collision_shape.position = data.collision_shape_pos
-	collision_shape.rotation = deg_to_rad(data.collision_shape_rot)
-	if collision_shape.shape.get_class() == "CapsuleShape2D":
-		move_shape = true
+	apply_box(collision_shape, data.body_collision, false)
+	apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
+	current_hurtbox = data.default_hurtbox
 	
-	# Stats
+	# Stats.
 	current_hp = data.max_hp
 	current_stamina = data.max_stam
 	current_mana = data.max_mana
 	if player == null:
 		player = get_tree().get_first_node_in_group("Player")
 	
-	# Visuals
+	# Visuals.
 	sprite.sprite_frames = data.sprite_frames
 	if animation_player.has_animation_library(&""):
 		animation_player.remove_animation_library(&"")
@@ -84,18 +80,20 @@ func _ready() -> void:
 		data.animation_library
 	)
 	
-	# Attack set
-	# First basic attack
+	# Attack set.
+	# First basic attack.
 	attack_set[Attacks.FIRST_ATT] = {
 		"damage": data.first_attack_damage,
 		"range": data.first_attack_range,
 		"cooldown": data.first_attack_cooldown,
 		"animation": &"Attack_1",
 		"requires_alignment": data.first_attack_requires_vertical_alignment,
-		"y_tolerance": data.first_attack_y_tolerance
+		"y_tolerance": data.first_attack_y_tolerance,
+		"hitboxes": data.first_attack_hitboxes,
+		"hurtboxes": data.first_attack_hurtboxes
 	}
 	
-	# Second basic attack
+	# Second basic attack.
 	if data.has_second_attack:
 		attack_set[Attacks.SECOND_ATT] = {
 			"damage": data.second_attack_damage,
@@ -103,10 +101,12 @@ func _ready() -> void:
 			"cooldown": data.second_attack_cooldown,
 			"animation": &"Attack_2",
 			"requires_alignment": data.second_attack_requires_vertical_alignment,
-			"y_tolerance": data.second_attack_y_tolerance
+			"y_tolerance": data.second_attack_y_tolerance,
+			"hitboxes": data.second_attack_hitboxes,
+			"hurtboxes": data.second_attack_hurtboxes
 		}
 	
-	# Dash attack
+	# Dash attack.
 	if data.has_third_attack:
 		attack_set[Attacks.THIRD_ATT] = {
 			"damage": data.third_attack_damage,
@@ -114,10 +114,12 @@ func _ready() -> void:
 			"cooldown": data.third_attack_cooldown,
 			"animation": &"Attack_3",
 			"requires_alignment": data.third_attack_requires_vertical_alignment,
-			"y_tolerance": data.third_attack_y_tolerance
+			"y_tolerance": data.third_attack_y_tolerance,
+			"hitboxes": data.third_attack_hitboxes,
+			"hurtboxes": data.third_attack_hurtboxes
 		}
 	
-	# AoE
+	# AoE.
 	if data.has_fourth_attack:
 		attack_set[Attacks.FOURTH_ATT] = {
 			"damage": data.fourth_attack_damage,
@@ -125,10 +127,12 @@ func _ready() -> void:
 			"cooldown": data.fourth_attack_cooldown,
 			"animation": &"Attack_4",
 			"requires_alignment": data.fourth_attack_requires_vertical_alignment,
-			"y_tolerance": data.fourth_attack_y_tolerance
+			"y_tolerance": data.fourth_attack_y_tolerance,
+			"hitboxes": data.fourth_attack_hitboxes,
+			"hurtboxes": data.fourth_attack_hurtboxes
 		}
-	
-	
+
+
 func _physics_process(delta: float) -> void:
 	if state == States.DEAD:
 		return
@@ -142,8 +146,8 @@ func _physics_process(delta: float) -> void:
 	update_velocity()
 	move_and_slide()
 	update_animation()
-	
-	
+
+
 func update_behaviour() -> void:
 	if state in [
 		States.ATTACK,
@@ -151,7 +155,7 @@ func update_behaviour() -> void:
 		States.DEAD
 	]:
 		return
-	
+		
 	if not is_instance_valid(player):
 		state = States.IDLE
 		return
@@ -176,12 +180,12 @@ func update_behaviour() -> void:
 	
 		perform_attack(attack)
 		return
-
+		
 	if state != States.CHASE or path_timer.is_stopped():
 		approach_side = -1.0 if offset.x >= 0.0 else 1.0
 		update_chase_target()
 		path_timer.start()
-
+	
 	state = States.CHASE
 	calc_nav()
 
@@ -224,6 +228,13 @@ func is_basic_attack(attack_id: int) -> bool:
 
 
 func perform_attack(attack: Attacks) -> void:
+	if not is_zero_approx(att_direction.x):
+		sprite.flip_h = att_direction.x < 0.0
+	
+	current_hitbox = null
+	current_hurtbox = data.default_hurtbox
+	apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+	
 	hit_player_this_attack = false
 	active_attack = attack
 	
@@ -233,6 +244,69 @@ func perform_attack(attack: Attacks) -> void:
 	
 	animation_player.stop()
 	animation_player.play(entry["animation"])
+
+
+func apply_attack_hitbox(index: int) -> void:
+	if state != States.ATTACK or active_attack == Attacks.NULL:
+		return
+		
+	var hitboxes: Array = attack_set[active_attack]["hitboxes"]
+	
+	if (
+		index < 0
+		or index >= hitboxes.size()
+		or hitboxes[index] == null
+		or hitboxes[index].shape == null
+	):
+		current_hitbox = null
+		disable_monitoring()
+		push_error("Missing hitbox configuration or shape.")
+		return
+	
+	current_hitbox = hitboxes[index]
+	apply_box(hitbox_cs, current_hitbox, sprite.flip_h)
+
+
+func apply_attack_hurtbox(index: int) -> void:
+	if state != States.ATTACK or active_attack == Attacks.NULL:
+		return
+		
+	var hurtboxes: Array = attack_set[active_attack]["hurtboxes"]
+	
+	if (
+		index < 0
+		or index >= hurtboxes.size()
+		or hurtboxes[index] == null
+		or hurtboxes[index].shape == null
+	):
+		current_hurtbox = data.default_hurtbox
+		apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+		push_error("Missing hurtbox configuration or shape.")
+		return
+		
+	current_hurtbox = hurtboxes[index]
+	apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+
+
+func apply_box(
+	target: CollisionShape2D,
+	config: BoxData,
+	mirror: bool
+) -> void:
+	if config == null or config.shape == null:
+		push_error("Missing box configuration or shape.")
+		return
+	var facing_sign := -1.0 if mirror else 1.0
+	
+	target.set_deferred("shape", config.shape)
+	target.set_deferred(
+		"position",
+		Vector2(config.position.x * facing_sign, config.position.y)
+	)
+	target.set_deferred(
+		"rotation",
+		deg_to_rad(config.rotation_degrees * facing_sign)
+	)
 
 
 func take_damage(amount: float) -> void:
@@ -259,6 +333,7 @@ func die() -> void:
 		return
 	
 	cleanup()
+	hurtbox.set_deferred("monitorable", false)
 	path_timer.stop()
 	state = States.DEAD
 	velocity = Vector2.ZERO
@@ -274,9 +349,24 @@ func delete_corpse(time: float = 10.0) -> void:
 
 
 func update_att_direction() -> void:
-	if is_instance_valid(player):
-		offset = player.global_position - global_position
-		att_direction = offset.normalized()
+	if not is_instance_valid(player):
+		return
+	
+	offset = player.global_position - global_position
+	att_direction = offset.normalized()
+	
+	if is_zero_approx(att_direction.x):
+		return
+	
+	var new_flip := att_direction.x < 0.0
+	if sprite.flip_h == new_flip:
+		return
+	
+	sprite.flip_h = new_flip
+	apply_box(hurtbox_cs, current_hurtbox, new_flip)
+	
+	if current_hitbox != null:
+		apply_box(hitbox_cs, current_hitbox, new_flip)
 
 
 func update_velocity() -> void:
@@ -293,18 +383,20 @@ func update_animation() -> void:
 	var attacking := state == States.ATTACK
 	var facing := att_direction if attacking else direction
 	
+	var previous_flip := sprite.flip_h
+	
 	if not is_zero_approx(facing.x):
 		sprite.flip_h = facing.x < 0.0
-
+		
+	if sprite.flip_h != previous_flip:
+		apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+		
+		if attacking and current_hitbox != null:
+			apply_box(hitbox_cs, current_hitbox, sprite.flip_h)
+	
 	if attacking:
 		return
-		
-	if move_shape:
-		if sprite.flip_h:
-			collision_shape.position.x = -data.collision_shape_pos.x
-		else:
-			collision_shape.position.x = data.collision_shape_pos.x
-
+	
 	match state:
 		States.CHASE:
 			animation_player.play(&"Run")
@@ -327,7 +419,11 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 func enable_monitoring() -> void:
 	if state != States.ATTACK or active_attack == Attacks.NULL:
 		return
-	
+		
+	if current_hitbox == null or current_hitbox.shape == null:
+		push_error("Apply a valid hitbox before enabling monitoring.")
+		return
+		
 	hitbox_active = true
 	hitbox.set_deferred("monitoring", true)
 
@@ -340,13 +436,13 @@ func disable_monitoring() -> void:
 func _on_hitbox_body_entered(entered_body: Node2D) -> void:
 	if not is_instance_valid(player) or entered_body != player:
 		return
-	
+		
 	if state != States.ATTACK or not hitbox_active:
 		return
-
+		
 	if active_attack == Attacks.NULL or hit_player_this_attack:
 		return
-
+		
 	hit_player_this_attack = true
 	player.take_damage(attack_set[active_attack]["damage"])
 
@@ -354,8 +450,11 @@ func _on_hitbox_body_entered(entered_body: Node2D) -> void:
 func cleanup() -> void:
 	if state == States.ATTACK:
 		disable_monitoring()
+		current_hitbox = null
 		animation_player.stop()
 		active_attack = Attacks.NULL
+		current_hurtbox = data.default_hurtbox
+		apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
 		hit_player_this_attack = false
 		att_speed = 0.0
 		att_direction = Vector2.ZERO
@@ -386,7 +485,12 @@ func _on_path_timer_timeout() -> void:
 	if state != States.CHASE or not is_instance_valid(player):
 		path_timer.stop()
 		return
-	
+
+	var horizontal_offset := player.global_position.x - global_position.x
+
+	if absf(horizontal_offset) > 8.0:
+		approach_side = -1.0 if horizontal_offset > 0.0 else 1.0
+
 	update_chase_target()
 
 

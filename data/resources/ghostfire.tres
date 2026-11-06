@@ -2,8 +2,10 @@
 
 [ext_resource type="AnimationLibrary" uid="uid://d4cdkic4e5s3w" path="res://data/libraries/ghostfire_animations.res" id="1_f2s4g"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="1_xpdt2"]
+[ext_resource type="Script" uid="uid://fcvdn1l6oi0i" path="res://scripts/data/attack_hitbox_data.gd" id="2_k203m"]
 [ext_resource type="Texture2D" uid="uid://cry271kitg2f" path="res://graphics/entities/enemies/Ghostfire/Ghostfire/Ghostfire_Attack01.png" id="2_nsyav"]
 [ext_resource type="Texture2D" uid="uid://bo2nhcvtsylhx" path="res://graphics/entities/enemies/Ghostfire/Beam(projectile)/Ghostfire_Beam.png" id="2_tb7wm"]
+[ext_resource type="Script" uid="uid://df8firenyx0l3" path="res://scripts/data/hurtbox_data.gd" id="3_8e0pj"]
 [ext_resource type="Texture2D" uid="uid://dvw47au3v87yb" path="res://graphics/entities/enemies/Ghostfire/Ghostfire/Ghostfire_Attack02(No beam effects).png" id="3_xpdt2"]
 [ext_resource type="Texture2D" uid="uid://duolmqubt7hmn" path="res://graphics/entities/enemies/Ghostfire/Ghostfire/Ghostfire_Death.png" id="4_tb7wm"]
 [ext_resource type="Texture2D" uid="uid://cyjn6wr01cf8j" path="res://graphics/entities/enemies/Ghostfire/Ghostfire/Ghostfire_Hurt.png" id="5_k203m"]
@@ -273,15 +275,7 @@ animations = [{
 script = ExtResource("1_xpdt2")
 type = 1
 move_speed = 75.0
-closest_attack = 1
-farthest_attack = 2
-first_basic_attack_damage = 7.0
-first_basic_attack_range = 34.0
 has_second_attack = true
-second_basic_attack_damage = 18.0
-second_basic_attack_range = 80.0
-second_basic_attack_cooldown = 1.8
-time_to_disappear = 1.0
 sprite_frames = SubResource("SpriteFrames_kx4gd")
 animation_library = ExtResource("1_f2s4g")
 projectile_frames = SubResource("SpriteFrames_nenq2")

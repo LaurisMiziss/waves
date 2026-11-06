@@ -67,8 +67,10 @@ primary_attack={
 [layer_names]
 
 2d_physics/layer_1="Terrain"
-2d_physics/layer_2="Player"
-2d_physics/layer_3="Enemy"
+2d_physics/layer_2="Player CS"
+2d_physics/layer_3="Enemy CS"
+2d_physics/layer_6="Player HurtBox"
+2d_physics/layer_7="Enemy Hurtbox"
 
 [physics]
 

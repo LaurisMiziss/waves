@@ -3,16 +3,14 @@ extends Resource
 
 enum Types { CLOSE,  RANGED }
 enum Weights { LIGHT, MEDIUM, HEAVY }
-enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 
 @export var display_name: String = "Enemy"
 
 @export_group("Setup")
-@export var sprite_pos: Vector2 = Vector2(0.0, 0.0)
+@export var sprite_position: Vector2 = Vector2(0.0, 0.0)
 @export var sprite_scale: Vector2 = Vector2(1.0, 1.0)
-@export var collision_shape: Shape2D
-@export var collision_shape_pos: Vector2 = Vector2(0.0, -5.0)
-@export var collision_shape_rot: float = 0.0
+@export var body_collision: BoxData
+@export var default_hurtbox: BoxData
 @export var attack_spacing: float = 22.0
 
 @export_group("Enemy description")
@@ -36,6 +34,8 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var first_attack_cooldown: float = 1.2
 @export var first_attack_requires_vertical_alignment: bool = true
 @export var first_attack_y_tolerance: float = 8.0
+@export var first_attack_hitboxes: Array[BoxData] = []
+@export var first_attack_hurtboxes: Array[BoxData] = []
 
 @export_group("Second attack")
 @export var has_second_attack: bool
@@ -45,6 +45,8 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var second_attack_cooldown: float = 1.2
 @export var second_attack_requires_vertical_alignment: bool = true
 @export var second_attack_y_tolerance: float = 8.0
+@export var second_attack_hitboxes: Array[BoxData] = []
+@export var second_attack_hurtboxes: Array[BoxData] = []
 
 @export_group("Third attack")
 @export var has_third_attack: bool
@@ -53,6 +55,8 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var third_attack_cooldown: float = 1.2
 @export var third_attack_requires_vertical_alignment: bool = true
 @export var third_attack_y_tolerance: float = 8.0
+@export var third_attack_hitboxes: Array[BoxData] = []
+@export var third_attack_hurtboxes: Array[BoxData] = []
 
 @export_group("Fourth attack")
 @export var has_fourth_attack : bool
@@ -61,6 +65,8 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var fourth_attack_cooldown: float = 1.2
 @export var fourth_attack_requires_vertical_alignment: bool = true
 @export var fourth_attack_y_tolerance: float = 8.0
+@export var fourth_attack_hitboxes: Array[BoxData] = []
+@export var fourth_attack_hurtboxes: Array[BoxData] = []
 
 @export_group("Projectile information")
 @export var projectile_speed: float = 0.0
@@ -69,7 +75,7 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 
 @export_group("Visuals")
 # checks if this enemy has left side spritesheet
-@export var has_left_side_anim: bool = false
+@export var has_left_side_sprite: bool = false
 @export var sprite_frames: SpriteFrames
 @export var animation_library: AnimationLibrary
 @export var projectile_frames: SpriteFrames

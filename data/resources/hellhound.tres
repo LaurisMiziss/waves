@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://c1724q07o2i8g"]
 
 [ext_resource type="AnimationLibrary" uid="uid://drdlxsp0o5ebs" path="res://data/libraries/hellhound_animations.res" id="1_26l3p"]
+[ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_dblim"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="2_teg20"]
 [ext_resource type="Texture2D" uid="uid://c5bngn6g5g2yv" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Attack01.png" id="3_j6jww"]
 [ext_resource type="Texture2D" uid="uid://dimb3qdiqpqy8" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Idle.png" id="4_377oe"]
@@ -9,9 +10,45 @@
 [ext_resource type="Texture2D" uid="uid://d0yrvep3gngv" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Walk.png" id="5_qc0y1"]
 [ext_resource type="Texture2D" uid="uid://h637t61h5m7j" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Hurt.png" id="6_dblim"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_md484"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_otmr2"]
 radius = 5.0
 height = 16.0
+
+[sub_resource type="Resource" id="Resource_w8i8w"]
+script = ExtResource("2_dblim")
+shape = SubResource("CapsuleShape2D_otmr2")
+position = Vector2(0, -5)
+rotation_degrees = 90.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n4s82"]
+radius = 5.0
+height = 16.0
+
+[sub_resource type="Resource" id="Resource_76cwy"]
+script = ExtResource("2_dblim")
+shape = SubResource("CapsuleShape2D_n4s82")
+position = Vector2(2, -5)
+rotation_degrees = 90.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qclf"]
+size = Vector2(18, 16)
+
+[sub_resource type="Resource" id="Resource_ipns3"]
+script = ExtResource("2_dblim")
+shape = SubResource("RectangleShape2D_8qclf")
+position = Vector2(21, -6)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_otmr2"]
+size = Vector2(15, 6)
+
+[sub_resource type="Resource" id="Resource_qc0y1"]
+script = ExtResource("2_dblim")
+shape = SubResource("RectangleShape2D_otmr2")
+position = Vector2(18.5, -6)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fbpyd"]
 atlas = ExtResource("3_j6jww")
@@ -312,23 +349,54 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p7dvg"]
+size = Vector2(27, 17)
+
+[sub_resource type="Resource" id="Resource_dblim"]
+script = ExtResource("2_dblim")
+shape = SubResource("RectangleShape2D_p7dvg")
+position = Vector2(23, -2)
+rotation_degrees = 7.7
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4s82"]
+size = Vector2(22, 13)
+
+[sub_resource type="Resource" id="Resource_p7dvg"]
+script = ExtResource("2_dblim")
+shape = SubResource("RectangleShape2D_n4s82")
+position = Vector2(22, -2)
+rotation_degrees = 7.7
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_53lis"]
+radius = 5.0
+height = 16.0
+
+[sub_resource type="Resource" id="Resource_anody"]
+script = ExtResource("2_dblim")
+shape = SubResource("CapsuleShape2D_53lis")
+position = Vector2(11, -5)
+rotation_degrees = 90.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
 [resource]
 script = ExtResource("2_teg20")
 display_name = "Hellhound"
-sprite_pos = Vector2(0, -7)
-collision_shape = SubResource("CapsuleShape2D_md484")
-collision_shape_pos = Vector2(2, -5)
-collision_shape_rot = 90.0
-attack_spacing = 42.0
+sprite_position = Vector2(0, -7)
+body_collision = SubResource("Resource_w8i8w")
+default_hurtbox = SubResource("Resource_76cwy")
+attack_spacing = 40.0
 max_hp = 75.0
-move_speed = 50.0
 mana_rps = 0.0
-first_attack_range = 32.0
+first_attack_range = 30.0
 first_attack_cooldown = 1.6
-second_attack_range = 60.0
+first_attack_hitboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_ipns3"), SubResource("Resource_qc0y1")])
 has_third_attack = true
 third_attack_damage = 12.0
-third_attack_range = 50.0
+third_attack_range = 46.0
 third_attack_cooldown = 1.8
+third_attack_hitboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_dblim"), SubResource("Resource_p7dvg")])
+third_attack_hurtboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_anody")])
 sprite_frames = SubResource("SpriteFrames_m1mhg")
 animation_library = ExtResource("1_26l3p")

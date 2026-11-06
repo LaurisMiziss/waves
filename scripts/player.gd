@@ -178,6 +178,7 @@ func finish_action() -> void:
 
 
 func take_damage(amount: float) -> void:
+	print(current_hp)
 	if action == Actions.DEAD or amount <= 0.0:
 		return
 	
