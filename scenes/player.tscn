@@ -2003,7 +2003,6 @@ size = Vector2(58, 30)
 [sub_resource type="CircleShape2D" id="CircleShape2D_tuyoq"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1331688082 groups=["Player"]]
-collision_layer = 2
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_3vyb7")
@@ -2042,6 +2041,7 @@ offset = Vector2(0, -11)
 zoom = Vector2(5.4, 5.4)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=430016061]
+visible = false
 position = Vector2(0, -11)
 collision_layer = 0
 collision_mask = 4
@@ -2051,6 +2051,7 @@ position = Vector2(6, -6)
 shape = SubResource("RectangleShape2D_knchs")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1964732225]
+visible = false
 collision_layer = 32
 collision_mask = 0
 

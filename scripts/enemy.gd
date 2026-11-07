@@ -22,6 +22,7 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var data: EnemyData
 @export var walls: TileMapLayer
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var danger_zone_sprite: AnimatedSprite2D = $DangerZoneSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
@@ -126,6 +127,17 @@ func _ready() -> void:
 	
 	# AoE.
 	if data.has_fourth_attack:
+		var config := data.danger_zone_config
+		
+		if config == null or config.sprite == null:
+			push_error("Missing danger zone configuration.")
+			
+		else:
+			danger_zone_sprite.sprite_frames = config.sprite
+			danger_zone_sprite.position = config.position
+			danger_zone_sprite.scale = config.scale
+			danger_zone_sprite.stop()
+			
 		attack_set[Attacks.FOURTH_ATT] = {
 			"damage": data.fourth_attack_damage,
 			"range": data.fourth_attack_range,
@@ -134,7 +146,7 @@ func _ready() -> void:
 			"requires_alignment": data.fourth_attack_requires_vertical_alignment,
 			"y_tolerance": data.fourth_attack_y_tolerance,
 			"hitboxes": data.fourth_attack_hitboxes,
-			"hurtboxes": data.fourth_attack_hurtboxes
+			"hurtboxes": data.fourth_attack_hurtboxes,
 		}
 
 
@@ -455,6 +467,7 @@ func _on_hitbox_body_entered(entered_body: Node2D) -> void:
 func cleanup() -> void:
 	if state == States.ATTACK:
 		disable_monitoring()
+		hide_danger_zone()
 		current_hitbox = null
 		animation_player.stop()
 		active_attack = Attacks.NULL
@@ -554,3 +567,56 @@ func has_line_of_sight() -> bool:
 		return vision_ray.get_collider() == player
 		
 	return false
+
+
+func update_danger_zone_frame(index: int) -> void:
+	if state != States.ATTACK or active_attack != Attacks.FOURTH_ATT:
+		return
+		
+	var config := data.danger_zone_config
+	var frames := danger_zone_sprite.sprite_frames
+	
+	if config == null or frames == null:
+		hide_danger_zone()
+		push_error("Missing danger zone configuration.")
+		return
+		
+	if not frames.has_animation(&"Danger_Zone"):
+		hide_danger_zone()
+		push_error("Missing danger zone animation.")
+		return
+		
+	var frame_count := frames.get_frame_count(&"Danger_Zone")
+	
+	if index < 0 or index >= frame_count:
+		hide_danger_zone()
+		push_error("Incorrect danger zone frame index.")
+		return
+	
+	var facing_sign := -1.0 if sprite.flip_h else 1.0
+	danger_zone_sprite.position = Vector2(
+		config.position.x * facing_sign,
+		config.position.y
+	)
+	
+	danger_zone_sprite.animation = &"Danger_Zone"
+	danger_zone_sprite.frame = index
+	danger_zone_sprite.show()
+
+
+func hide_danger_zone() -> void:
+	danger_zone_sprite.hide()
+
+# would need to update collision_shape, and make an await query to move enemy
+# even if anmation was interrupted, but it reached that point that enemy should change position
+func update_global_position(_value: Vector2) -> void:
+	#collision shape should be changed in moment and return to default after
+	#while enemy should be default and update position only in the end or when was scheduled
+	#collision_shape.position += value
+	pass
+	#var facing_sign := -1.0 if sprite.flip_h else 1.0
+	#global_position += value * facing_sign
+
+
+func reset_hurtbox() -> void:
+	apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cfe7wjv75otww"]
 
+[ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="1_5usod"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="1_f3gp1"]
 [ext_resource type="Texture2D" uid="uid://3eifb85is868" path="res://graphics/entities/enemies/Black Knight_C/Black Knight_C/Black Knight_C_Attack01.png" id="2_5usod"]
 [ext_resource type="Texture2D" uid="uid://dxlr5gvor4qs5" path="res://graphics/entities/enemies/Black Knight_C/Black Knight_C/Black Knight_C_Attack02.png" id="3_m68df"]
@@ -455,4 +456,5 @@ animations = [{
 
 [resource]
 script = ExtResource("1_f3gp1")
+display_name = "Gallows Rider"
 sprite_frames = SubResource("SpriteFrames_kr8kh")
