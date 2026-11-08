@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnptggb0vwiy2"
-path="res://.godot/imported/Black_knight_danger_zone_frames.png-18d461648670d63566688d1861503842.ctex"
+uid="uid://0eckk8tlni58"
+path="res://.godot/imported/Flame_golem_dash_danger_zone.png-aa4415a11d7b6987bae3ecf04c54edba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/Black Knight_A/Danger Zone/Black_knight_danger_zone_frames.png"
-dest_files=["res://.godot/imported/Black_knight_danger_zone_frames.png-18d461648670d63566688d1861503842.ctex"]
+source_file="res://graphics/entities/enemies/Flame Golem/Danger Zone/Flame_golem_dash_danger_zone.png"
+dest_files=["res://.godot/imported/Flame_golem_dash_danger_zone.png-aa4415a11d7b6987bae3ecf04c54edba.ctex"]
 
 [params]
 

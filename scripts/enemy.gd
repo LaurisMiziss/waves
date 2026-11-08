@@ -22,7 +22,7 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @export var data: EnemyData
 @export var walls: TileMapLayer
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var danger_zone_sprite: AnimatedSprite2D = $DangerZoneSprite2D
+@onready var danger_zone_sprite: AnimatedSprite2D = $Visuals/DangerZoneSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
@@ -69,6 +69,8 @@ func _ready() -> void:
 	apply_box(collision_shape, data.body_collision, false)
 	apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
 	current_hurtbox = data.default_hurtbox
+	danger_zone_sprite.stop()
+	danger_zone_sprite.hide()
 	
 	# Stats.
 	current_hp = data.max_hp
@@ -114,6 +116,21 @@ func _ready() -> void:
 	
 	# Dash attack.
 	if data.has_third_attack:
+		var config := data.dash_danger_zone_config
+		
+		if config == null or config.sprite == null:
+			hide_danger_zone()
+			push_error("Missing danger zone configuration.")
+			return
+			
+		var frames: SpriteFrames = config.sprite
+		
+		if not frames.has_animation(&"Dash_Danger_Zone"):
+			push_error("Missing danger zone configuration frames.")
+			
+		else:
+			merge_sprite_frames(frames)
+				
 		attack_set[Attacks.THIRD_ATT] = {
 			"damage": data.third_attack_damage,
 			"range": data.third_attack_range,
@@ -127,16 +144,18 @@ func _ready() -> void:
 	
 	# AoE.
 	if data.has_fourth_attack:
-		var config := data.danger_zone_config
+		var config := data.aoe_danger_zone_config
 		
 		if config == null or config.sprite == null:
 			push_error("Missing danger zone configuration.")
 			
+		var frames: SpriteFrames = config.sprite
+		
+		if not frames.has_animation(&"AoE_Danger_Zone"):
+			push_error("Missing danger zone configuration frames.")
+			
 		else:
-			danger_zone_sprite.sprite_frames = config.sprite
-			danger_zone_sprite.position = config.position
-			danger_zone_sprite.scale = config.scale
-			danger_zone_sprite.stop()
+			merge_sprite_frames(frames)
 			
 		attack_set[Attacks.FOURTH_ATT] = {
 			"damage": data.fourth_attack_damage,
@@ -153,7 +172,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if state == States.DEAD:
 		return
-	
+		
 	attack_cooldown_left = maxf(
 		attack_cooldown_left - delta,
 		0.0
@@ -416,7 +435,12 @@ func update_animation() -> void:
 	
 	match state:
 		States.CHASE:
-			animation_player.play(&"Run")
+			if direction.is_zero_approx():
+				animation_player.play(&"Idle")
+				
+			else:
+				animation_player.play(&"Run")
+				
 		States.IDLE:
 			animation_player.play(&"Idle")
 
@@ -502,7 +526,6 @@ func on_shoot() -> void:
 
 func calc_nav() -> void:
 	if nav_agent.is_navigation_finished():
-		state = States.IDLE
 		direction = Vector2.ZERO
 		return
 	
@@ -569,38 +592,54 @@ func has_line_of_sight() -> bool:
 	return false
 
 
-func update_danger_zone_frame(index: int) -> void:
-	if state != States.ATTACK or active_attack != Attacks.FOURTH_ATT:
+func update_danger_zone_frame(index: int, attack: Attacks = Attacks.FOURTH_ATT) -> void:
+	if state != States.ATTACK or attack != active_attack:
 		return
 		
-	var config := data.danger_zone_config
-	var frames := danger_zone_sprite.sprite_frames
+	if attack != Attacks.THIRD_ATT and attack != Attacks.FOURTH_ATT:
+		return
+		
+	var config := data.aoe_danger_zone_config if attack == Attacks.FOURTH_ATT else data.dash_danger_zone_config
+	var frames: SpriteFrames = config.sprite
 	
 	if config == null or frames == null:
 		hide_danger_zone()
 		push_error("Missing danger zone configuration.")
 		return
 		
-	if not frames.has_animation(&"Danger_Zone"):
+	var animation_name: StringName = (
+		&"AoE_Danger_Zone" if attack == Attacks.FOURTH_ATT else &"Dash_Danger_Zone"
+	)
+	
+	if not frames.has_animation(animation_name):
 		hide_danger_zone()
 		push_error("Missing danger zone animation.")
 		return
 		
-	var frame_count := frames.get_frame_count(&"Danger_Zone")
+	var frame_count := frames.get_frame_count(animation_name)
 	
 	if index < 0 or index >= frame_count:
 		hide_danger_zone()
 		push_error("Incorrect danger zone frame index.")
 		return
-	
-	var facing_sign := -1.0 if sprite.flip_h else 1.0
-	danger_zone_sprite.position = Vector2(
-		config.position.x * facing_sign,
-		config.position.y
-	)
-	
-	danger_zone_sprite.animation = &"Danger_Zone"
+		
+	danger_zone_sprite.animation = animation_name
 	danger_zone_sprite.frame = index
+	danger_zone_sprite.scale = config.scale
+	danger_zone_sprite.flip_h = false
+	
+	if attack == Attacks.THIRD_ATT:
+		var angle := att_direction.angle()
+		danger_zone_sprite.rotation = angle
+		danger_zone_sprite.position = config.position.rotated(angle)
+		
+	else:
+		var facing_sign := -1.0 if sprite.flip_h else 1.0
+		danger_zone_sprite.rotation = 0.0
+		danger_zone_sprite.position = Vector2(
+			config.position.x * facing_sign,
+			config.position.y
+		)
 	danger_zone_sprite.show()
 
 
@@ -619,4 +658,30 @@ func update_global_position(_value: Vector2) -> void:
 
 
 func reset_hurtbox() -> void:
-	apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
+	current_hurtbox = data.default_hurtbox
+	apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+
+
+func merge_sprite_frames(source: SpriteFrames) -> void:
+	var target := danger_zone_sprite.sprite_frames.duplicate()
+	for anim_name in source.get_animation_names():
+		if target.has_animation(anim_name):
+			continue
+			
+		target.add_animation(anim_name)
+		target.set_animation_speed(
+			anim_name,
+			source.get_animation_speed(anim_name)
+		)
+		target.set_animation_loop(
+			anim_name,
+			source.get_animation_loop(anim_name)
+		)
+		
+		for i in range(source.get_frame_count(anim_name)):
+			var texture: Texture2D = source.get_frame_texture(anim_name, i)
+			var duration: float = source.get_frame_duration(anim_name, i)
+			
+			target.add_frame(anim_name, texture, duration)
+			
+	danger_zone_sprite.sprite_frames = target

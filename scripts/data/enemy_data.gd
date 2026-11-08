@@ -56,6 +56,7 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var third_attack_y_tolerance: float = 8.0
 @export var third_attack_hitboxes: Array[BoxData] = []
 @export var third_attack_hurtboxes: Array[BoxData] = []
+@export var dash_danger_zone_config: DangerZoneData
 
 @export_group("Fourth attack")
 @export var has_fourth_attack : bool
@@ -66,7 +67,7 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var fourth_attack_y_tolerance: float = 8.0
 @export var fourth_attack_hitboxes: Array[BoxData] = []
 @export var fourth_attack_hurtboxes: Array[BoxData] = []
-@export var danger_zone_config: DangerZoneData
+@export var aoe_danger_zone_config: DangerZoneData
 
 @export_group("Projectile information")
 @export var projectile_speed: float = 0.0
