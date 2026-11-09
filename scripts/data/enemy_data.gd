@@ -70,17 +70,9 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var aoe_danger_zone_config: DangerZoneData
 
 @export_group("Projectile information")
-@export var projectile_speed: float = 0.0
-@export var projectile_scale: Vector2 = Vector2.ONE
-@export var default_projectile_hitbox: BoxData
-@export var projectile_hitboxes: Array[BoxData]
-# what if make projectiles redirectable, if player hits with sword in right moment?
-# what if some projectiles disappear on contact, while others explode
+@export var projectile: ProjectileData
 
 @export_group("Visuals")
-# checks if this enemy has left side spritesheet
 @export var has_left_side_sprite: bool = false
 @export var sprite_frames: SpriteFrames
 @export var animation_library: AnimationLibrary
-@export var projectile_frames: SpriteFrames
-@export var projectile_animation_library: AnimationLibrary

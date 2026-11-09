@@ -5,15 +5,10 @@ signal health_changed(current_hp: float, max_hp: float)
 signal died(enemy: Enemy)
 signal shoot(
 	pos: Vector2,
-	direction: Vector2,
-	hitbox: BoxData,
-	hitboxes: Array[BoxData],
-	speed: float,
-	sprite: SpriteFrames,
-	scale: Vector2,
-	anim_lib: AnimationLibrary,
-	damage: float,
-	shooter: Node2D
+	dir: Vector2,
+	shooter: Node2D,
+	projectile_config: ProjectileData,
+	damage: float
 )
 
 enum States { IDLE, CHASE, ATTACK, HURT, DEAD }
@@ -203,7 +198,6 @@ func update_behaviour() -> void:
 		direction = offset.normalized()
 		return
 		
-	
 	var attack := choose_attack(offset.length())
 	
 	if attack != Attacks.NULL and has_line_of_sight():
@@ -504,23 +498,18 @@ func cleanup() -> void:
 
 
 func on_shoot() -> void:
-	if state == States.ATTACK:
+	if state == States.ATTACK or not active_attack:
 		var projectile_direction := att_direction.normalized()
 		var random_skew := randf_range(0.0, 0.1)
 		shoot.emit(
-			global_position,
+			sprite.global_position,
 			Vector2(
 				projectile_direction.x, 
 				projectile_direction.y - random_skew
 			).normalized(),
-			data.default_projectile_hitbox,
-			data.projectile_hitboxes,
-			data.projectile_speed,
-			data.projectile_frames,
-			data.projectile_scale,
-			data.projectile_animation_library,
-			attack_set[active_attack]["damage"],
-			self
+			self,
+			data.projectile,
+			attack_set[active_attack]["damage"]
 		)
 
 

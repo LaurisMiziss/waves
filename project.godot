@@ -71,6 +71,7 @@ primary_attack={
 2d_physics/layer_3="Enemy CS"
 2d_physics/layer_6="Player HurtBox"
 2d_physics/layer_7="Enemy Hurtbox"
+2d_physics/layer_8="Player Sword Swing"
 
 [physics]
 

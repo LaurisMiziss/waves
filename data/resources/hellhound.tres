@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_dblim"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="2_teg20"]
 [ext_resource type="Texture2D" uid="uid://c5bngn6g5g2yv" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Attack01.png" id="3_j6jww"]
+[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="3_k46db"]
 [ext_resource type="Texture2D" uid="uid://dimb3qdiqpqy8" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Idle.png" id="4_377oe"]
 [ext_resource type="Texture2D" uid="uid://dn25qif7wqynr" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Attack02.png" id="4_qc0y1"]
 [ext_resource type="Texture2D" uid="uid://1yoaib2hfvhr" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Death.png" id="5_k46db"]

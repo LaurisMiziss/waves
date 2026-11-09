@@ -1,63 +1,80 @@
 extends Area2D
 
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
 var flying: bool = false
 var impacted: bool = false
-
 var direction: Vector2 = Vector2.ZERO
 var speed: float = 0.0
 var damage: float = 0.0
+var redirectable: bool = false
 var shooter: Node2D
+var projectile_config: ProjectileData
 var hitboxes: Array[BoxData] = []
+var sprite_configs: Array[SpriteData] = []
 
 
 func _physics_process(delta: float) -> void:
 	if flying:
 		global_position += direction * speed * delta
 
-# will calc one more time direction to knight's body
+
 func setup(
 		new_pos: Vector2,
 		new_dir: Vector2,
-		new_hitbox: BoxData,
-		new_hitboxes: Array[BoxData],
-		new_speed: float,
-		new_sprite: SpriteFrames,
-		new_scale: Vector2,
-		new_anim_lib: AnimationLibrary,
-		new_damage: float,
-		new_shooter: Node2D
+		new_shooter: Node2D,
+		new_projectile_config: ProjectileData,
+		new_damage: float
 	) -> void:
+	if not new_projectile_config:
+		push_error("Missing projectile configuration.")
+		return
+		
 	global_position = new_pos
 	direction = new_dir
-	
-	if not apply_box(new_hitbox):
-		return
-	hitboxes = new_hitboxes
 	global_rotation = direction.angle()
-	speed = new_speed
-	
-	if not new_sprite:
-		return
-	sprite.sprite_frames = new_sprite
-	sprite.scale = new_scale
-	damage = new_damage
 	shooter = new_shooter
+	projectile_config = new_projectile_config
+	damage = new_damage
+		
+	if not projectile_config.default_hitbox:
+		push_error("Missing projectile's hitbox configuration.")
+		return
+		
+	hitboxes = projectile_config.hitboxes
+	apply_box(projectile_config.default_hitbox)
+		
+	if not projectile_config.default_sprite_config:
+		push_error("Missing projectile's sprite configuration.")
+		return
 	
+	sprite_configs = projectile_config.sprite_config
+	var sprite_config: SpriteData = projectile_config.default_sprite_config
+	
+	sprite.position = sprite_config.position
+	sprite.scale = sprite_config.scale
+	sprite.rotation = deg_to_rad(sprite_config.rotation_degrees)
+	sprite.skew = sprite_config.skew
+		
 	if animation_player.has_animation_library(&""):
 		animation_player.remove_animation_library(&"")
 		
-	if not new_anim_lib:
+	if not projectile_config.animation_library:
 		return
+		
 	animation_player.add_animation_library(
 		&"",
-		new_anim_lib
+		projectile_config.animation_library
 	)
 	
-	if sprite.sprite_frames.has_animation(&"Projectile") and animation_player.has_animation(&"Fly"):
+	if (
+		projectile_config.sprite_frames.has_animation(&"Projectile") and 
+		animation_player.has_animation(&"Fly")
+	):
+		sprite.sprite_frames = projectile_config.sprite_frames
 		flying = true
 		animation_player.play(&"Fly")
 		
@@ -128,3 +145,20 @@ func impact() -> void:
 	set_deferred("monitoring", false)
 	
 	queue_free()
+
+
+func disable_monitoring() -> void:
+	monitoring = false
+
+
+func apply_sprite_config(index: int) -> void:
+	if index < 0 or index >= sprite_configs.size():
+		push_error("Missing sprite configuration.")
+		return
+		
+	var config = projectile_config.sprite_config[index]
+	
+	sprite.position = config.position
+	sprite.scale = config.scale
+	sprite.rotation = deg_to_rad(config.rotation_degrees)
+	sprite.skew = config.skew

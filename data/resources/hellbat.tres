@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_4os7c"]
 [ext_resource type="Texture2D" uid="uid://cfcookg2ippnt" path="res://graphics/entities/enemies/Hellbat/Hellbat/Hellbat_Attack02.png" id="2_dbd8g"]
 [ext_resource type="Texture2D" uid="uid://cgo0wyncr5ngy" path="res://graphics/entities/enemies/Hellbat/Hellbat/Hellbat_Attack01.png" id="3_5worr"]
+[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="3_hhywe"]
 [ext_resource type="Texture2D" uid="uid://pa236xu8shmi" path="res://graphics/entities/enemies/Hellbat/Hellbat/Hellbat_Death.png" id="4_5worr"]
 [ext_resource type="Texture2D" uid="uid://dlfhmiowlkdvq" path="res://graphics/entities/enemies/Hellbat/Hellbat/Hellbat_Flying.png" id="4_odtbv"]
 [ext_resource type="Texture2D" uid="uid://d0s1c6fg5vsya" path="res://graphics/entities/enemies/Hellbat/Hellbat/Hellbat_Hurt.png" id="5_odtbv"]

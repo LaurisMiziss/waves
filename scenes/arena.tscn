@@ -4,8 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://8km2o1cmhl2l" path="res://scenes/floor_and_objects.tscn" id="2_7ft05"]
 [ext_resource type="PackedScene" uid="uid://fwywgdp4iu8t" path="res://scenes/player.tscn" id="2_olpmc"]
 [ext_resource type="PackedScene" uid="uid://so26u564abu" path="res://scenes/enemy.tscn" id="3_olpmc"]
-[ext_resource type="Resource" uid="uid://dqmeys2flecyd" path="res://data/resources/knight_a.tres" id="6_4ag8t"]
-[ext_resource type="Resource" uid="uid://cj06vcn4otiua" path="res://data/resources/demon_b.tres" id="6_dpxgc"]
 
 [node name="Arena" type="Node2D" unique_id=1023943585]
 script = ExtResource("1_xdvfk")
@@ -24,17 +22,8 @@ y_sort_enabled = true
 [node name="Enemies" type="Node2D" parent="WorldObjects" unique_id=1553621091]
 y_sort_enabled = true
 
-[node name="Enemy" parent="WorldObjects/Enemies" unique_id=757742898 node_paths=PackedStringArray("walls") instance=ExtResource("3_olpmc")]
-position = Vector2(45, -87)
-walls = NodePath("../../Buildings/FloorAndObjects")
-
-[node name="Enemy3" parent="WorldObjects/Enemies" unique_id=1148386942 node_paths=PackedStringArray("walls") instance=ExtResource("3_olpmc")]
-position = Vector2(-82, -88)
-data = ExtResource("6_dpxgc")
-walls = NodePath("../../Buildings/FloorAndObjects")
-
 [node name="Enemy2" parent="WorldObjects/Enemies" unique_id=1426482428 node_paths=PackedStringArray("walls") instance=ExtResource("3_olpmc")]
-data = ExtResource("6_4ag8t")
+position = Vector2(69, -64)
 walls = NodePath("../../Buildings/FloorAndObjects")
 
 [node name="Projectiles" type="Node2D" parent="WorldObjects" unique_id=637739782]
