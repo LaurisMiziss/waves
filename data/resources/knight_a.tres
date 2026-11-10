@@ -5,28 +5,29 @@
 [ext_resource type="AnimationLibrary" uid="uid://df3dvaqwbin6t" path="res://data/libraries/knight_a_animations.res" id="1_sol3h"]
 [ext_resource type="Texture2D" uid="uid://cgw227jwsxdio" path="res://graphics/entities/enemies/Black Knight_A/Black Knight_A/Black Knight_A_Attack01.png" id="2_3dep5"]
 [ext_resource type="Texture2D" uid="uid://bmqig3f0v6u00" path="res://graphics/entities/enemies/Black Knight_A/Black Knight_A/Black Knight_A_Idle.png" id="2_7x7aq"]
-[ext_resource type="Texture2D" uid="uid://bnptggb0vwiy2" path="res://graphics/entities/enemies/Black Knight_A/Danger Zone/Black_knight_aoe_danger_zone_frames.png" id="3_0lqc2"]
 [ext_resource type="Texture2D" uid="uid://clx0u8dry01vp" path="res://graphics/entities/enemies/Black Knight_A/Black Knight_A/Black Knight_A_Attack02.png" id="3_8wnlc"]
 [ext_resource type="Texture2D" uid="uid://c6fdkxwla17os" path="res://graphics/entities/enemies/Black Knight_A/Black Knight_A/Black Knight_A_Death.png" id="3_tjcll"]
 [ext_resource type="Script" uid="uid://cyqcd087mws0w" path="res://scripts/data/danger_zone_data.gd" id="3_tutje"]
+[ext_resource type="Texture2D" uid="uid://w767pux1xg5c" path="res://graphics/danger_zones/oathbound/aoe_frames.png" id="3_xb12o"]
 [ext_resource type="Texture2D" uid="uid://cl1hblba1iy4t" path="res://graphics/entities/enemies/Black Knight_A/Black Knight_A/Black Knight_A_Hurt.png" id="4_8wnlc"]
 [ext_resource type="Texture2D" uid="uid://dy4ox53v68vji" path="res://graphics/entities/enemies/Black Knight_A/Black Knight_A/Black Knight_A_Attack03.png" id="4_cu7x7"]
-[ext_resource type="Texture2D" uid="uid://t8eun6kj8xkr" path="res://graphics/entities/enemies/Black Knight_A/Danger Zone/Black_knight_dash_danger_zone_frames.png" id="5_xb12o"]
+[ext_resource type="Texture2D" uid="uid://rqvyc8qpw0wv" path="res://graphics/danger_zones/oathbound/dash_arrow_frames.png" id="5_yln1y"]
+[ext_resource type="Texture2D" uid="uid://d0t4nmy2lvyt" path="res://graphics/danger_zones/oathbound/dash_base_frames.png" id="6_4ybmp"]
 [ext_resource type="Texture2D" uid="uid://df2fq8ns0fvk7" path="res://graphics/entities/enemies/Black Knight_A/Black Knight_A/Black Knight_A_Walk.png" id="6_cu7x7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p0dh5"]
-atlas = ExtResource("3_0lqc2")
-region = Rect2(0, 0, 240, 150)
+atlas = ExtResource("3_xb12o")
+region = Rect2(0, 0, 724, 724)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u0oyk"]
-atlas = ExtResource("3_0lqc2")
-region = Rect2(240, 0, 240, 150)
+atlas = ExtResource("3_xb12o")
+region = Rect2(724, 0, 724, 724)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x12v5"]
-atlas = ExtResource("3_0lqc2")
-region = Rect2(480, 0, 240, 150)
+atlas = ExtResource("3_xb12o")
+region = Rect2(1448, 0, 724, 724)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_w8i8w"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_ile5s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -39,15 +40,14 @@ animations = [{
 "texture": SubResource("AtlasTexture_x12v5")
 }],
 "loop": 0,
-"name": &"AoE_Danger_Zone",
+"name": &"AOE",
 "speed": 5.0
 }]
 
-[sub_resource type="Resource" id="Resource_8qclf"]
+[sub_resource type="Resource" id="Resource_wtq4b"]
 script = ExtResource("3_tutje")
-sprite = SubResource("SpriteFrames_w8i8w")
-position = Vector2(4, 0)
-scale = Vector2(0.533, 0.373)
+sprite = SubResource("SpriteFrames_ile5s")
+scale = Vector2(0.1, 0.1)
 metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_otmr2"]
@@ -60,18 +60,18 @@ position = Vector2(0, -8)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p2q8e"]
-atlas = ExtResource("5_xb12o")
+atlas = ExtResource("5_yln1y")
 region = Rect2(0, 0, 724, 724)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_egu2e"]
-atlas = ExtResource("5_xb12o")
+atlas = ExtResource("5_yln1y")
 region = Rect2(724, 0, 724, 724)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2ssmj"]
-atlas = ExtResource("5_xb12o")
+atlas = ExtResource("5_yln1y")
 region = Rect2(1448, 0, 724, 724)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_j0cyh"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_shcg2"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -84,15 +84,51 @@ animations = [{
 "texture": SubResource("AtlasTexture_2ssmj")
 }],
 "loop": 0,
-"name": &"Dash_Danger_Zone",
+"name": &"Dash_Arrow",
 "speed": 5.0
 }]
 
-[sub_resource type="Resource" id="Resource_wtq4b"]
+[sub_resource type="Resource" id="Resource_s1ycm"]
 script = ExtResource("3_tutje")
-sprite = SubResource("SpriteFrames_j0cyh")
-position = Vector2(25, -1)
-scale = Vector2(0.1, 0.09)
+sprite = SubResource("SpriteFrames_shcg2")
+position = Vector2(40, 0)
+scale = Vector2(0.1, 0.1)
+metadata/_custom_type_script = "uid://cyqcd087mws0w"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2blnx"]
+atlas = ExtResource("6_4ybmp")
+region = Rect2(0, 0, 490, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knouv"]
+atlas = ExtResource("6_4ybmp")
+region = Rect2(490, 0, 490, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho1wc"]
+atlas = ExtResource("6_4ybmp")
+region = Rect2(980, 0, 490, 640)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0wcc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2blnx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knouv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho1wc")
+}],
+"loop": 0,
+"name": &"Dash_Base",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_j0cyh"]
+script = ExtResource("3_tutje")
+sprite = SubResource("SpriteFrames_g0wcc")
+position = Vector2(0, 2)
+scale = Vector2(0.02, 0.02)
 metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3831w"]
@@ -851,7 +887,8 @@ third_attack_range = 76.0
 third_attack_cooldown = 2.2
 third_attack_hitboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_0lqc2"), SubResource("Resource_yln1y"), SubResource("Resource_4ybmp"), SubResource("Resource_gipwm"), SubResource("Resource_0ct4q"), SubResource("Resource_f8w1s")])
 third_attack_hurtboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_fewy2"), SubResource("Resource_guv3t"), SubResource("Resource_tsogn"), SubResource("Resource_0h62f")])
-dash_danger_zone_config = SubResource("Resource_wtq4b")
+dash_danger_zone_base = SubResource("Resource_j0cyh")
+dash_danger_zone_arrow = SubResource("Resource_s1ycm")
 has_fourth_attack = true
 fourth_attack_damage = 25.0
 fourth_attack_range = 48.0
@@ -859,6 +896,6 @@ fourth_attack_cooldown = 2.8
 fourth_attack_y_tolerance = 12.0
 fourth_attack_hitboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_rforl"), SubResource("Resource_7nclq"), SubResource("Resource_otmr2"), SubResource("Resource_ssyw4")])
 fourth_attack_hurtboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_xmwuc"), SubResource("Resource_haa67"), SubResource("Resource_0o6ll"), SubResource("Resource_xt1ev"), SubResource("Resource_c3rdj"), SubResource("Resource_juh8f")])
-aoe_danger_zone_config = SubResource("Resource_8qclf")
+aoe_danger_zone = SubResource("Resource_wtq4b")
 sprite_frames = SubResource("SpriteFrames_40l06")
 animation_library = ExtResource("1_sol3h")

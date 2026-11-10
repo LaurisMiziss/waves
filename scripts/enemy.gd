@@ -13,11 +13,15 @@ signal shoot(
 
 enum States { IDLE, CHASE, ATTACK, HURT, DEAD }
 enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
+enum DZ_Animations { DASH_BASE, DASH_ARROW, AOE }
 
 @export var data: EnemyData
 @export var walls: TileMapLayer
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var danger_zone_sprite: AnimatedSprite2D = $Visuals/DangerZoneSprite2D
+@onready var dz_base_sprite: AnimatedSprite2D = $Visuals/DangerZoneBaseSprite2D
+@onready var rotation_node: Node2D = $Visuals/DangerZoneBaseSprite2D/Rotation
+@onready var dz_arrow_sprite: AnimatedSprite2D = $Visuals/DangerZoneBaseSprite2D/Rotation/DangerZoneArrowSprite2D
+@onready var dz_aoe_sprite: AnimatedSprite2D = $Visuals/DangerZoneAOESprite2d
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
@@ -64,8 +68,13 @@ func _ready() -> void:
 	apply_box(collision_shape, data.body_collision, false)
 	apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
 	current_hurtbox = data.default_hurtbox
-	danger_zone_sprite.stop()
-	danger_zone_sprite.hide()
+
+	dz_base_sprite.stop()
+	dz_arrow_sprite.stop()
+	dz_aoe_sprite.stop()
+	dz_base_sprite.hide()
+	dz_arrow_sprite.hide()
+	dz_aoe_sprite.hide()
 	
 	# Stats.
 	current_hp = data.max_hp
@@ -111,21 +120,9 @@ func _ready() -> void:
 	
 	# Dash attack.
 	if data.has_third_attack:
-		var config := data.dash_danger_zone_config
+		validate_danger_zone_config(dz_base_sprite, data.dash_danger_zone_base, &"Dash_Base")
+		validate_danger_zone_config(dz_arrow_sprite, data.dash_danger_zone_arrow, &"Dash_Arrow")
 		
-		if config == null or config.sprite == null:
-			hide_danger_zone()
-			push_error("Missing danger zone configuration.")
-			return
-			
-		var frames: SpriteFrames = config.sprite
-		
-		if not frames.has_animation(&"Dash_Danger_Zone"):
-			push_error("Missing danger zone configuration frames.")
-			
-		else:
-			merge_sprite_frames(frames)
-				
 		attack_set[Attacks.THIRD_ATT] = {
 			"damage": data.third_attack_damage,
 			"range": data.third_attack_range,
@@ -139,19 +136,8 @@ func _ready() -> void:
 	
 	# AoE.
 	if data.has_fourth_attack:
-		var config := data.aoe_danger_zone_config
+		validate_danger_zone_config(dz_aoe_sprite, data.aoe_danger_zone, &"AOE")
 		
-		if config == null or config.sprite == null:
-			push_error("Missing danger zone configuration.")
-			
-		var frames: SpriteFrames = config.sprite
-		
-		if not frames.has_animation(&"AoE_Danger_Zone"):
-			push_error("Missing danger zone configuration frames.")
-			
-		else:
-			merge_sprite_frames(frames)
-			
 		attack_set[Attacks.FOURTH_ATT] = {
 			"damage": data.fourth_attack_damage,
 			"range": data.fourth_attack_range,
@@ -497,6 +483,11 @@ func cleanup() -> void:
 		state = States.IDLE
 
 
+func reset_hurtbox() -> void:
+	current_hurtbox = data.default_hurtbox
+	apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+
+
 func on_shoot() -> void:
 	if state == States.ATTACK or not active_attack:
 		var projectile_direction := att_direction.normalized()
@@ -512,7 +503,7 @@ func on_shoot() -> void:
 			attack_set[active_attack]["damage"]
 		)
 
-
+# NAVIGATION
 func calc_nav() -> void:
 	if nav_agent.is_navigation_finished():
 		direction = Vector2.ZERO
@@ -580,97 +571,74 @@ func has_line_of_sight() -> bool:
 		
 	return false
 
+# DANGER ZONE
+func validate_danger_zone_config(
+	target: AnimatedSprite2D,
+	config: DangerZoneData,
+	anim_name: StringName
+) -> void:
+	if not config or not anim_name:
+		push_error("Missing danger zone configuration or animation name.")
+		return
+		
+	if not config.sprite:
+		push_error("Missing danger zone sprite.")
+		return
+		
+	if not config.sprite.has_animation(anim_name):
+		push_error("Missing danger zone animation.")
+		return
+		
+	target.sprite_frames = config.sprite
+	target.position = config.position
+	target.scale = config.scale
+	target.skew = config.skew
+	target.animation = anim_name
 
-func update_danger_zone_frame(index: int, attack: Attacks = Attacks.FOURTH_ATT) -> void:
+
+func update_danger_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) -> void:
 	if state != States.ATTACK or attack != active_attack:
 		return
 		
 	if attack != Attacks.THIRD_ATT and attack != Attacks.FOURTH_ATT:
 		return
 		
-	var config := data.aoe_danger_zone_config if attack == Attacks.FOURTH_ATT else data.dash_danger_zone_config
-	var frames: SpriteFrames = config.sprite
-	
-	if config == null or frames == null:
-		hide_danger_zone()
-		push_error("Missing danger zone configuration.")
-		return
-		
-	var animation_name: StringName = (
-		&"AoE_Danger_Zone" if attack == Attacks.FOURTH_ATT else &"Dash_Danger_Zone"
-	)
-	
-	if not frames.has_animation(animation_name):
-		hide_danger_zone()
-		push_error("Missing danger zone animation.")
-		return
-		
-	var frame_count := frames.get_frame_count(animation_name)
-	
-	if index < 0 or index >= frame_count:
-		hide_danger_zone()
-		push_error("Incorrect danger zone frame index.")
-		return
-		
-	danger_zone_sprite.animation = animation_name
-	danger_zone_sprite.frame = index
-	danger_zone_sprite.scale = config.scale
-	danger_zone_sprite.flip_h = false
-	
 	if attack == Attacks.THIRD_ATT:
-		var angle := att_direction.angle()
-		danger_zone_sprite.rotation = angle
-		danger_zone_sprite.position = config.position.rotated(angle)
+		var base_frame_count := dz_base_sprite.sprite_frames.get_frame_count(&"Dash_Base")
+		var arrow_frame_count := dz_arrow_sprite.sprite_frames.get_frame_count(&"Dash_Arrow")
+		
+		if index < 0 or (index >= base_frame_count or index >= arrow_frame_count):
+			hide_danger_zone()
+			push_error("Incorrect danger zone frame index.")
+			return
+			
+		dz_base_sprite.frame = index
+		dz_arrow_sprite.frame = index
+		rotation_node.rotation = att_direction.angle()
+		
+		dz_base_sprite.show()
+		dz_arrow_sprite.show()
 		
 	else:
+		var aoe_frame_count := dz_aoe_sprite.sprite_frames.get_frame_count(&"AOE")
+		
+		if index < 0 or index >= aoe_frame_count:
+			hide_danger_zone()
+			push_error("Incorrect danger zone frame index.")
+			return
+			
+		dz_aoe_sprite.frame = index
 		var facing_sign := -1.0 if sprite.flip_h else 1.0
-		danger_zone_sprite.rotation = 0.0
-		danger_zone_sprite.position = Vector2(
-			config.position.x * facing_sign,
-			config.position.y
-		)
-	danger_zone_sprite.show()
+		dz_aoe_sprite.flip_h = false
+		dz_aoe_sprite.position.x = data.aoe_danger_zone.position.x * facing_sign
+		
+		dz_aoe_sprite.show()
 
 
 func hide_danger_zone() -> void:
-	danger_zone_sprite.hide()
-
-# would need to update collision_shape, and make an await query to move enemy
-# even if anmation was interrupted, but it reached that point that enemy should change position
-func update_global_position(_value: Vector2) -> void:
-	#collision shape should be changed in moment and return to default after
-	#while enemy should be default and update position only in the end or when was scheduled
-	#collision_shape.position += value
-	pass
-	#var facing_sign := -1.0 if sprite.flip_h else 1.0
-	#global_position += value * facing_sign
-
-
-func reset_hurtbox() -> void:
-	current_hurtbox = data.default_hurtbox
-	apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
-
-
-func merge_sprite_frames(source: SpriteFrames) -> void:
-	var target := danger_zone_sprite.sprite_frames.duplicate()
-	for anim_name in source.get_animation_names():
-		if target.has_animation(anim_name):
-			continue
-			
-		target.add_animation(anim_name)
-		target.set_animation_speed(
-			anim_name,
-			source.get_animation_speed(anim_name)
-		)
-		target.set_animation_loop(
-			anim_name,
-			source.get_animation_loop(anim_name)
-		)
+	if active_attack == Attacks.THIRD_ATT:
+		dz_base_sprite.hide()
+		dz_arrow_sprite.hide()
 		
-		for i in range(source.get_frame_count(anim_name)):
-			var texture: Texture2D = source.get_frame_texture(anim_name, i)
-			var duration: float = source.get_frame_duration(anim_name, i)
-			
-			target.add_frame(anim_name, texture, duration)
-			
-	danger_zone_sprite.sprite_frames = target
+	else:
+		dz_aoe_sprite.hide()

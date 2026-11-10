@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://bi47ir3y6y46c"]
+
+[ext_resource type="Script" uid="uid://fmodilq8r2hy" path="res://scripts/effect.gd" id="1_5m5dw"]
+[ext_resource type="Texture2D" uid="uid://b20o4vg2uix3v" path="res://graphics/effects/Explosion_Lava [size96] [frames16].png" id="1_75f6q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xmwuc"]
+radius = 21.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5m5dw"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmlo3"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kunr"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0g5x7"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7tlp"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emrr1"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bydw"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3ras"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84v0c"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(768, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgiot"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(864, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cy61"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(960, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7id66"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(1056, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udrox"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(1152, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dt1oc"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(1248, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ot8e0"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(1344, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58xxx"]
+atlas = ExtResource("1_75f6q")
+region = Rect2(1440, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_knchs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5m5dw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmlo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kunr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0g5x7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7tlp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emrr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bydw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3ras")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84v0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgiot")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cy61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7id66")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udrox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dt1oc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ot8e0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58xxx")
+}],
+"loop": 0,
+"name": &"Cannonball_Explosion",
+"speed": 10.0
+}]
+
+[node name="Effect" type="Area2D" unique_id=1494249920]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_5m5dw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241404075]
+shape = SubResource("CircleShape2D_xmwuc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1890052340]
+sprite_frames = SubResource("SpriteFrames_knchs")
+animation = &"Cannonball_Explosion"
+frame = 15
+frame_progress = 1.0
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

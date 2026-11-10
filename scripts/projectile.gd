@@ -1,5 +1,9 @@
 extends Area2D
 
+signal projectile_impacted(
+	pos: Vector2,
+)
+enum On_Contacts { NONE, PIERCE, EXPLODE }
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -11,6 +15,7 @@ var direction: Vector2 = Vector2.ZERO
 var speed: float = 0.0
 var damage: float = 0.0
 var redirectable: bool = false
+var on_contact: On_Contacts = On_Contacts.PIERCE
 var shooter: Node2D
 var projectile_config: ProjectileData
 var hitboxes: Array[BoxData] = []
@@ -38,7 +43,10 @@ func setup(
 	global_rotation = direction.angle()
 	shooter = new_shooter
 	projectile_config = new_projectile_config
+	redirectable = projectile_config.redirectable
+	on_contact = projectile_config.on_contact as On_Contacts
 	damage = new_damage
+	speed = projectile_config.speed
 		
 	if not projectile_config.default_hitbox:
 		push_error("Missing projectile's hitbox configuration.")
@@ -142,8 +150,9 @@ func impact() -> void:
 		
 	impacted = true
 	flying = false
-	set_deferred("monitoring", false)
+	projectile_impacted.emit(global_position)
 	
+	set_deferred("monitoring", false)
 	queue_free()
 
 

@@ -1,36 +1,9 @@
 [gd_scene format=3 uid="uid://k6ks7p4qesku"]
 
 [ext_resource type="Script" uid="uid://etkwcdgr6r2k" path="res://scripts/projectile.gd" id="1_c8fcr"]
-[ext_resource type="Texture2D" uid="uid://bo2nhcvtsylhx" path="res://graphics/entities/enemies/Ghostfire/Beam(projectile)/Ghostfire_Beam.png" id="2_6c2e5"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_md484"]
-atlas = ExtResource("2_6c2e5")
-region = Rect2(0, 0, 100, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ipns3"]
-atlas = ExtResource("2_6c2e5")
-region = Rect2(100, 0, 100, 86)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_shcg2"]
-atlas = ExtResource("2_6c2e5")
-region = Rect2(200, 0, 100, 86)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_q3m7n"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_md484")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ipns3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_shcg2")
-}],
-"loop": 0,
-"name": &"Projectile",
-"speed": 5.0
-}]
+[sub_resource type="SpriteFrames" id="SpriteFrames_softn"]
+animations = []
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gm6as"]
 
@@ -41,8 +14,8 @@ collision_mask = 33
 script = ExtResource("1_c8fcr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1894024466]
-sprite_frames = SubResource("SpriteFrames_q3m7n")
-animation = &"Projectile"
+sprite_frames = SubResource("SpriteFrames_softn")
+animation = &""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055229286]
 shape = SubResource("RectangleShape2D_gm6as")

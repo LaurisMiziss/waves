@@ -26,7 +26,7 @@ y_sort_enabled = true
 position = Vector2(69, -64)
 walls = NodePath("../../Buildings/FloorAndObjects")
 
-[node name="Projectiles" type="Node2D" parent="WorldObjects" unique_id=637739782]
+[node name="Projectiles_Effects" type="Node2D" parent="WorldObjects" unique_id=637739782]
 
 [node name="Buildings" type="Node2D" parent="WorldObjects" unique_id=357756102]
 y_sort_enabled = true

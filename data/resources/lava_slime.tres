@@ -2,56 +2,13 @@
 
 [ext_resource type="AnimationLibrary" uid="uid://7rpguq7yi44s" path="res://data/libraries/lava_slime_animations.res" id="1_fyw4m"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="1_nkap3"]
-[ext_resource type="Texture2D" uid="uid://dq4hbntnk8gdc" path="res://graphics/entities/enemies/Lava Slime/Spike(projectile)/Lava Slime_Spike.png" id="2_2xd1f"]
+[ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_fyw4m"]
 [ext_resource type="Texture2D" uid="uid://bg3sh6rd0aixf" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Attack01.png" id="2_hgh7p"]
 [ext_resource type="Texture2D" uid="uid://blicomw73fhh0" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Attack02(No spike effects).png" id="3_fyw4m"]
 [ext_resource type="Texture2D" uid="uid://ddg3ef0n1u7na" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Death.png" id="4_2xd1f"]
 [ext_resource type="Texture2D" uid="uid://kjtymoqswd2g" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Hurt.png" id="5_erh55"]
 [ext_resource type="Texture2D" uid="uid://cls1qh1gtey03" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Idle.png" id="6_xqbmq"]
 [ext_resource type="Texture2D" uid="uid://b8f4i225h7t01" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Walk.png" id="7_dgn13"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_erh55"]
-atlas = ExtResource("2_2xd1f")
-region = Rect2(0, 0, 100, 100)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xqbmq"]
-atlas = ExtResource("2_2xd1f")
-region = Rect2(100, 0, 100, 100)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dgn13"]
-atlas = ExtResource("2_2xd1f")
-region = Rect2(200, 0, 100, 100)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_45j5c"]
-atlas = ExtResource("2_2xd1f")
-region = Rect2(300, 0, 100, 100)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_myixh"]
-atlas = ExtResource("2_2xd1f")
-region = Rect2(400, 0, 100, 100)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_62okq"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_erh55")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xqbmq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dgn13")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_45j5c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_myixh")
-}],
-"loop": 0,
-"name": &"Projectile",
-"speed": 3.0
-}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s1ycm"]
 atlas = ExtResource("2_hgh7p")
@@ -334,15 +291,6 @@ animations = [{
 [resource]
 script = ExtResource("1_nkap3")
 move_speed = 20.0
-closest_attack = 1
-farthest_attack = 2
-first_basic_attack_range = 30.0
-first_basic_attack_cooldown = 2.6
 has_second_attack = true
-second_basic_attack_damage = 15.0
-second_basic_attack_range = 100.0
-second_basic_attack_cooldown = 3.0
-projectile_speed = 100.0
 sprite_frames = SubResource("SpriteFrames_b3jg0")
 animation_library = ExtResource("1_fyw4m")
-projectile_frames = SubResource("SpriteFrames_62okq")

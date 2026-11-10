@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0eckk8tlni58"
-path="res://.godot/imported/Flame_golem_dash_danger_zone.png-aa4415a11d7b6987bae3ecf04c54edba.ctex"
+uid="uid://rhb2r8p7vaqf"
+path="res://.godot/imported/flame_golem_aoe_frames.png-7384951ba18722bc4092fd0b2756b201.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/Flame Golem/Danger Zone/Flame_golem_dash_danger_zone.png"
-dest_files=["res://.godot/imported/Flame_golem_dash_danger_zone.png-aa4415a11d7b6987bae3ecf04c54edba.ctex"]
+source_file="res://graphics/entities/enemies/Flame Golem/Danger zones/flame_golem_aoe_frames.png"
+dest_files=["res://.godot/imported/flame_golem_aoe_frames.png-7384951ba18722bc4092fd0b2756b201.ctex"]
 
 [params]
 
