@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://burtmsfdaftd3"
-path="res://.godot/imported/Lava Slime_Attack02(No spike effects).png-8012b2036f9c6e4c6efeb65cc7f2a39b.ctex"
+uid="uid://b3xw8r82kjwrg"
+path="res://.godot/imported/projectile_frames.png-7bf39e97864ab2cc57aa0994cb86ba61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/Lava Slime/Lava Slime with shadows/Lava Slime_Attack02(No spike effects).png"
-dest_files=["res://.godot/imported/Lava Slime_Attack02(No spike effects).png-8012b2036f9c6e4c6efeb65cc7f2a39b.ctex"]
+source_file="res://graphics/entities/enemies/Demon_B/Projectile/projectile_frames.png"
+dest_files=["res://.godot/imported/projectile_frames.png-7bf39e97864ab2cc57aa0994cb86ba61.ctex"]
 
 [params]
 

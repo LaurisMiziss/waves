@@ -178,7 +178,7 @@ func finish_action() -> void:
 
 
 func take_damage(amount: float) -> void:
-	print(current_hp)
+	print("had:", current_hp)
 	if action == Actions.DEAD or amount <= 0.0:
 		return
 	
@@ -192,7 +192,7 @@ func take_damage(amount: float) -> void:
 		action = Actions.NONE
 
 	#health_changed.emit(current_hp, data.max_hp)
-	print(current_hp)
+	print("now:",current_hp)
 	if current_hp <= 0.0:
 		#die()
 		pass

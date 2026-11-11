@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://b2s30a74t8w5m"]
 
+[ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="1_j5krc"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="1_ph50j"]
 [ext_resource type="Texture2D" uid="uid://r650rs0rbeyt" path="res://graphics/entities/enemies/Demon_D/Demon_D/Demon_D_Attack01.png" id="2_j5krc"]
 [ext_resource type="Texture2D" uid="uid://8224p8jp1lqb" path="res://graphics/entities/enemies/Demon_D/Demon_D/Demon_D_Attack02.png" id="3_1qrc6"]

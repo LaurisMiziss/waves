@@ -2,6 +2,7 @@
 
 [ext_resource type="AnimationLibrary" uid="uid://d1e3o7v2grn4f" path="res://data/libraries/demon_a_animations.res" id="1_3bxjo"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="1_b4qag"]
+[ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_2mrbs"]
 [ext_resource type="Texture2D" uid="uid://bfpj75p3ni33e" path="res://graphics/entities/enemies/Demon_A/Demon_A/Demon_A_Attack01.png" id="2_3bxjo"]
 [ext_resource type="Texture2D" uid="uid://dprytiujmfxwi" path="res://graphics/entities/enemies/Demon_A/Demon_A/Demon_A_Attack02.png" id="3_2mrbs"]
 [ext_resource type="Texture2D" uid="uid://vd4gj70oyl1q" path="res://graphics/entities/enemies/Demon_A/Demon_A/Demon_A_Death.png" id="4_x300x"]
@@ -297,12 +298,6 @@ animations = [{
 [resource]
 script = ExtResource("1_b4qag")
 move_speed = 40.0
-closest_attack = 2
-farthest_attack = 1
-first_basic_attack_range = 26.0
-first_basic_attack_cooldown = 1.8
 has_second_attack = true
-second_basic_attack_damage = 12.0
-second_basic_attack_cooldown = 1.8
 sprite_frames = SubResource("SpriteFrames_fdggr")
 animation_library = ExtResource("1_3bxjo")

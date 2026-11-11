@@ -4,13 +4,16 @@
 [ext_resource type="AnimationLibrary" uid="uid://hmi1j1rt13tj" path="res://data/libraries/demon_b_animations.res" id="1_vox7v"]
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_o0ji1"]
 [ext_resource type="Texture2D" uid="uid://0pto73ag141w" path="res://graphics/entities/enemies/Demon_B/Demon_B/Demon_B_Attack01.png" id="2_ohvx8"]
+[ext_resource type="Script" uid="uid://cjgfpws4j0h6v" path="res://scripts/data/attack_data.gd" id="3_b2nnx"]
 [ext_resource type="AnimationLibrary" uid="uid://beh5a34520ggc" path="res://data/libraries/projectiles/demon_b_projectile_animations.res" id="3_gm6as"]
 [ext_resource type="Texture2D" uid="uid://scj8g0x65ul6" path="res://graphics/entities/enemies/Demon_B/Demon_B/Demon_B_Attack02.png" id="3_ohvx8"]
 [ext_resource type="Texture2D" uid="uid://bl8ltvlsfpv3p" path="res://graphics/entities/enemies/Demon_B/Demon_B/Demon_B_Death.png" id="3_vox7v"]
 [ext_resource type="Texture2D" uid="uid://cdbf2fu743lj7" path="res://graphics/entities/enemies/Demon_B/Demon_B/Demon_B_Hurt.png" id="4_42ibw"]
+[ext_resource type="Texture2D" uid="uid://b3xw8r82kjwrg" path="res://graphics/entities/enemies/Demon_B/Projectile/projectile_frames.png" id="4_b2nnx"]
 [ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="4_gm6as"]
-[ext_resource type="Texture2D" uid="uid://coofdvgeqg761" path="res://graphics/entities/enemies/Demon_B/Arrow(projectile)/Arrow_Demon_B_Attack01(32x32).png" id="5_i1afx"]
+[ext_resource type="Texture2D" uid="uid://cl4hryptqwi7b" path="res://graphics/entities/enemies/Demon_B/Projectile/elipse_frames.png" id="5_6olyc"]
 [ext_resource type="Texture2D" uid="uid://dtsdvtwlkogw6" path="res://graphics/entities/enemies/Demon_B/Demon_B/Demon_B_Idle.png" id="5_o0ji1"]
+[ext_resource type="AnimationLibrary" uid="uid://c4adwdosyr0k1" path="res://data/libraries/elipses/demon_b_elipse_animations.res" id="5_qmko5"]
 [ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="6_b2nnx"]
 [ext_resource type="Texture2D" uid="uid://rqcju0vqgj3u" path="res://graphics/entities/enemies/Demon_B/Demon_B/Demon_B_Walk.png" id="6_b7k3n"]
 
@@ -32,8 +35,92 @@ shape = SubResource("CircleShape2D_o0ji1")
 position = Vector2(1, -6)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
+[sub_resource type="Resource" id="Resource_xmwuc"]
+script = ExtResource("4_gm6as")
+position = Vector2(16, 1)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmko5"]
+size = Vector2(6, 4)
+
+[sub_resource type="Resource" id="Resource_oeh25"]
+script = ExtResource("2_o0ji1")
+shape = SubResource("RectangleShape2D_qmko5")
+position = Vector2(13, 0.3)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_qcbtm"]
+script = ExtResource("4_gm6as")
+position = Vector2(8, 0)
+scale = Vector2(0.66, 0.6)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
+atlas = ExtResource("5_6olyc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0wcc"]
+atlas = ExtResource("5_6olyc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_softn"]
+atlas = ExtResource("5_6olyc")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_knchs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0cyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0wcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_softn")
+}],
+"loop": 0,
+"name": &"Elipse",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bm5g0"]
+atlas = ExtResource("4_b2nnx")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2nnx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bm5g0")
+}],
+"loop": 0,
+"name": &"Projectile",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_stesq"]
+script = ExtResource("6_b2nnx")
+speed = 150.0
+projectile_sprite_frames = SubResource("SpriteFrames_b2nnx")
+elipse_sprite_frames = SubResource("SpriteFrames_knchs")
+default_hitbox = SubResource("Resource_oeh25")
+default_sprite_config = SubResource("Resource_qcbtm")
+default_elipse_sprite_config = SubResource("Resource_xmwuc")
+animation_library = ExtResource("3_gm6as")
+elipse_animation_library = ExtResource("5_qmko5")
+metadata/_custom_type_script = "uid://15c7mxvyn7t0"
+
+[sub_resource type="Resource" id="Resource_4u7m6"]
+script = ExtResource("3_b2nnx")
+attack_range = 120.0
+cooldown = 1.4
+requires_vertical_alignment = false
+projectile = SubResource("Resource_stesq")
+metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w8i8w"]
-size = Vector2(3, 6)
+size = Vector2(14, 6)
 
 [sub_resource type="Resource" id="Resource_b2nnx"]
 script = ExtResource("2_o0ji1")
@@ -48,31 +135,39 @@ position = Vector2(21, 0)
 scale = Vector2(0.67, 0.44)
 metadata/_custom_type_script = "uid://c802bcoenahic"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_otmr2"]
-atlas = ExtResource("5_i1afx")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_b7k3n"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_otmr2")
-}],
-"loop": 0,
-"name": &"Projectile",
-"speed": 5.0
-}]
-
 [sub_resource type="Resource" id="Resource_byeak"]
 script = ExtResource("6_b2nnx")
 speed = 160.0
-redirectable = true
-on_contact = 1
-sprite_frames = SubResource("SpriteFrames_b7k3n")
 default_hitbox = SubResource("Resource_b2nnx")
 default_sprite_config = SubResource("Resource_gm6as")
 animation_library = ExtResource("3_gm6as")
 metadata/_custom_type_script = "uid://15c7mxvyn7t0"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6olyc"]
+size = Vector2(15, 20.5)
+
+[sub_resource type="Resource" id="Resource_ny2mv"]
+script = ExtResource("2_o0ji1")
+shape = SubResource("RectangleShape2D_6olyc")
+position = Vector2(13, -5)
+rotation_degrees = 122.5
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ohpx"]
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_v3sqs"]
+script = ExtResource("2_o0ji1")
+shape = SubResource("CircleShape2D_0ohpx")
+position = Vector2(3, -6)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_ipns3"]
+script = ExtResource("3_b2nnx")
+animation = &"Attack_2"
+hitboxes = Array[ExtResource("2_o0ji1")]([SubResource("Resource_ny2mv")])
+hurtboxes = Array[ExtResource("2_o0ji1")]([SubResource("Resource_v3sqs")])
+metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b2nnx"]
 size = Vector2(15, 20.5)
@@ -388,13 +483,14 @@ animations = [{
 [resource]
 script = ExtResource("1_lqqgw")
 display_name = "Ashstalker"
+type = 1
+weight = 0
 sprite_position = Vector2(0, -7)
 body_collision = SubResource("Resource_b7k3n")
 default_hurtbox = SubResource("Resource_o0ji1")
 attack_spacing = 20.0
-type = 1
-weight = 0
-move_speed = 30.0
+first_attack = SubResource("Resource_4u7m6")
+second_attack = SubResource("Resource_ipns3")
 first_attack_range = 135.0
 first_attack_cooldown = 1.8
 first_attack_requires_vertical_alignment = false

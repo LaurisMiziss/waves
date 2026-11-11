@@ -4,51 +4,16 @@
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="1_t7rqr"]
 [ext_resource type="AnimationLibrary" uid="uid://dg76ikqqd503t" path="res://data/libraries/flame_golem_animations.res" id="1_w4fya"]
 [ext_resource type="Texture2D" uid="uid://djx5o1fk6y6gr" path="res://graphics/entities/enemies/Flame Golem/Flame Golem/Flame Golem_Attack01.png" id="2_dxfdp"]
-[ext_resource type="Texture2D" uid="uid://rhb2r8p7vaqf" path="res://graphics/entities/enemies/Flame Golem/Danger zones/flame_golem_aoe_frames.png" id="3_hulmc"]
 [ext_resource type="Texture2D" uid="uid://bog46v6j2hxrm" path="res://graphics/entities/enemies/Flame Golem/Flame Golem/Flame Golem_Attack03.png" id="3_t7rqr"]
 [ext_resource type="Script" uid="uid://cyqcd087mws0w" path="res://scripts/data/danger_zone_data.gd" id="3_ygdkm"]
 [ext_resource type="Texture2D" uid="uid://cvcas0f6hnpq8" path="res://graphics/entities/enemies/Flame Golem/Flame Golem/Flame Golem_Attack02.png" id="4_w4fya"]
-[ext_resource type="Texture2D" uid="uid://fusd83ycah70" path="res://graphics/entities/enemies/Flame Golem/Danger zones/flame_golem_dash_arrow_frames.png" id="5_ehneh"]
-[ext_resource type="Texture2D" uid="uid://wyyqtw0rq0uo" path="res://graphics/entities/enemies/Flame Golem/Danger zones/flame_golem_dash_base_frames.png" id="5_hulmc"]
 [ext_resource type="Texture2D" uid="uid://b1gbld0o3t5bg" path="res://graphics/entities/enemies/Flame Golem/Flame Golem/Flame Golem_Death.png" id="5_ygdkm"]
 [ext_resource type="Texture2D" uid="uid://b7dyf5e6ckh41" path="res://graphics/entities/enemies/Flame Golem/Flame Golem/Flame Golem_Hurt.png" id="6_18y12"]
 [ext_resource type="Texture2D" uid="uid://ciwcydpjl08nw" path="res://graphics/entities/enemies/Flame Golem/Flame Golem/Flame Golem_Idle.png" id="7_etkxe"]
 [ext_resource type="Texture2D" uid="uid://cbtyleivh4l20" path="res://graphics/entities/enemies/Flame Golem/Flame Golem/Flame Golem_Walk.png" id="8_hulmc"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wtq4b"]
-atlas = ExtResource("3_hulmc")
-region = Rect2(0, 0, 724, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
-atlas = ExtResource("3_hulmc")
-region = Rect2(724, 0, 724, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g0wcc"]
-atlas = ExtResource("3_hulmc")
-region = Rect2(1448, 0, 724, 724)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_s1ycm"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wtq4b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j0cyh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g0wcc")
-}],
-"loop": 0,
-"name": &"AOE",
-"speed": 5.0
-}]
-
 [sub_resource type="Resource" id="Resource_wtq4b"]
 script = ExtResource("3_ygdkm")
-sprite = SubResource("SpriteFrames_s1ycm")
-position = Vector2(22, 0)
-scale = Vector2(0.15, 0.17)
 metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wtq4b"]
@@ -60,76 +25,12 @@ shape = SubResource("CircleShape2D_wtq4b")
 position = Vector2(0, -20)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_etkxe"]
-atlas = ExtResource("5_ehneh")
-region = Rect2(0, 0, 724, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hulmc"]
-atlas = ExtResource("5_ehneh")
-region = Rect2(724, 0, 724, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vhjrp"]
-atlas = ExtResource("5_ehneh")
-region = Rect2(1448, 0, 724, 724)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_wtq4b"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_etkxe")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hulmc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vhjrp")
-}],
-"loop": 0,
-"name": &"Dash_Arrow",
-"speed": 5.0
-}]
-
 [sub_resource type="Resource" id="Resource_otmr2"]
 script = ExtResource("3_ygdkm")
-sprite = SubResource("SpriteFrames_wtq4b")
-position = Vector2(67.5, 0)
-scale = Vector2(0.15, 0.14)
 metadata/_custom_type_script = "uid://cyqcd087mws0w"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jchv6"]
-atlas = ExtResource("5_hulmc")
-region = Rect2(0, 0, 480, 670)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3daw4"]
-atlas = ExtResource("5_hulmc")
-region = Rect2(480, 0, 480, 670)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_icccs"]
-atlas = ExtResource("5_hulmc")
-region = Rect2(960, 0, 480, 670)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_etkxe"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jchv6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3daw4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_icccs")
-}],
-"loop": 0,
-"name": &"Dash_Base",
-"speed": 5.0
-}]
 
 [sub_resource type="Resource" id="Resource_fx64a"]
 script = ExtResource("3_ygdkm")
-sprite = SubResource("SpriteFrames_etkxe")
-position = Vector2(0, 8)
-scale = Vector2(0.02, 0.02)
 metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_18y12"]
@@ -180,7 +81,6 @@ script = ExtResource("1_t7rqr")
 shape = SubResource("CircleShape2D_hulmc")
 position = Vector2(22, 0)
 rotation_degrees = 34.0
-skew = 21.8
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w8i8w"]
@@ -702,13 +602,12 @@ metadata/_custom_type_script = "uid://utmx0mbxo21l"
 [resource]
 script = ExtResource("1_kugxn")
 display_name = "Flame Golem"
+weight = 2
 sprite_position = Vector2(0, -14)
 sprite_scale = Vector2(2, 2)
 body_collision = SubResource("Resource_w8i8w")
 default_hurtbox = SubResource("Resource_ygdkm")
 attack_spacing = 50.0
-weight = 2
-move_speed = 30.0
 first_attack_damage = 20.0
 first_attack_range = 42.0
 first_attack_cooldown = 1.8

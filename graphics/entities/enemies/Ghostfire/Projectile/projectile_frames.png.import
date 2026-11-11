@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfhau063qdq6l"
-path="res://.godot/imported/Lava Slime_Death.png-c49773d5b6d52a2b840548172d2448de.ctex"
+uid="uid://dcrjncvph0wf6"
+path="res://.godot/imported/projectile_frames.png-1364cc0a0623fcfd82e5b22444781733.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/Lava Slime/Lava Slime with shadows/Lava Slime_Death.png"
-dest_files=["res://.godot/imported/Lava Slime_Death.png-c49773d5b6d52a2b840548172d2448de.ctex"]
+source_file="res://graphics/entities/enemies/Ghostfire/Projectile/projectile_frames.png"
+dest_files=["res://.godot/imported/projectile_frames.png-1364cc0a0623fcfd82e5b22444781733.ctex"]
 
 [params]
 

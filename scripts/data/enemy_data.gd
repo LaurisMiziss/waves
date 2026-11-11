@@ -1,10 +1,16 @@
 class_name EnemyData
 extends Resource
 
+enum Families { INFERNAL, HELLBEASTS, ELDRITCH, BLOODBORN, ELEMENTAL, OATHBOUND }
 enum Types { CLOSE,  RANGED }
 enum Weights { LIGHT, MEDIUM, HEAVY }
 
+@export_group("Enemy description")
 @export var display_name: String = "Enemy"
+@export var family: Families
+@export var is_elite: bool = false
+@export var type: Types = Types.CLOSE
+@export var weight: Weights = Weights.MEDIUM
 
 @export_group("Setup")
 @export var sprite_position: Vector2 = Vector2(0.0, 0.0)
@@ -12,11 +18,6 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var body_collision: BoxData
 @export var default_hurtbox: BoxData
 @export var attack_spacing: float = 22.0
-
-@export_group("Enemy description")
-@export var is_elite: bool = false
-@export var type: Types = Types.CLOSE
-@export var weight: Weights = Weights.MEDIUM
 
 @export_group("Stats")
 @export var move_speed: float = 60.0
@@ -26,6 +27,18 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var hp_rps : float = 0.0
 @export var stam_rps : float = 1.0
 @export var mana_rps : float = 0.5
+
+@export_group("Attack set")
+@export var first_attack: AttackData
+@export var second_attack: AttackData
+@export var third_attack: AttackData
+@export var fourth_attack: AttackData
+@export var alternate_with_first_attack: bool = false
+
+@export_group("Warnings")
+@export var dash_base: DangerZoneData
+@export var dash_arrow: DangerZoneData
+@export var aoe: DangerZoneData
 
 @export_group("First attack")
 @export var first_attack_damage: float = 10.0
@@ -38,7 +51,6 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 
 @export_group("Second attack")
 @export var has_second_attack: bool
-@export var alternate_with_first_attack: bool = false
 @export var second_attack_damage: float = 10.0
 @export var second_attack_range: float = 24.0
 @export var second_attack_cooldown: float = 1.2

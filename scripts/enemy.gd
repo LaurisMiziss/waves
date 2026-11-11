@@ -93,61 +93,19 @@ func _ready() -> void:
 	)
 	
 	# Attack set.
-	# First basic attack.
-	attack_set[Attacks.FIRST_ATT] = {
-		"damage": data.first_attack_damage,
-		"range": data.first_attack_range,
-		"cooldown": data.first_attack_cooldown,
-		"animation": &"Attack_1",
-		"requires_alignment": data.first_attack_requires_vertical_alignment,
-		"y_tolerance": data.first_attack_y_tolerance,
-		"hitboxes": data.first_attack_hitboxes,
-		"hurtboxes": data.first_attack_hurtboxes
-	}
+	add_attack_to_attack_set(Attacks.FIRST_ATT, data.first_attack)
 	
-	# Second basic attack.
-	if data.has_second_attack:
-		attack_set[Attacks.SECOND_ATT] = {
-			"damage": data.second_attack_damage,
-			"range": data.second_attack_range,
-			"cooldown": data.second_attack_cooldown,
-			"animation": &"Attack_2",
-			"requires_alignment": data.second_attack_requires_vertical_alignment,
-			"y_tolerance": data.second_attack_y_tolerance,
-			"hitboxes": data.second_attack_hitboxes,
-			"hurtboxes": data.second_attack_hurtboxes
-		}
-	
-	# Dash attack.
-	if data.has_third_attack:
+	if data.second_attack:
+		add_attack_to_attack_set(Attacks.SECOND_ATT, data.second_attack)
+		
+	if data.third_attack:
+		add_attack_to_attack_set(Attacks.THIRD_ATT, data.third_attack)
 		validate_danger_zone_config(dz_base_sprite, data.dash_danger_zone_base, &"Dash_Base")
 		validate_danger_zone_config(dz_arrow_sprite, data.dash_danger_zone_arrow, &"Dash_Arrow")
 		
-		attack_set[Attacks.THIRD_ATT] = {
-			"damage": data.third_attack_damage,
-			"range": data.third_attack_range,
-			"cooldown": data.third_attack_cooldown,
-			"animation": &"Attack_3",
-			"requires_alignment": data.third_attack_requires_vertical_alignment,
-			"y_tolerance": data.third_attack_y_tolerance,
-			"hitboxes": data.third_attack_hitboxes,
-			"hurtboxes": data.third_attack_hurtboxes
-		}
-	
-	# AoE.
-	if data.has_fourth_attack:
+	if data.fourth_attack:
+		add_attack_to_attack_set(Attacks.FOURTH_ATT, data.fourth_attack)
 		validate_danger_zone_config(dz_aoe_sprite, data.aoe_danger_zone, &"AOE")
-		
-		attack_set[Attacks.FOURTH_ATT] = {
-			"damage": data.fourth_attack_damage,
-			"range": data.fourth_attack_range,
-			"cooldown": data.fourth_attack_cooldown,
-			"animation": &"Attack_4",
-			"requires_alignment": data.fourth_attack_requires_vertical_alignment,
-			"y_tolerance": data.fourth_attack_y_tolerance,
-			"hitboxes": data.fourth_attack_hitboxes,
-			"hurtboxes": data.fourth_attack_hurtboxes,
-		}
 
 
 func _physics_process(delta: float) -> void:
@@ -489,19 +447,21 @@ func reset_hurtbox() -> void:
 
 
 func on_shoot() -> void:
-	if state == States.ATTACK or not active_attack:
-		var projectile_direction := att_direction.normalized()
-		var random_skew := randf_range(0.0, 0.1)
-		shoot.emit(
-			sprite.global_position,
-			Vector2(
-				projectile_direction.x, 
-				projectile_direction.y - random_skew
-			).normalized(),
-			self,
-			data.projectile,
-			attack_set[active_attack]["damage"]
-		)
+	if state != States.ATTACK or active_attack == Attacks.NULL:
+		return
+		
+	var spawn_pos := sprite.global_position
+	var aim_pos := player.global_position + Vector2.UP * randf_range(0.0, 14.0)
+	var shoot_direction := spawn_pos.direction_to(aim_pos)
+	
+	shoot.emit(
+		spawn_pos,
+		shoot_direction,
+		self,
+		attack_set[active_attack]["projectile"],
+		attack_set[active_attack]["damage"]
+	)
+
 
 # NAVIGATION
 func calc_nav() -> void:
@@ -642,3 +602,17 @@ func hide_danger_zone() -> void:
 		
 	else:
 		dz_aoe_sprite.hide()
+
+
+func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
+	attack_set[attack] = {
+		"animation": attack_data.animation,
+		"damage": attack_data.damage,
+		"range": attack_data.attack_range,
+		"cooldown": attack_data.cooldown,
+		"requires_alignment": attack_data.requires_vertical_alignment,
+		"y_tolerance": attack_data.y_tolerance,
+		"hitboxes": attack_data.hitboxes,
+		"hurtboxes": attack_data.hurtboxes,
+		"projectile": attack_data.projectile
+	}

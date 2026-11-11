@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2jfk7gbeafxr"
-path="res://.godot/imported/Lava Slime_Idle.png-99b051392f2dafbdfa8d9dda826f3b8f.ctex"
+uid="uid://cswtb7miktdj3"
+path="res://.godot/imported/elipse_frames.png-4f1ea6b2142acc913e88221eefc80c35.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/Lava Slime/Lava Slime with shadows/Lava Slime_Idle.png"
-dest_files=["res://.godot/imported/Lava Slime_Idle.png-99b051392f2dafbdfa8d9dda826f3b8f.ctex"]
+source_file="res://graphics/entities/enemies/Ghostfire/Projectile/elipse_frames.png"
+dest_files=["res://.godot/imported/elipse_frames.png-4f1ea6b2142acc913e88221eefc80c35.ctex"]
 
 [params]
 
