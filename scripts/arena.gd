@@ -6,6 +6,8 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$WorldObjects/Enemies/Enemy2.shoot.connect(instantiate_projectile)
+	$WorldObjects/Enemies/Enemy.shoot.connect(instantiate_projectile)
+	$WorldObjects/Enemies/Enemy3.shoot.connect(instantiate_projectile)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

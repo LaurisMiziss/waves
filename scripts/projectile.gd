@@ -16,10 +16,16 @@ signal projectile_has_elipse(
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var stage_probe: ShapeCast2D = $StageProbe
 @onready var damage_timer: Timer = $DamageTimer
+@onready var warning_zone: AnimatedSprite2D = $WarningZone
 
 var player: Node2D = null
 var current_index: int = -1
 var max_stage: int = -1
+var max_frame: int = -1
+var allowed_cluster_count: int = 0
+var hazard_frame_size: Vector2 = Vector2.ZERO
+var warning_frame_count: int = 0
+var total_frames: int = 0
 var flying: bool = false
 var impacted: bool = false
 var damage_active: bool = false
@@ -30,9 +36,11 @@ var shooter: Node2D
 var projectile_config: ProjectileData
 var hitboxes: Array[BoxData] = []
 var sprite_configs: Array[SpriteData] = []
+var frames_associations: Array[int] = []
 
 func _ready() -> void:
 	disable_monitoring()
+	warning_zone.hide()
 
 
 func _physics_process(delta: float) -> void:
@@ -44,6 +52,8 @@ func _physics_process(delta: float) -> void:
 			global_position += direction * speed * delta
 		ProjectileData.Behaviors.BEAM:
 			update_beam_growth()
+		ProjectileData.Behaviors.GROUND_HAZARD:
+				update_hazard_growth()
 
 
 func update_beam_growth() -> void:
@@ -62,6 +72,39 @@ func update_beam_growth() -> void:
 	current_index = stage
 	apply_projectile_hitbox(stage)
 	apply_sprite_config(stage)
+
+
+func update_hazard_growth() -> void:
+	var progress := clampf(
+		animation_player.current_animation_position / projectile_config.growth_duration,
+		0.0,
+		1.0
+	)
+	
+	var frame := mini(
+		int(total_frames * progress),
+		max_frame
+	)
+	
+	if frame == current_index:
+		return
+		
+	var previous_frame := current_index
+	current_index = frame
+	
+	var first_eruption := projectile_config.cluster_eruption_frames[0]
+	sprite.visible = frame >= first_eruption
+	apply_frame(frame)
+	update_hazard_warning(frame)
+	
+	for i in range(frames_associations.size()):
+		var start_frame := frames_associations[i]
+		if previous_frame < start_frame and start_frame <= frame:
+			apply_projectile_hitbox(i)
+		
+	var default_start := projectile_config.default_frame_association_with_hitbox
+	if previous_frame < default_start and default_start <= frame:
+		enable_monitoring()
 
 
 func setup(
@@ -87,14 +130,18 @@ func setup(
 		queue_free()
 		return
 		
+	projectile_config = new_projectile_config
+	global_position = new_pos
+	direction = new_dir
+	
 	if not apply_box(collision_shape, new_projectile_config.default_hitbox):
 		queue_free()
 		return
-		
-	global_position = new_pos
-	direction = new_dir
+	
 	global_rotation = direction.angle()
-	projectile_config = new_projectile_config
+		
+	if projectile_config.behavior == ProjectileData.Behaviors.GROUND_HAZARD:
+		sprite.flip_v = direction.x < 0.0
 	
 	speed = projectile_config.speed
 	damage = new_damage
@@ -102,6 +149,7 @@ func setup(
 	
 	hitboxes = projectile_config.hitboxes
 	sprite_configs = projectile_config.sprite_configs
+	frames_associations = projectile_config.frames_associations_with_hitboxes
 	
 	var sprite_config: SpriteData = projectile_config.default_sprite_config
 	apply_sprite(sprite, sprite_config)
@@ -121,11 +169,8 @@ func setup(
 		call_deferred(&"queue_free")
 		return
 		
-	if projectile_config.behavior == ProjectileData.Behaviors.BEAM:
-		if not calculate_stages():
-			queue_free()
-			return
-			
+	sprite.sprite_frames = projectile_config.projectile_sprite_frames
+	
 	if projectile_config.elipse_sprite_frames != null:
 		projectile_has_elipse.emit(
 			global_position,
@@ -135,11 +180,43 @@ func setup(
 			projectile_config.elipse_animation_library
 		)
 		
-	sprite.sprite_frames = projectile_config.projectile_sprite_frames
+	match projectile_config.behavior:
+		ProjectileData.Behaviors.BEAM:
+			if not calculate_stages():
+				queue_free()
+				return
+				
+		ProjectileData.Behaviors.GROUND_HAZARD:
+			if not calculate_frames():
+				queue_free()
+				return
+				
+			var warning_frames := warning_zone.sprite_frames
+			if warning_frames == null or not warning_frames.has_animation(&"Warning_Zone"):
+				push_error("Ground hazard needs a Warning_Zone animation.")
+				queue_free()
+				return
+				
+			warning_frame_count = warning_frames.get_frame_count(&"Warning_Zone")
+			var frame_texture := sprite.sprite_frames.get_frame_texture(&"Projectile", 0)
+			if warning_frame_count == 0 or frame_texture == null:
+				push_error("Missing warning frames or ground hazard frame texture.")
+				queue_free()
+				return
+				
+			hazard_frame_size = frame_texture.get_size()
+			sprite.stop()
+			sprite.animation = &"Projectile"
+			warning_zone.stop()
+			warning_zone.animation = &"Warning_Zone"
+			
 	flying = true
-	if projectile_config.behavior != ProjectileData.Behaviors.GROUND_HAZARD:
-		enable_monitoring()
 	animation_player.play(&"Fly")
+
+	if projectile_config.behavior == ProjectileData.Behaviors.GROUND_HAZARD:
+		update_hazard_growth()
+	else:
+		enable_monitoring()
 
 
 func enable_monitoring() -> void:
@@ -172,21 +249,24 @@ func _on_area_entered(area: Area2D) -> void:
 	if target == null or not target.is_in_group("Player"):
 		return
 		
-	player = target
-	
-	if projectile_config.behavior == ProjectileData.Behaviors.TRAVELING:
-		impact()
+	match projectile_config.behavior:
+		ProjectileData.Behaviors.GROUND_HAZARD:
+			if player == target:
+				return
+			player = target
+			target.take_damage(damage)
 		
-	elif projectile_config.behavior == ProjectileData.Behaviors.BEAM:
-		try_beam_damage()
+		ProjectileData.Behaviors.BEAM:
+			player = target
+			try_beam_damage()
+
+		ProjectileData.Behaviors.TRAVELING:
+			player = target
+			impact()
 
 
 func _on_area_exited(area: Area2D) -> void:
-	if (
-		is_instance_valid(player) and 
-		is_instance_valid(area) and
-		area.get_parent() == player
-	):
+	if is_instance_valid(player) and area.get_parent() == player:
 		player = null
 
 
@@ -231,7 +311,7 @@ func apply_projectile_hitbox(index: int) -> void:
 		push_error("Missing box configuration.")
 		call_deferred(&"queue_free")
 		return
-		
+
 	apply_box(collision_shape, hitboxes[index])
 
 
@@ -241,12 +321,17 @@ func apply_box(target: CollisionShape2D, config: BoxData) -> bool:
 		queue_free()
 		return false
 		
+	var box_position := config.position
+	var box_rotation := deg_to_rad(config.rotation_degrees)
+	
+	if projectile_config.behavior == ProjectileData.Behaviors.GROUND_HAZARD and direction.x < 0.0:
+		var pivot_y := 2.0
+		box_position.y = 2.0 * pivot_y - config.position.y
+		box_rotation = -box_rotation
+		
+	target.set_deferred("position", box_position)
+	target.set_deferred("rotation", box_rotation)
 	target.set_deferred("shape", config.shape)
-	target.set_deferred("position", config.position)
-	target.set_deferred(
-		"rotation",
-		deg_to_rad(config.rotation_degrees)
-	)
 	return true
 
 
@@ -280,6 +365,10 @@ func stage_hits_wall(config: BoxData) -> bool:
 	stage_probe.position = config.position
 	stage_probe.rotation = deg_to_rad(config.rotation_degrees)
 	stage_probe.target_position = Vector2.ZERO
+	if projectile_config.behavior == ProjectileData.Behaviors.GROUND_HAZARD and direction.x < 0.0:
+		var pivot_y := 2.0
+		stage_probe.position.y = 2.0 * pivot_y - config.position.y
+		stage_probe.rotation = -stage_probe.rotation
 	
 	stage_probe.force_shapecast_update()
 	return stage_probe.is_colliding()
@@ -301,7 +390,10 @@ func calculate_stages() -> bool:
 			push_error("Incomplete beam stage: %d" % index)
 			return false
 			
-	if projectile_config.damage_interval < 0.0 or projectile_config.growth_duration < 0.0:
+	if (
+		projectile_config.damage_interval <= 0.0 
+		or projectile_config.growth_duration <= 0.0
+	):
 		push_error("Interval and growth time can't be negative numbers")
 		return false
 		
@@ -317,5 +409,107 @@ func calculate_stages() -> bool:
 	return true
 
 
-func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
-	call_deferred(&"queue_free")
+func calculate_frames() -> bool:
+	total_frames = projectile_config.projectile_sprite_frames.get_frame_count(&"Projectile")
+	if total_frames <= 0 or projectile_config.growth_duration <= 0.0:
+		push_error("Ground hazard needs frames and a positive growth duration.")
+		return false
+		
+	if hitboxes.size() != frames_associations.size():
+		push_error("Each ground hazard hitbox needs one start frame.")
+		return false
+		
+	var default_start := projectile_config.default_frame_association_with_hitbox
+	if default_start < 0 or default_start >= total_frames:
+		push_error("Default hazard hitbox start frame is outside the animation.")
+		return false
+		
+	var previous_start := default_start
+	for i in range(hitboxes.size()):
+		var start_frame := frames_associations[i]
+		if hitboxes[i] == null or hitboxes[i].shape == null:
+			push_error("Missing ground hazard hitbox at index %d." % i)
+			return false
+		if start_frame <= previous_start or start_frame >= total_frames:
+			push_error("Hitbox start frames must be in bounds and strictly increasing.")
+			return false
+		previous_start = start_frame
+		
+	var eruptions := projectile_config.cluster_eruption_frames
+	if eruptions.is_empty() or eruptions[0] != default_start:
+		push_error("The first cluster must erupt on the default hitbox start frame.")
+		return false
+		
+	for i in range(eruptions.size()):
+		var eruption := eruptions[i]
+		if eruption < 0 or eruption >= total_frames:
+			push_error("Cluster eruption frame is outside the animation.")
+			return false
+		if i > 0 and eruption <= eruptions[i - 1]:
+			push_error("Cluster eruption frames must be strictly increasing.")
+			return false
+			
+	if stage_hits_wall(projectile_config.default_hitbox):
+		return false
+		
+	max_frame = total_frames - 1
+	for i in range(hitboxes.size()):
+		if stage_hits_wall(hitboxes[i]):
+			max_frame = frames_associations[i] - 1
+			break
+			
+	allowed_cluster_count = 0
+	for eruption in eruptions:
+		if eruption > max_frame:
+			break
+		allowed_cluster_count += 1
+		
+	return true
+
+
+func apply_frame(frame_index: int) -> void:
+	sprite.frame = frame_index
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == &"Fly":
+		call_deferred(&"queue_free")
+
+
+func warning_hits_wall(position_x: float) -> bool:
+	stage_probe.position.x = position_x
+	stage_probe.target_position = Vector2.ZERO
+	stage_probe.force_shapecast_update()
+	return stage_probe.is_colliding()
+
+
+func update_hazard_warning(hazard_frame: int) -> void:
+	for cluster in range(allowed_cluster_count):
+		var eruption_frame := projectile_config.cluster_eruption_frames[cluster]
+		var warning_start := eruption_frame - warning_frame_count
+		
+		if hazard_frame >= warning_start and hazard_frame < eruption_frame:
+			print(hazard_frame)
+			print(warning_start)
+			print('a')
+			place_warning(cluster)
+			warning_zone.frame = hazard_frame - warning_start
+			warning_zone.show()
+			return
+			
+	warning_zone.hide()
+
+
+func place_warning(cluster: int) -> void:
+	var frame_texture := sprite.sprite_frames.get_frame_texture(&"Projectile", 0)
+	var frame_size := frame_texture.get_size()
+	var point := projectile_config.first_crack_px
+	point.x += cluster * projectile_config.cluster_spacing_px
+	
+	if sprite.flip_v:
+		point.y = frame_size.y - point.y
+		
+	if sprite.centered:
+		point -= frame_size * 0.5
+		
+	warning_zone.position = sprite.transform * (sprite.offset + point)
