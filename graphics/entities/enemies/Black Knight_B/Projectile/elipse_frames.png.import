@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ciuvldw1ndx3e"
-path="res://.godot/imported/Cannonball_Black Knight_B_Attack03(32x32).png-c6e7c1da856778aa16b43d24cd38c58a.ctex"
+uid="uid://boxbi4nt0in6x"
+path="res://.godot/imported/elipse_frames.png-525b9bbbc8ebc0dd0edecfe07694f1b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/Black Knight_B/Cannonball(projectile)/Cannonball_Black Knight_B_Attack03(32x32).png"
-dest_files=["res://.godot/imported/Cannonball_Black Knight_B_Attack03(32x32).png-c6e7c1da856778aa16b43d24cd38c58a.ctex"]
+source_file="res://graphics/entities/enemies/Black Knight_B/Projectile/elipse_frames.png"
+dest_files=["res://.godot/imported/elipse_frames.png-525b9bbbc8ebc0dd0edecfe07694f1b0.ctex"]
 
 [params]
 

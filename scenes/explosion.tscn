@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bi47ir3y6y46c"]
+
+[ext_resource type="Script" uid="uid://fmodilq8r2hy" path="res://scripts/explosion.gd" id="1_nfeox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xmwuc"]
+radius = 8.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3el85"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Explosion" type="Area2D" unique_id=1494249920]
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("1_nfeox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=241404075]
+shape = SubResource("CircleShape2D_xmwuc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1890052340]
+visible = false
+sprite_frames = SubResource("SpriteFrames_3el85")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=222206959]
+root_node = NodePath("../AnimatedSprite2D")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="animation_changed" from="AnimationPlayer" to="." method="_on_animation_player_animation_changed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

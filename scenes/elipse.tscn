@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cc5qcfqdlorxr" path="res://scripts/elipse.gd" id="1_42016"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_lif86"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_dpxgc"]
 animations = [{
 "frames": [],
 "loop": 0,
@@ -14,7 +14,7 @@ animations = [{
 script = ExtResource("1_42016")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1228138557]
-sprite_frames = SubResource("SpriteFrames_lif86")
+sprite_frames = SubResource("SpriteFrames_dpxgc")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=201497460]
 

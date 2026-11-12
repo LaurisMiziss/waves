@@ -1,8 +1,9 @@
 extends Area2D
 
-#signal projectile_impacted(
-	#pos: Vector2,
-#)
+signal explode(
+	position: Vector2,
+	explosion_data: ExplosionData
+)
 signal projectile_has_elipse(
 	position: Vector2,
 	rotation_radians: float,
@@ -281,8 +282,14 @@ func impact() -> void:
 	if is_instance_valid(player):
 		player.take_damage(damage)
 		
+	if projectile_config.explosion_data:
+		explode.emit(
+			sprite.global_position,
+			projectile_config.explosion_data
+		)
+		
 	disable_monitoring()
-	call_deferred(&"queue_free")
+	queue_free()
 
 
 func try_beam_damage() -> void:
@@ -513,3 +520,10 @@ func place_warning(cluster: int) -> void:
 		point -= frame_size * 0.5
 		
 	warning_zone.position = sprite.transform * (sprite.offset + point)
+
+
+func explode_in_the_end() -> void:
+	explode.emit(
+		sprite.global_position,
+		projectile_config.explosion_data
+	)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m4yhlppj6pdb"
-path="res://.godot/imported/Cannonball_Black Knight_B_Attack03(100x100).png-2274c3ea60878e8e4908b29d68168871.ctex"
+uid="uid://cnvj7cudxwdn1"
+path="res://.godot/imported/explosion_lava_frames.png-9981a8f324b5e170bce18314d6c747e1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/Black Knight_B/Cannonball(projectile)/Cannonball_Black Knight_B_Attack03(100x100).png"
-dest_files=["res://.godot/imported/Cannonball_Black Knight_B_Attack03(100x100).png-2274c3ea60878e8e4908b29d68168871.ctex"]
+source_file="res://graphics/effects/explosion_lava_frames.png"
+dest_files=["res://.godot/imported/explosion_lava_frames.png-9981a8f324b5e170bce18314d6c747e1.ctex"]
 
 [params]
 

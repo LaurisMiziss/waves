@@ -41,7 +41,7 @@ func setup(
 	if not animation_player.has_animation(&"Elipse"):
 		push_error("Missing elipse animation.")
 		queue_free()
-		
+	
 	animation_player.play(&"Elipse")
 
 

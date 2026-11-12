@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="4_gm6as"]
 [ext_resource type="Texture2D" uid="uid://cl4hryptqwi7b" path="res://graphics/entities/enemies/Demon_B/Projectile/elipse_frames.png" id="5_6olyc"]
 [ext_resource type="Texture2D" uid="uid://dtsdvtwlkogw6" path="res://graphics/entities/enemies/Demon_B/Demon_B/Demon_B_Idle.png" id="5_o0ji1"]
-[ext_resource type="AnimationLibrary" uid="uid://c4adwdosyr0k1" path="res://data/libraries/elipses/demon_b_elipse_animations.res" id="5_qmko5"]
+[ext_resource type="AnimationLibrary" uid="uid://c4adwdosyr0k1" path="res://data/libraries/elipses/default_elipse_animations.res" id="5_qmko5"]
 [ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="6_b2nnx"]
 [ext_resource type="Texture2D" uid="uid://rqcju0vqgj3u" path="res://graphics/entities/enemies/Demon_B/Demon_B/Demon_B_Walk.png" id="6_b7k3n"]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b20o4vg2uix3v"
-path="res://.godot/imported/Explosion_Lava [size96] [frames16].png-54c1797f39fc38dcb2a3079e5b0bf81d.ctex"
+uid="uid://g25fv3a808bs"
+path="res://.godot/imported/projectile_frames.png-a9d9418e7677ffd5ee81e1545cf122b2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/effects/Explosion_Lava [size96] [frames16].png"
-dest_files=["res://.godot/imported/Explosion_Lava [size96] [frames16].png-54c1797f39fc38dcb2a3079e5b0bf81d.ctex"]
+source_file="res://graphics/entities/enemies/Black Knight_B/Projectile/projectile_frames.png"
+dest_files=["res://.godot/imported/projectile_frames.png-a9d9418e7677ffd5ee81e1545cf122b2.ctex"]
 
 [params]
 
