@@ -2,6 +2,7 @@ class_name Enemy
 extends CharacterBody2D
 
 signal health_changed(current_hp: float, max_hp: float)
+signal got_hurt()
 signal died(enemy: Enemy)
 signal shoot(
 	pos: Vector2,
@@ -100,8 +101,8 @@ func _ready() -> void:
 		
 	if data.third_attack:
 		add_attack_to_attack_set(Attacks.THIRD_ATT, data.third_attack)
-		validate_danger_zone_config(dz_base_sprite, data.dash_danger_zone_base, &"Dash_Base")
-		validate_danger_zone_config(dz_arrow_sprite, data.dash_danger_zone_arrow, &"Dash_Arrow")
+		#validate_danger_zone_config(dz_base_sprite, data.dash_danger_zone_base, &"Dash_Base")
+		#validate_danger_zone_config(dz_arrow_sprite, data.dash_danger_zone_arrow, &"Dash_Arrow")
 		
 	if data.fourth_attack:
 		add_attack_to_attack_set(Attacks.FOURTH_ATT, data.fourth_attack)
@@ -288,8 +289,8 @@ func take_damage(amount: float) -> void:
 		return
 	
 	cleanup()
-	
 	current_hp = maxf(current_hp - amount, 0.0)
+	got_hurt.emit()
 	
 	if current_hp > 0.0:
 		state = States.HURT

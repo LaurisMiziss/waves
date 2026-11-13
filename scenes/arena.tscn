@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://cj06vcn4otiua" path="res://data/resources/enemies/demon_b.tres" id="5_4ag8t"]
 [ext_resource type="Resource" uid="uid://bhax7pgc5ctcr" path="res://data/resources/enemies/ghostfire.tres" id="5_7ft05"]
 [ext_resource type="Resource" uid="uid://bovjef3jy6lnj" path="res://data/resources/enemies/lava_slime.tres" id="7_dpxgc"]
+[ext_resource type="Resource" uid="uid://c6pvg6mriw82f" path="res://data/resources/enemies/eyeball_a.tres" id="8_oexds"]
 
 [node name="Arena" type="Node2D" unique_id=1023943585]
 script = ExtResource("1_xdvfk")
@@ -40,8 +41,13 @@ data = ExtResource("5_4ag8t")
 walls = NodePath("../../Buildings/FloorAndObjects")
 
 [node name="Enemy4" parent="WorldObjects/Enemies" unique_id=472497207 node_paths=PackedStringArray("walls") instance=ExtResource("3_olpmc")]
-position = Vector2(312, -42)
+position = Vector2(161, -22)
 data = ExtResource("7_dpxgc")
+walls = NodePath("../../Buildings/FloorAndObjects")
+
+[node name="Enemy5" parent="WorldObjects/Enemies" unique_id=1472154373 node_paths=PackedStringArray("walls") instance=ExtResource("3_olpmc")]
+position = Vector2(-139, -16)
+data = ExtResource("8_oexds")
 walls = NodePath("../../Buildings/FloorAndObjects")
 
 [node name="Projectiles_Effects" type="Node2D" parent="WorldObjects" unique_id=637739782]

@@ -12,9 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://dn25qif7wqynr" path="res://graphics/entities/enemies/Hellhound/Hellhound/Hellhound_Attack02.png" id="6_v4qpe"]
 [ext_resource type="Texture2D" uid="uid://boy5b2habq5d5" path="res://graphics/entities/enemies/Demoness_A/Demoness_A/Demoness_A_Attack03.png" id="7_2prps"]
 [ext_resource type="Texture2D" uid="uid://dt5ak2ymlb842" path="res://graphics/entities/enemies/Blood Monster_B/Blood Monster_B/Blood Monster_B_Attack01.png" id="12_2mllv"]
-[ext_resource type="Texture2D" uid="uid://ksw3rrnrd1x4" path="res://graphics/entities/enemies/Eyeball Monster/Eyeball Monster/Eyeball Monster_Attack03(No beam effects).png" id="12_2prps"]
+[ext_resource type="Texture2D" uid="uid://ksw3rrnrd1x4" path="res://graphics/entities/enemies/eyeball_monsters/Eyeball Monster/Eyeball Monster_Attack03(No beam effects).png" id="12_2prps"]
 [ext_resource type="AnimationLibrary" uid="uid://drdlxsp0o5ebs" path="res://data/libraries/hellhound_animations.res" id="12_nxcge"]
-[ext_resource type="Texture2D" uid="uid://vtm83xtu2t68" path="res://graphics/entities/enemies/Eyeball Monster/Beam(projectile)/Eyeball Monster_Beam.png" id="13_2kiwb"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/Eyeball Monster/Beam(projectile)/Eyeball Monster_Beam.png" id="13_2kiwb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nxcge"]
 atlas = ExtResource("1_j25fo")

@@ -39,6 +39,7 @@ var hitboxes: Array[BoxData] = []
 var sprite_configs: Array[SpriteData] = []
 var frames_associations: Array[int] = []
 
+
 func _ready() -> void:
 	disable_monitoring()
 	warning_zone.hide()
@@ -211,6 +212,9 @@ func setup(
 			warning_zone.stop()
 			warning_zone.animation = &"Warning_Zone"
 			
+	if projectile_config.behavior != projectile_config.Behaviors.TRAVELING:
+		shooter.got_hurt.connect(shooter_got_hurt)
+		
 	flying = true
 	animation_player.play(&"Fly")
 
@@ -527,3 +531,12 @@ func explode_in_the_end() -> void:
 		sprite.global_position,
 		projectile_config.explosion_data
 	)
+
+
+func shooter_got_hurt() -> void:
+	impacted = true
+	flying = false
+	disable_monitoring()
+	damage_timer.stop()
+	animation_player.stop()
+	queue_free()

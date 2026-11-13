@@ -461,6 +461,7 @@ metadata/_custom_type_script = "uid://c802bcoenahic"
 [sub_resource type="Resource" id="Resource_x06dc"]
 script = ExtResource("6_pdajq")
 behavior = 1
+growth_duration = 1.1
 projectile_sprite_frames = SubResource("SpriteFrames_pdajq")
 elipse_sprite_frames = SubResource("SpriteFrames_dh53e")
 default_hitbox = SubResource("Resource_fjcd3")

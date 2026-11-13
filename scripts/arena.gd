@@ -11,6 +11,8 @@ func _ready() -> void:
 	$WorldObjects/Enemies/Enemy.shoot.connect(instantiate_projectile)
 	$WorldObjects/Enemies/Enemy3.shoot.connect(instantiate_projectile)
 	$WorldObjects/Enemies/Enemy4.shoot.connect(instantiate_projectile)
+	$WorldObjects/Enemies/Enemy5.shoot.connect(instantiate_projectile)
+
 
 
 
