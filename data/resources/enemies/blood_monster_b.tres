@@ -2,143 +2,104 @@
 
 [ext_resource type="AnimationLibrary" uid="uid://bkqu11pnivfri" path="res://data/libraries/blood_monster_b_animations.res" id="1_7bjmk"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="1_p8s8d"]
-[ext_resource type="Texture2D" uid="uid://dt5ak2ymlb842" path="res://graphics/entities/enemies/Blood Monster_B/Blood Monster_B/Blood Monster_B_Attack01.png" id="2_7bjmk"]
-[ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_scrup"]
-[ext_resource type="Texture2D" uid="uid://ct314uacvxgld" path="res://graphics/entities/enemies/Blood Monster_B/Blood Monster_B/Blood Monster_B_Attack02.png" id="3_scrup"]
-[ext_resource type="Texture2D" uid="uid://cr0nlkbx5sjld" path="res://graphics/entities/enemies/Blood Monster_B/Blood Monster_B/Blood Monster_B_Death.png" id="4_i60xm"]
-[ext_resource type="Texture2D" uid="uid://b1d6far46bwx0" path="res://graphics/entities/enemies/Blood Monster_B/Blood Monster_B/Blood Monster_B_Hurt.png" id="5_o5e0p"]
-[ext_resource type="Texture2D" uid="uid://cqc1nwgkyw7cs" path="res://graphics/entities/enemies/Blood Monster_B/Blood Monster_B/Blood Monster_B_Flying.png" id="6_mgvnf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2g06l"]
-atlas = ExtResource("2_7bjmk")
 region = Rect2(0, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_84wa7"]
-atlas = ExtResource("2_7bjmk")
 region = Rect2(100, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2d416"]
-atlas = ExtResource("2_7bjmk")
 region = Rect2(200, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cnee1"]
-atlas = ExtResource("2_7bjmk")
 region = Rect2(300, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_62byf"]
-atlas = ExtResource("2_7bjmk")
 region = Rect2(400, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ltnv6"]
-atlas = ExtResource("2_7bjmk")
 region = Rect2(500, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yv6t1"]
-atlas = ExtResource("2_7bjmk")
 region = Rect2(600, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_10vbu"]
-atlas = ExtResource("2_7bjmk")
 region = Rect2(700, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_205ss"]
-atlas = ExtResource("3_scrup")
 region = Rect2(0, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nhusb"]
-atlas = ExtResource("3_scrup")
 region = Rect2(100, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8osdn"]
-atlas = ExtResource("3_scrup")
 region = Rect2(200, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qyali"]
-atlas = ExtResource("3_scrup")
 region = Rect2(300, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1j71k"]
-atlas = ExtResource("3_scrup")
 region = Rect2(400, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ny7t"]
-atlas = ExtResource("3_scrup")
 region = Rect2(500, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_noxed"]
-atlas = ExtResource("3_scrup")
 region = Rect2(600, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i8rx1"]
-atlas = ExtResource("3_scrup")
 region = Rect2(700, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_36bxw"]
-atlas = ExtResource("3_scrup")
 region = Rect2(800, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73ged"]
-atlas = ExtResource("4_i60xm")
 region = Rect2(0, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kux0e"]
-atlas = ExtResource("4_i60xm")
 region = Rect2(100, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rmv6q"]
-atlas = ExtResource("4_i60xm")
 region = Rect2(200, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_emjyg"]
-atlas = ExtResource("4_i60xm")
 region = Rect2(300, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ou5xi"]
-atlas = ExtResource("4_i60xm")
 region = Rect2(400, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k74iv"]
-atlas = ExtResource("4_i60xm")
 region = Rect2(500, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bvwq8"]
-atlas = ExtResource("5_o5e0p")
 region = Rect2(0, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cfxm3"]
-atlas = ExtResource("5_o5e0p")
 region = Rect2(100, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6vd06"]
-atlas = ExtResource("5_o5e0p")
 region = Rect2(200, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x0xju"]
-atlas = ExtResource("5_o5e0p")
 region = Rect2(300, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ekmm3"]
-atlas = ExtResource("6_mgvnf")
 region = Rect2(0, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1n1rr"]
-atlas = ExtResource("6_mgvnf")
 region = Rect2(100, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u40br"]
-atlas = ExtResource("6_mgvnf")
 region = Rect2(200, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gw5g4"]
-atlas = ExtResource("6_mgvnf")
 region = Rect2(300, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x1n5b"]
-atlas = ExtResource("6_mgvnf")
 region = Rect2(400, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ory8m"]
-atlas = ExtResource("6_mgvnf")
 region = Rect2(500, 0, 100, 100)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xdnp4"]

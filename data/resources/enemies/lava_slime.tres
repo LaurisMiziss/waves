@@ -3,17 +3,17 @@
 [ext_resource type="AnimationLibrary" uid="uid://7rpguq7yi44s" path="res://data/libraries/lava_slime_animations.res" id="1_fyw4m"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="1_nkap3"]
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_fyw4m"]
-[ext_resource type="Texture2D" uid="uid://bg3sh6rd0aixf" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Attack01.png" id="2_hgh7p"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Attack01.png" id="2_hgh7p"]
 [ext_resource type="Script" uid="uid://cjgfpws4j0h6v" path="res://scripts/data/attack_data.gd" id="3_2xd1f"]
-[ext_resource type="Texture2D" uid="uid://ddg3ef0n1u7na" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Death.png" id="4_2xd1f"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Death.png" id="4_2xd1f"]
 [ext_resource type="AnimationLibrary" uid="uid://dn2g2uimcwwyb" path="res://data/libraries/projectiles/lava_slime_projectile_animations.res" id="5_45j5c"]
 [ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="5_dgn13"]
-[ext_resource type="Texture2D" uid="uid://kjtymoqswd2g" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Hurt.png" id="5_erh55"]
-[ext_resource type="Texture2D" uid="uid://cev2ngajlietv" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Attack02.png" id="6_2xd1f"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Hurt.png" id="5_erh55"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Attack02.png" id="6_2xd1f"]
 [ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="6_45j5c"]
-[ext_resource type="Texture2D" uid="uid://ggxflspmycu3" path="res://graphics/entities/enemies/Lava Slime/Projectile/projectile_frames.png" id="6_dgn13"]
-[ext_resource type="Texture2D" uid="uid://cls1qh1gtey03" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Idle.png" id="6_xqbmq"]
-[ext_resource type="Texture2D" uid="uid://b8f4i225h7t01" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Walk.png" id="7_dgn13"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Projectile/projectile_frames.png" id="6_dgn13"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Idle.png" id="6_xqbmq"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Walk.png" id="7_dgn13"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fyw4m"]
 radius = 5.0
@@ -626,10 +626,14 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Resource" id="Resource_bdmgx"]
+script = ExtResource("6_45j5c")
+position = Vector2(0, -7)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
 [resource]
 script = ExtResource("1_nkap3")
-family = 4
-sprite_position = Vector2(0, -7)
+transform = SubResource("Resource_bdmgx")
 body_collision = SubResource("Resource_pdajq")
 default_hurtbox = SubResource("Resource_2xd1f")
 first_attack = SubResource("Resource_dgn13")

@@ -5,19 +5,18 @@
 [ext_resource type="AnimationLibrary" uid="uid://chl2vlit68abu" path="res://data/libraries/projectiles/eyeball_a_projectile_animations.res" id="3_157mn"]
 [ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="3_70058"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="3_pkpny"]
-[ext_resource type="Script" uid="uid://cyqcd087mws0w" path="res://scripts/data/danger_zone_data.gd" id="3_vf0fk"]
 [ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="4_157mn"]
 [ext_resource type="Script" uid="uid://cjgfpws4j0h6v" path="res://scripts/data/attack_data.gd" id="4_tvsax"]
 [ext_resource type="AnimationLibrary" uid="uid://c4adwdosyr0k1" path="res://data/libraries/elipses/default_elipse_animations.res" id="7_hqmee"]
-[ext_resource type="Texture2D" uid="uid://tndkmig0bo87" path="res://graphics/entities/enemies/eyeball_monsters/projectile_textures/elipse.png" id="8_hqmee"]
-[ext_resource type="Texture2D" uid="uid://47dfm0pvurlm" path="res://graphics/entities/enemies/eyeball_monsters/projectile_textures/projectile.png" id="9_dvhsj"]
-[ext_resource type="Texture2D" uid="uid://457bpxte65ic" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Attack01.png" id="12_hqmee"]
-[ext_resource type="Texture2D" uid="uid://ksw3rrnrd1x4" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Attack03(No beam effects).png" id="13_dvhsj"]
-[ext_resource type="Texture2D" uid="uid://bocd2hqykpjha" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Attack02.png" id="14_ml6vc"]
-[ext_resource type="Texture2D" uid="uid://d214xavybsuj0" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Death.png" id="15_elyw5"]
-[ext_resource type="Texture2D" uid="uid://3aot6t4ma73y" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Hurt.png" id="16_btekx"]
-[ext_resource type="Texture2D" uid="uid://b087rn8w3gco7" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Idle.png" id="17_xr4y7"]
-[ext_resource type="Texture2D" uid="uid://c85wamhckmujr" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Walk.png" id="18_ul60v"]
+[ext_resource type="Texture2D" uid="uid://cr8arytua0451" path="res://graphics/entities/enemies/eyeball_monsters/projectile_textures/elipse.png" id="8_hqmee"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/eyeball_monsters/projectile_textures/projectile.png" id="9_dvhsj"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Attack01.png" id="12_hqmee"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Attack03(No beam effects).png" id="13_dvhsj"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Attack02.png" id="14_ml6vc"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Death.png" id="15_elyw5"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Hurt.png" id="16_btekx"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Idle.png" id="17_xr4y7"]
+[ext_resource type="Texture2D" path="res://graphics/entities/enemies/eyeball_monsters/enemy_textures/Eyeball Monster_Walk.png" id="18_ul60v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dg5vp"]
 radius = 4.0
@@ -27,10 +26,6 @@ script = ExtResource("2_ga3v8")
 shape = SubResource("CircleShape2D_dg5vp")
 position = Vector2(1, -4)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
-
-[sub_resource type="Resource" id="Resource_8qclf"]
-script = ExtResource("3_vf0fk")
-metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lqib0"]
 radius = 4.0
@@ -750,36 +745,22 @@ hitboxes = Array[ExtResource("2_ga3v8")]([SubResource("Resource_d4r86"), SubReso
 hurtboxes = Array[ExtResource("2_ga3v8")]([SubResource("Resource_7yv0j"), SubResource("Resource_xgfby")])
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
+[sub_resource type="Resource" id="Resource_d5ghn"]
+script = ExtResource("3_70058")
+position = Vector2(0, -8)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
 [resource]
 script = ExtResource("3_pkpny")
 display_name = "Blood Gazer"
-family = 2
 type = 1
 weight = 0
-sprite_position = Vector2(0, -8)
+transform = SubResource("Resource_d5ghn")
 body_collision = SubResource("Resource_uqbqq")
 default_hurtbox = SubResource("Resource_dg5vp")
 attack_spacing = 20.0
 first_attack = SubResource("Resource_6xmoi")
 second_attack = SubResource("Resource_tvsax")
 third_attack = SubResource("Resource_40wto")
-first_attack_damage = 6.0
-first_attack_range = 22.0
-first_attack_hitboxes = Array[ExtResource("2_ga3v8")]([SubResource("Resource_lqib0"), SubResource("Resource_7lfrn")])
-first_attack_hurtboxes = Array[ExtResource("2_ga3v8")]([SubResource("Resource_hiiyr"), SubResource("Resource_schxt")])
-has_second_attack = true
-second_attack_damage = 8.0
-second_attack_range = 70.0
-second_attack_cooldown = 1.8
-second_attack_requires_vertical_alignment = false
-has_third_attack = true
-third_attack_damage = 8.0
-third_attack_range = 55.0
-third_attack_cooldown = 1.6
-third_attack_y_tolerance = 16.0
-third_attack_hitboxes = Array[ExtResource("2_ga3v8")]([SubResource("Resource_d4r86"), SubResource("Resource_cslp8")])
-third_attack_hurtboxes = Array[ExtResource("2_ga3v8")]([SubResource("Resource_7yv0j"), SubResource("Resource_xgfby")])
-dash_danger_zone_base = SubResource("Resource_8qclf")
-projectile = SubResource("Resource_knchs")
 sprite_frames = SubResource("SpriteFrames_ifrwc")
 animation_library = ExtResource("1_157mn")

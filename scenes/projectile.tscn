@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://k6ks7p4qesku"]
 
 [ext_resource type="Script" uid="uid://etkwcdgr6r2k" path="res://scripts/projectile.gd" id="1_c8fcr"]
-[ext_resource type="Texture2D" uid="uid://d4litf4p3gb6e" path="res://graphics/danger_zones/elemental/ground_cracks.png" id="3_softn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ae8wu"]
 animations = [{
@@ -15,32 +14,11 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fx64a"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6q2a6"]
-atlas = ExtResource("3_softn")
-region = Rect2(0, 0, 34, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_byeak"]
-atlas = ExtResource("3_softn")
-region = Rect2(34, 0, 34, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jxwu6"]
-atlas = ExtResource("3_softn")
-region = Rect2(68, 0, 34, 48)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_knchs"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtq4b"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6q2a6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_byeak")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jxwu6")
-}],
+"frames": [],
 "loop": 0,
-"name": &"Warning_Zone",
+"name": &"default",
 "speed": 5.0
 }]
 
@@ -71,8 +49,7 @@ one_shot = true
 
 [node name="WarningZone" type="AnimatedSprite2D" parent="." unique_id=21064572]
 visible = false
-sprite_frames = SubResource("SpriteFrames_knchs")
-animation = &"Warning_Zone"
+sprite_frames = SubResource("SpriteFrames_wtq4b")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

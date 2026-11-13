@@ -15,9 +15,9 @@ enum SwordResponses { SHATTER, REFLECT, RECOIL_PLAYER }
 @export var elipse_sprite_frames: SpriteFrames
 @export var default_hitbox: BoxData
 @export var hitboxes: Array[BoxData] = []
-@export var default_sprite_config: SpriteData
-@export var sprite_configs: Array[SpriteData] = []
-@export var default_elipse_sprite_config: SpriteData
+@export var default_sprite_config: TransformData
+@export var sprite_configs: Array[TransformData] = []
+@export var default_elipse_sprite_config: TransformData
 @export var default_frame_association_with_hitbox: int = 0
 @export var frames_associations_with_hitboxes: Array[int] = []
 @export var animation_library: AnimationLibrary
