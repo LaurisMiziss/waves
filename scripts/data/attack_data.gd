@@ -6,6 +6,11 @@ extends Resource
 @export var attack_range: float = 24.0
 @export var cooldown: float = 1.2
 
+@export_category("Requirements")
+@export var minimal_speed: float = 0.0
+@export var min_attack_range: float = 0.0
+#stma, mana
+
 @export_group("Alignment")
 @export var requires_vertical_alignment: bool = true
 @export var y_tolerance: float = 8.0

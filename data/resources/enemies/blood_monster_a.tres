@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c35qua5225lfl" path="res://graphics/entities/enemies/blood_monster_a/character_textures/hurt.png" id="8_he18c"]
 [ext_resource type="Texture2D" uid="uid://7syl7rcuog7a" path="res://graphics/entities/enemies/blood_monster_a/character_textures/idle.png" id="9_cp0iv"]
 [ext_resource type="Texture2D" uid="uid://cwgkyo2snsxpq" path="res://graphics/entities/enemies/blood_monster_a/character_textures/run.png" id="10_tho8n"]
-[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="11_c38pb"]
+[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="11_c38pb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cjatv"]
 radius = 6.0

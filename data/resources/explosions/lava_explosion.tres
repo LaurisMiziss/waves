@@ -2,7 +2,7 @@
 
 [ext_resource type="AnimationLibrary" uid="uid://dk7n51dwygl10" path="res://data/libraries/explosions/lava_explosion.res" id="1_78jgn"]
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="1_35018"]
-[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="2_78jgn"]
+[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="2_78jgn"]
 [ext_resource type="Script" uid="uid://nbxtb5ai7ufp" path="res://scripts/data/explosion_data.gd" id="2_w4sru"]
 [ext_resource type="Texture2D" uid="uid://cnvj7cudxwdn1" path="res://graphics/effects/explosion_lava_frames.png" id="3_78jgn"]
 

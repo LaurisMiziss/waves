@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_m248e"]
 [ext_resource type="Script" uid="uid://cjgfpws4j0h6v" path="res://scripts/data/attack_data.gd" id="3_wdto3"]
 [ext_resource type="AnimationLibrary" uid="uid://bbuwmj1rgurkb" path="res://data/libraries/projectiles/knight_b_projectile_animations.res" id="4_rcb1o"]
-[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="5_77nki"]
+[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="5_77nki"]
 [ext_resource type="AnimationLibrary" uid="uid://c4adwdosyr0k1" path="res://data/libraries/elipses/default_elipse_animations.res" id="6_73xxf"]
 [ext_resource type="Resource" uid="uid://dc35uek5xawrx" path="res://data/resources/explosions/lava_explosion.tres" id="8_tvkrl"]
 [ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="10_jwpdp"]

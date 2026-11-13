@@ -7,7 +7,7 @@ func setup(
 	new_position: Vector2,
 	new_rotation_radians: float,
 	new_sprite_frames: SpriteFrames,
-	new_config: SpriteData,
+	new_config: TransformData,
 	new_animation_library: AnimationLibrary
 ) -> void:
 	if (

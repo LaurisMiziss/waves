@@ -4,7 +4,7 @@ extends RefCounted
 
 static func apply_transform(
 	target: Node2D,
-	config: SpriteData
+	config: TransformData
 ) -> bool:
 	if not is_instance_valid(target) or not config:
 		push_error("Invalid target or missing transform configuration.")
@@ -12,7 +12,32 @@ static func apply_transform(
 		
 	target.position = config.position
 	target.scale = config.scale
-	target.rotation_degrees = config.rotation_degrees
+	target.rotation = deg_to_rad(config.rotation_degrees)
 	target.skew = deg_to_rad(config.skew_degrees)
 	
 	return true
+
+
+static func apply_box(
+	target: CollisionShape2D,
+	config: BoxData,
+	mirror: bool
+) -> void:
+	if config == null or config.shape == null:
+		push_error("Missing box configuration or shape.")
+		return
+	var facing_sign := -1.0 if mirror else 1.0
+	
+	target.set_deferred("shape", config.shape)
+	target.set_deferred(
+		"position",
+		Vector2(config.position.x * facing_sign, config.position.y)
+	)
+	target.set_deferred(
+		"rotation",
+		deg_to_rad(config.rotation_degrees) * facing_sign
+	)
+	target.set_deferred(
+		"skew",
+		deg_to_rad(config.skew_degrees * facing_sign)
+	)

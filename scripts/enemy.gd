@@ -27,7 +27,7 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hurtbox_cs: CollisionShape2D = $Hurtbox/CollisionShape2D
 @onready var wz_dash_base_sprite: AnimatedSprite2D = $Visuals/WarningZones/DashBase
-@onready var wz_dash_rotation_sprite: Node2D = $Visuals/WarningZones/DashBase/DashRotation
+@onready var wz_dash_rotation: Node2D = $Visuals/WarningZones/DashBase/DashRotation
 @onready var wz_dash_arrow_sprite: AnimatedSprite2D = $Visuals/WarningZones/DashBase/DashRotation/DashArrow
 @onready var wz_aoe_sprite: AnimatedSprite2D = $Visuals/WarningZones/AOE
 
@@ -39,6 +39,7 @@ var approach_side: float = -1.0
 var offset: Vector2
 var can_change_direction: bool = true
 var attack_speed_tween: Tween
+var current_move_speed: float
 var speed_while_attacking: float = 0.0
 
 var state: States = States.IDLE
@@ -63,27 +64,20 @@ func _ready() -> void:
 		queue_free()
 		return
 		
-	# Setup sprites and boxes.
+	# Setup sprites and boxes
 	hitbox.monitoring = false
-	sprite.position = data.transform.position
-	sprite.scale = data.transform.scale
-	apply_box(collision_shape, data.body_collision, false)
+	hide_warning_zone()
+	Helpers.apply_transform(sprite, data.transform)
+	Helpers.apply_box(collision_shape, data.body_collision, false)
 	current_hurtbox = data.default_hurtbox
-	apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
+	Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
 	
-	wz_dash_base_sprite.stop()
-	wz_dash_base_sprite.hide()
-	wz_dash_arrow_sprite.stop()
-	wz_dash_arrow_sprite.hide()
-	wz_aoe_sprite.stop()
-	wz_aoe_sprite.hide()
-	
-	# Stats.
+	# Stats
 	current_hp = data.max_hp
 	current_stamina = data.max_stam
 	current_mana = data.max_mana
 	
-	# Visuals.
+	# Visuals
 	sprite.sprite_frames = data.sprite_frames
 	if animation_player.has_animation_library(&""):
 		animation_player.remove_animation_library(&"")
@@ -92,7 +86,7 @@ func _ready() -> void:
 		data.animation_library
 	)
 	
-	# Attack set.
+	# Attack set
 	add_attack_to_attack_set(Attacks.FIRST_ATT, data.first_attack)
 	
 	if data.second_attack:
@@ -100,13 +94,26 @@ func _ready() -> void:
 		
 	if data.third_attack:
 		add_attack_to_attack_set(Attacks.THIRD_ATT, data.third_attack)
-		#validate_danger_zone_config(dz_base_sprite, data.dash_danger_zone_base, &"Dash_Base")
-		#validate_danger_zone_config(dz_arrow_sprite, data.dash_danger_zone_arrow, &"Dash_Arrow")
-		
+		apply_danger_zone_config(
+			wz_dash_base_sprite,
+			data.dash_base_data,
+			data.dash_base_data.animation
+		)
+		apply_danger_zone_config(
+			wz_dash_arrow_sprite,
+			data.dash_arrow_data, 
+			data.dash_arrow_data.animation
+		)
+	
 	if data.fourth_attack:
 		add_attack_to_attack_set(Attacks.FOURTH_ATT, data.fourth_attack)
-		#validate_danger_zone_config(dz_aoe_sprite, data.aoe_danger_zone, &"AOE")
+		apply_danger_zone_config(
+			wz_aoe_sprite,
+			data.aoe_data,
+			data.aoe_data.animation
+		)
 	
+	# Nodes
 	walls = get_tree().get_first_node_in_group(&"Walls")
 	player = get_tree().get_first_node_in_group(&"Player")
 
@@ -121,11 +128,12 @@ func _physics_process(delta: float) -> void:
 	)
 	
 	update_behaviour()
-	update_velocity()
+	update_velocity(delta)
 	move_and_slide()
 	update_animation()
 
 
+# MAIN
 func update_behaviour() -> void:
 	if not is_instance_valid(player):
 		state = States.IDLE
@@ -151,7 +159,6 @@ func update_behaviour() -> void:
 	if attack != Attacks.NULL and has_line_of_sight():
 		path_timer.stop()
 		state = States.ATTACK
-		speed_while_attacking = velocity.length()
 		
 		if data.alternate_with_first_attack and is_basic_attack(attack):
 			last_basic_attack = attack
@@ -168,6 +175,52 @@ func update_behaviour() -> void:
 	calc_nav()
 
 
+func update_velocity(delta: float) -> void:
+	match state:
+		States.DEAD, States.HURT, States.IDLE:
+			velocity = Vector2.ZERO
+		States.ATTACK:
+			velocity = direction * current_move_speed
+		States.CHASE:
+			current_move_speed = move_toward(
+				current_move_speed,
+				data.move_speed,
+				data.acceleration * delta
+			)
+			
+			velocity = direction * current_move_speed
+
+
+func update_animation() -> void:
+	var attacking := state == States.ATTACK
+	
+	var previous_flip := sprite.flip_h
+	
+	if not is_zero_approx(direction.x):
+		sprite.flip_h = direction.x < 0.0
+		
+	if sprite.flip_h != previous_flip:
+		Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+		
+		if attacking and current_hitbox != null:
+			Helpers.apply_box(hitbox_cs, current_hitbox, sprite.flip_h)
+			
+	if attacking:
+		return
+		
+	match state:
+		States.CHASE:
+			if direction.is_zero_approx():
+				animation_player.play(&"Idle")
+				
+			else:
+				animation_player.play(&"Run")
+				
+		States.IDLE:
+			animation_player.play(&"Idle")
+
+
+# ATTACK LOGIC
 func choose_attack(distance: float) -> int:
 	var best_attack: int = Attacks.NULL
 	var best_range: float = INF
@@ -176,10 +229,16 @@ func choose_attack(distance: float) -> int:
 		var entry: Dictionary = attack_set[attack_id]
 		var attack_range: float = entry["range"]
 		
-		if distance > attack_range or not validate_attack_anim(attack_id):
+		if (
+			(distance > attack_range or distance < entry["min_attack_range"])
+			or not validate_attack_anim(attack_id)
+		):
 			continue
 			
 		if entry["requires_alignment"] and absf(offset.y) > entry["y_tolerance"]:
+			continue
+			
+		if entry["minimal_speed"] > current_move_speed:
 			continue
 			
 		var alternate_basic := (
@@ -208,7 +267,7 @@ func is_basic_attack(attack_id: int) -> bool:
 func perform_attack(attack: Attacks) -> void:
 	current_hitbox = null
 	current_hurtbox = data.default_hurtbox
-	apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+	Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
 	
 	hit_player_this_attack = false
 	active_attack = attack
@@ -221,69 +280,7 @@ func perform_attack(attack: Attacks) -> void:
 	animation_player.play(entry["animation"])
 
 
-func apply_attack_hitbox(index: int) -> void:
-	if state != States.ATTACK or active_attack == Attacks.NULL:
-		return
-		
-	var hitboxes: Array = attack_set[active_attack]["hitboxes"]
-	
-	if (
-		index < 0
-		or index >= hitboxes.size()
-		or hitboxes[index] == null
-		or hitboxes[index].shape == null
-	):
-		current_hitbox = null
-		disable_monitoring()
-		push_error("Missing hitbox configuration or shape.")
-		return
-	
-	current_hitbox = hitboxes[index]
-	apply_box(hitbox_cs, current_hitbox, sprite.flip_h)
-
-
-func apply_attack_hurtbox(index: int) -> void:
-	if state != States.ATTACK or active_attack == Attacks.NULL:
-		return
-		
-	var hurtboxes: Array = attack_set[active_attack]["hurtboxes"]
-	
-	if (
-		index < 0
-		or index >= hurtboxes.size()
-		or hurtboxes[index] == null
-		or hurtboxes[index].shape == null
-	):
-		current_hurtbox = data.default_hurtbox
-		apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
-		push_error("Missing hurtbox configuration or shape.")
-		return
-		
-	current_hurtbox = hurtboxes[index]
-	apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
-
-
-func apply_box(
-	target: CollisionShape2D,
-	config: BoxData,
-	mirror: bool
-) -> void:
-	if config == null or config.shape == null:
-		push_error("Missing box configuration or shape.")
-		return
-	var facing_sign := -1.0 if mirror else 1.0
-	
-	target.set_deferred("shape", config.shape)
-	target.set_deferred(
-		"position",
-		Vector2(config.position.x * facing_sign, config.position.y)
-	)
-	target.set_deferred(
-		"rotation",
-		deg_to_rad(config.rotation_degrees * facing_sign)
-	)
-
-
+# HURT & DIE
 func take_damage(amount: float) -> void:
 	if state == States.DEAD or amount <= 0.0:
 		return
@@ -323,71 +320,30 @@ func delete_corpse(time: float = 10.0) -> void:
 	call_deferred("queue_free")
 
 
-func tween_attack_speed(
-	target_speed: float,
-	duration: float,
-	ease_type: Tween.EaseType
-) -> void:
-	if attack_speed_tween and attack_speed_tween.is_valid():
-		attack_speed_tween.kill()
-		
-	attack_speed_tween = create_tween()
-	
-	attack_speed_tween.tween_property(
-		self,
-		"speed_while_attacking",
-		target_speed,
-		duration
-	).set_trans(Tween.TRANS_QUAD).set_ease(ease_type)
+# RESETS & CLEANUPS
+func cleanup() -> void:
+	if state == States.ATTACK:
+		disable_monitoring()
+		allow_change_direction()
+		#hide_danger_zone()
+		current_hitbox = null
+		animation_player.stop()
+		active_attack = Attacks.NULL
+		current_hurtbox = data.default_hurtbox
+		Helpers.apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
+		hit_player_this_attack = false
+		speed_while_attacking = 0.0
+		#att_speed = 0.0
+		#att_direction = Vector2.ZERO
+		state = States.IDLE
 
 
-func forbid_change_direction() -> void:
-	can_change_direction = false
+func reset_hurtbox() -> void:
+	current_hurtbox = data.default_hurtbox
+	Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
 
 
-func allow_change_direction() -> void:
-	can_change_direction = true
-
-
-func update_velocity() -> void:
-	match state:
-		States.DEAD, States.HURT, States.IDLE:
-			velocity = Vector2.ZERO
-		States.ATTACK:
-			velocity = direction * speed_while_attacking
-		States.CHASE:
-			velocity = direction * data.move_speed
-
-
-func update_animation() -> void:
-	var attacking := state == States.ATTACK
-	
-	var previous_flip := sprite.flip_h
-	
-	if not is_zero_approx(direction.x):
-		sprite.flip_h = direction.x < 0.0
-		
-	if sprite.flip_h != previous_flip:
-		apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
-		
-		if attacking and current_hitbox != null:
-			apply_box(hitbox_cs, current_hitbox, sprite.flip_h)
-			
-	if attacking:
-		return
-		
-	match state:
-		States.CHASE:
-			if direction.is_zero_approx():
-				animation_player.play(&"Idle")
-				
-			else:
-				animation_player.play(&"Run")
-				
-		States.IDLE:
-			animation_player.play(&"Idle")
-
-
+# SIGNALS
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	match anim_name:
 		&"Attack_1", &"Attack_2", &"Attack_3", &"Attack_4":
@@ -400,25 +356,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 				delete_corpse(3.0)
 
 
-func enable_monitoring() -> void:
-	if state != States.ATTACK or active_attack == Attacks.NULL:
-		return
-		
-	if current_hitbox == null or current_hitbox.shape == null:
-		push_error("Apply a valid hitbox before enabling monitoring.")
-		return
-		
-	hitbox_active = true
-	hitbox.set_deferred("monitoring", true)
-
-
-func disable_monitoring() -> void:
-	hitbox_active = false
-	hitbox.set_deferred("monitoring", false)
-
-
-func _on_hitbox_body_entered(entered_body: Node2D) -> void:
-	if not is_instance_valid(player) or entered_body != player:
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	if not is_instance_valid(player) or area.get_parent() != player:
 		return
 		
 	if state != States.ATTACK or not hitbox_active:
@@ -430,44 +369,6 @@ func _on_hitbox_body_entered(entered_body: Node2D) -> void:
 	hit_player_this_attack = true
 	player.take_damage(attack_set[active_attack]["damage"])
 
-
-func cleanup() -> void:
-	if state == States.ATTACK:
-		disable_monitoring()
-		allow_change_direction()
-		#hide_danger_zone()
-		current_hitbox = null
-		animation_player.stop()
-		active_attack = Attacks.NULL
-		current_hurtbox = data.default_hurtbox
-		apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
-		hit_player_this_attack = false
-		speed_while_attacking = 0.0
-		#att_speed = 0.0
-		#att_direction = Vector2.ZERO
-		state = States.IDLE
-
-
-func reset_hurtbox() -> void:
-	current_hurtbox = data.default_hurtbox
-	apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
-
-
-func on_shoot() -> void:
-	if state != States.ATTACK or active_attack == Attacks.NULL:
-		return
-		
-	var spawn_pos := sprite.global_position
-	var aim_pos := player.global_position + Vector2.UP * randf_range(0.0, 14.0)
-	var shoot_direction := spawn_pos.direction_to(aim_pos)
-	
-	shoot.emit(
-		spawn_pos,
-		shoot_direction,
-		self,
-		attack_set[active_attack]["projectile"],
-		attack_set[active_attack]["damage"]
-	)
 
 
 # NAVIGATION
@@ -538,9 +439,158 @@ func has_line_of_sight() -> bool:
 		
 	return false
 
+
+# FOR ANIMATION PLAYER FUNCTIONS
+func tween_attack_speed(
+	target_speed: float,
+	duration: float,
+	ease_type: Tween.EaseType
+) -> void:
+	if attack_speed_tween and attack_speed_tween.is_valid():
+		attack_speed_tween.kill()
+		
+	attack_speed_tween = create_tween()
+	
+	attack_speed_tween.tween_property(
+		self,
+		"current_move_speed",
+		target_speed,
+		duration
+	).set_trans(Tween.TRANS_QUAD).set_ease(ease_type)
+
+
+func forbid_change_direction() -> void:
+	can_change_direction = false
+
+
+func allow_change_direction() -> void:
+	can_change_direction = true
+
+
+func on_shoot() -> void:
+	if state != States.ATTACK or active_attack == Attacks.NULL:
+		return
+		
+	var spawn_pos := sprite.global_position
+	var aim_pos := player.global_position + Vector2.UP * randf_range(0.0, 14.0)
+	var shoot_direction := spawn_pos.direction_to(aim_pos)
+	
+	shoot.emit(
+		spawn_pos,
+		shoot_direction,
+		self,
+		attack_set[active_attack]["projectile"],
+		attack_set[active_attack]["damage"]
+	)
+
+
+func update_danger_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) -> void:
+	if state != States.ATTACK or attack != active_attack:
+		return
+		
+	if attack != Attacks.THIRD_ATT and attack != Attacks.FOURTH_ATT:
+		return
+		
+	if attack == Attacks.THIRD_ATT:
+		var base_frame_count := wz_dash_base_sprite.sprite_frames \
+		.get_frame_count(&"Dash_Base")
+		var arrow_frame_count := wz_dash_arrow_sprite.sprite_frames \
+		.get_frame_count(&"Dash_Arrow")
+		
+		if index < 0 or (index >= base_frame_count or index >= arrow_frame_count):
+			hide_warning_zone()
+			push_error("Incorrect danger zone frame index.")
+			return
+			
+		wz_dash_base_sprite.frame = index
+		wz_dash_rotation.rotation = direction.angle()
+		wz_dash_arrow_sprite.frame = index
+		
+		wz_dash_base_sprite.show()
+		wz_dash_arrow_sprite.show()
+		
+	else:
+		var aoe_frame_count := wz_aoe_sprite.sprite_frames \
+		.get_frame_count(&"AOE")
+		
+		if index < 0 or index >= aoe_frame_count:
+			hide_warning_zone()
+			push_error("Incorrect danger zone frame index.")
+			return
+			
+		wz_aoe_sprite.frame = index
+		var facing_sign := -1.0 if sprite.flip_h else 1.0
+		wz_aoe_sprite.position.x = data.aoe_danger_zone.position.x * facing_sign
+		
+		wz_aoe_sprite.show()
+
+
+func hide_warning_zone() -> void:
+	wz_dash_base_sprite.hide()
+	wz_dash_arrow_sprite.hide()
+	wz_aoe_sprite.hide()
+
+
+func apply_attack_hitbox(index: int) -> void:
+	if state != States.ATTACK or active_attack == Attacks.NULL:
+		return
+		
+	var hitboxes: Array = attack_set[active_attack]["hitboxes"]
+	
+	if (
+		index < 0
+		or index >= hitboxes.size()
+		or hitboxes[index] == null
+		or hitboxes[index].shape == null
+	):
+		current_hitbox = null
+		disable_monitoring()
+		push_error("Missing hitbox configuration or shape.")
+		return
+	
+	current_hitbox = hitboxes[index]
+	Helpers.apply_box(hitbox_cs, current_hitbox, sprite.flip_h)
+
+
+func apply_attack_hurtbox(index: int) -> void:
+	if state != States.ATTACK or active_attack == Attacks.NULL:
+		return
+		
+	var hurtboxes: Array = attack_set[active_attack]["hurtboxes"]
+	
+	if (
+		index < 0
+		or index >= hurtboxes.size()
+		or hurtboxes[index] == null
+		or hurtboxes[index].shape == null
+	):
+		current_hurtbox = data.default_hurtbox
+		Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+		push_error("Missing hurtbox configuration or shape.")
+		return
+		
+	reset_hurtbox()
+
+
+func enable_monitoring() -> void:
+	if state != States.ATTACK or active_attack == Attacks.NULL:
+		return
+		
+	if current_hitbox == null or current_hitbox.shape == null:
+		push_error("Apply a valid hitbox before enabling monitoring.")
+		return
+		
+	hitbox_active = true
+	hitbox.set_deferred("monitoring", true)
+
+
+func disable_monitoring() -> void:
+	hitbox_active = false
+	hitbox.set_deferred("monitoring", false)
+
+
 # SETUP FUNCTIONS
-# WARNING ZONE
-func validate_danger_zone_config(
+func apply_danger_zone_config(
 	target: AnimatedSprite2D,
 	config: WarningZoneData,
 	anim_name: StringName
@@ -549,64 +599,17 @@ func validate_danger_zone_config(
 		push_error("Missing danger zone configuration or animation name.")
 		return
 		
-	if not config.sprite:
+	if not config.transform:
 		push_error("Missing danger zone sprite.")
 		return
 		
-	if not config.sprite.has_animation(anim_name):
+	if not config.sprite_frames.has_animation(anim_name):
 		push_error("Missing danger zone animation.")
 		return
 		
-	Helpers.apply_transform(sprite, config.transform)
+	Helpers.apply_transform(target, config.transform)
 	target.animation = anim_name
 
-
-#func update_danger_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) -> void:
-	#if state != States.ATTACK or attack != active_attack:
-		#return
-		#
-	#if attack != Attacks.THIRD_ATT and attack != Attacks.FOURTH_ATT:
-		#return
-		#
-	#if attack == Attacks.THIRD_ATT:
-		#var base_frame_count := dz_base_sprite.sprite_frames.get_frame_count(&"Dash_Base")
-		#var arrow_frame_count := dz_arrow_sprite.sprite_frames.get_frame_count(&"Dash_Arrow")
-		#
-		#if index < 0 or (index >= base_frame_count or index >= arrow_frame_count):
-			#hide_danger_zone()
-			#push_error("Incorrect danger zone frame index.")
-			#return
-			#
-		#dz_base_sprite.frame = index
-		#dz_arrow_sprite.frame = index
-		#rotation_node.rotation = att_direction.angle()
-		#
-		#dz_base_sprite.show()
-		#dz_arrow_sprite.show()
-		#
-	#else:
-		#var aoe_frame_count := dz_aoe_sprite.sprite_frames.get_frame_count(&"AOE")
-		#
-		#if index < 0 or index >= aoe_frame_count:
-			#hide_danger_zone()
-			#push_error("Incorrect danger zone frame index.")
-			#return
-			#
-		#dz_aoe_sprite.frame = index
-		#var facing_sign := -1.0 if sprite.flip_h else 1.0
-		#dz_aoe_sprite.flip_h = false
-		#dz_aoe_sprite.position.x = data.aoe_danger_zone.position.x * facing_sign
-		#
-		#dz_aoe_sprite.show()
-#
-#
-#func hide_danger_zone() -> void:
-	#if active_attack == Attacks.THIRD_ATT:
-		#dz_base_sprite.hide()
-		#dz_arrow_sprite.hide()
-		#
-	#else:
-		#dz_aoe_sprite.hide()
 
 func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
 	attack_set[attack] = {
@@ -614,6 +617,8 @@ func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
 		"damage": attack_data.damage,
 		"range": attack_data.attack_range,
 		"cooldown": attack_data.cooldown,
+		"minimal_speed": attack_data.minimal_speed,
+		"min_attack_range": attack_data.min_attack_range,
 		"requires_alignment": attack_data.requires_vertical_alignment,
 		"y_tolerance": attack_data.y_tolerance,
 		"hitboxes": attack_data.hitboxes,

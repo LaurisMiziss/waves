@@ -9,5 +9,6 @@ extends Resource
 
 @export_group("Visuals")
 @export var sprite_frames: SpriteFrames
-@export var default_sprite_config: SpriteData
+#rename
+@export var default_sprite_config: TransformData
 @export var animation_library: AnimationLibrary

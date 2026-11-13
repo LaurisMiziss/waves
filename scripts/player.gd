@@ -50,7 +50,7 @@ var last_move_direction := Vector2.DOWN
 var action_direction := Vector2.DOWN
 @export var dash_direction := Vector2.ZERO
 
-const SPEED = 120.0
+const SPEED = 90.0
 var current_hp: float = 100.0
 
 

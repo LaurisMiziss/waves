@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="5_dgn13"]
 [ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Hurt.png" id="5_erh55"]
 [ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Attack02.png" id="6_2xd1f"]
-[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="6_45j5c"]
+[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="6_45j5c"]
 [ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Projectile/projectile_frames.png" id="6_dgn13"]
 [ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Idle.png" id="6_xqbmq"]
 [ext_resource type="Texture2D" path="res://graphics/entities/enemies/Lava Slime/Lava Slime/Lava Slime_Walk.png" id="7_dgn13"]

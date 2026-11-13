@@ -11,13 +11,14 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var weight: Weights = Weights.MEDIUM
 
 @export_group("Setup")
-@export var transform: SpriteData
+@export var transform: TransformData
 @export var body_collision: BoxData
 @export var default_hurtbox: BoxData
 @export var attack_spacing: float = 22.0
 
 @export_group("Stats")
 @export var move_speed: float = 60.0
+@export var acceleration: float = 30.0
 @export var max_hp: float = 50.0
 @export var max_stam: float = 10.0
 @export var max_mana: float = 0.0

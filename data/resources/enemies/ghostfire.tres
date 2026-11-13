@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="2_k203m"]
 [ext_resource type="AnimationLibrary" uid="uid://0pi6yxo5xoqw" path="res://data/libraries/projectiles/ghostfire_projectile_animations.res" id="3_8e0pj"]
 [ext_resource type="Script" uid="uid://cjgfpws4j0h6v" path="res://scripts/data/attack_data.gd" id="3_dh53e"]
-[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/sprite_data.gd" id="3_k203m"]
+[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="3_k203m"]
 [ext_resource type="AnimationLibrary" uid="uid://dlqj8bvt5k3h7" path="res://data/libraries/elipses/ghostfire_elipse_animations.res" id="6_fjcd3"]
 [ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="6_pdajq"]
 

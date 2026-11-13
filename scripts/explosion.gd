@@ -58,7 +58,7 @@ func setup(
 	
 	sprite.sprite_frames = explosion_data.sprite_frames
 	
-	var sprite_config: SpriteData = explosion_data.default_sprite_config
+	var sprite_config: TransformData = explosion_data.default_sprite_config
 	sprite.position = sprite_config.position
 	sprite.scale = sprite_config.scale
 	sprite.rotation = deg_to_rad(sprite_config.rotation_degrees)

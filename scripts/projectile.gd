@@ -8,7 +8,7 @@ signal projectile_has_elipse(
 	position: Vector2,
 	rotation_radians: float,
 	elipse_sprite_frames: SpriteFrames,
-	sprite_data: SpriteData,
+	sprite_data: TransformData,
 	elipse_animation_library: AnimationLibrary
 )
 
@@ -36,7 +36,7 @@ var damage: float = 0.0
 var shooter: Node2D
 var projectile_config: ProjectileData
 var hitboxes: Array[BoxData] = []
-var sprite_configs: Array[SpriteData] = []
+var sprite_configs: Array[TransformData] = []
 var frames_associations: Array[int] = []
 
 
@@ -153,7 +153,7 @@ func setup(
 	sprite_configs = projectile_config.sprite_configs
 	frames_associations = projectile_config.frames_associations_with_hitboxes
 	
-	var sprite_config: SpriteData = projectile_config.default_sprite_config
+	var sprite_config: TransformData = projectile_config.default_sprite_config
 	apply_sprite(sprite, sprite_config)
 		
 	if animation_player.has_animation_library(&""):
@@ -359,7 +359,7 @@ func apply_sprite_config(index: int) -> void:
 	apply_sprite(sprite, config)
 
 
-func apply_sprite(target: AnimatedSprite2D, config: SpriteData) -> bool:
+func apply_sprite(target: AnimatedSprite2D, config: TransformData) -> bool:
 	if not target or not config:
 		push_error("Missing target or empty sprite configuration.")
 		return false
