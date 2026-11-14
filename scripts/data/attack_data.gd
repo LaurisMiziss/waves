@@ -5,11 +5,15 @@ extends Resource
 @export var damage: float = 10.0
 @export var attack_range: float = 24.0
 @export var cooldown: float = 1.2
+@export var requires_line_of_sight: bool = true
 
 @export_category("Requirements")
-@export var minimal_speed: float = 0.0
+@export var minimal_speed: float = 0.0 
 @export var min_attack_range: float = 0.0
-#stma, mana
+
+@export_category("Costs")
+@export var stamina_cost: float = 0.0
+@export var mana_cost: float = 0.0
 
 @export_group("Alignment")
 @export var requires_vertical_alignment: bool = true

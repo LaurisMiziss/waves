@@ -23,9 +23,10 @@ static func apply_box(
 	config: BoxData,
 	mirror: bool
 ) -> void:
-	if config == null or config.shape == null:
-		push_error("Missing box configuration or shape.")
+	if not is_instance_valid(target) or config == null or config.shape == null:
+		push_error("Invalid target or missing box configuration.")
 		return
+		
 	var facing_sign := -1.0 if mirror else 1.0
 	
 	target.set_deferred("shape", config.shape)

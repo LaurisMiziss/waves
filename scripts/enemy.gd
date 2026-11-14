@@ -12,7 +12,7 @@ signal shoot(
 	damage: float
 )
 
-enum States { IDLE, CHASE, ATTACK, HURT, DEAD }
+enum States { IDLE, CHASE, ATTACK, RETREAT, HURT, DEAD }
 enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 
 @export var data: EnemyData
@@ -40,7 +40,12 @@ var offset: Vector2
 var can_change_direction: bool = true
 var attack_speed_tween: Tween
 var current_move_speed: float
-var speed_while_attacking: float = 0.0
+
+var retreat_requested := false
+var retreat_time_left := 0.0
+
+var retreat_distance := 80.0
+var retreat_duration := 2.0
 
 var state: States = States.IDLE
 var current_hp: float
@@ -56,6 +61,7 @@ var hit_player_this_attack: bool = false
 var hitbox_active: bool = false
 var current_hitbox: BoxData
 var current_hurtbox: BoxData
+
 
 func _ready() -> void:
 	if data == null:
@@ -87,30 +93,27 @@ func _ready() -> void:
 	)
 	
 	# Attack set
-	add_attack_to_attack_set(Attacks.FIRST_ATT, data.first_attack)
+	attack_set[Attacks.FIRST_ATT] = data.first_attack
 	
 	if data.second_attack:
-		add_attack_to_attack_set(Attacks.SECOND_ATT, data.second_attack)
+		attack_set[Attacks.SECOND_ATT] = data.second_attack
 		
 	if data.third_attack:
-		add_attack_to_attack_set(Attacks.THIRD_ATT, data.third_attack)
+		attack_set[Attacks.THIRD_ATT] = data.third_attack
 		apply_danger_zone_config(
 			wz_dash_base_sprite,
-			data.dash_base_data,
-			data.dash_base_data.animation
+			data.dash_base_data
 		)
 		apply_danger_zone_config(
 			wz_dash_arrow_sprite,
-			data.dash_arrow_data, 
-			data.dash_arrow_data.animation
+			data.dash_arrow_data
 		)
 	
 	if data.fourth_attack:
-		add_attack_to_attack_set(Attacks.FOURTH_ATT, data.fourth_attack)
+		attack_set[Attacks.FOURTH_ATT] = data.fourth_attack
 		apply_danger_zone_config(
 			wz_aoe_sprite,
-			data.aoe_data,
-			data.aoe_data.animation
+			data.aoe_data
 		)
 	
 	# Nodes
@@ -121,6 +124,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if state == States.DEAD:
 		return
+		
+	if state == States.RETREAT:
+		retreat_time_left = maxf(retreat_time_left - delta, 0.0)
 		
 	attack_cooldown_left = maxf(
 		attack_cooldown_left - delta,
@@ -139,8 +145,24 @@ func update_behaviour() -> void:
 		state = States.IDLE
 		return
 		
+	offset = player.global_position - global_position
+	
+	if state == States.RETREAT:
+		if retreat_time_left <= 0.0:
+			state = States.IDLE
+			direction = Vector2.ZERO
+			current_move_speed = 0.0
+		else:
+			calc_nav()
+			
+			if nav_agent.is_navigation_finished():
+				state = States.IDLE
+				direction = Vector2.ZERO
+				current_move_speed = 0.0
+				
+		return
+		
 	if can_change_direction:
-		offset = player.global_position - global_position
 		direction = offset.normalized()
 		
 	if state in [
@@ -156,7 +178,7 @@ func update_behaviour() -> void:
 		
 	var attack := choose_attack(offset.length())
 	
-	if attack != Attacks.NULL and has_line_of_sight():
+	if attack != Attacks.NULL:
 		path_timer.stop()
 		state = States.ATTACK
 		
@@ -178,16 +200,21 @@ func update_behaviour() -> void:
 func update_velocity(delta: float) -> void:
 	match state:
 		States.DEAD, States.HURT, States.IDLE:
+			current_move_speed = 0.0
 			velocity = Vector2.ZERO
 		States.ATTACK:
 			velocity = direction * current_move_speed
-		States.CHASE:
+		States.CHASE, States.RETREAT:
+			if direction.is_zero_approx():
+				current_move_speed = 0.0
+				velocity = Vector2.ZERO
+				return
+				
 			current_move_speed = move_toward(
 				current_move_speed,
 				data.move_speed,
 				data.acceleration * delta
 			)
-			
 			velocity = direction * current_move_speed
 
 
@@ -209,7 +236,7 @@ func update_animation() -> void:
 		return
 		
 	match state:
-		States.CHASE:
+		States.CHASE, States.RETREAT:
 			if direction.is_zero_approx():
 				animation_player.play(&"Idle")
 				
@@ -226,19 +253,25 @@ func choose_attack(distance: float) -> int:
 	var best_range: float = INF
 	
 	for attack_id: int in attack_set:
-		var entry: Dictionary = attack_set[attack_id]
-		var attack_range: float = entry["range"]
+		var entry: AttackData = attack_set[attack_id]
+		var attack_range: float = entry.attack_range
 		
 		if (
-			(distance > attack_range or distance < entry["min_attack_range"])
+			(distance > attack_range or distance < entry.min_attack_range)
 			or not validate_attack_anim(attack_id)
 		):
 			continue
 			
-		if entry["requires_alignment"] and absf(offset.y) > entry["y_tolerance"]:
+		if (
+			entry.requires_vertical_alignment 
+			and absf(offset.y) > entry.y_tolerance
+		):
 			continue
 			
-		if entry["minimal_speed"] > current_move_speed:
+		if entry.requires_line_of_sight and not has_line_of_sight():
+			continue
+			
+		if entry.minimal_speed > get_real_velocity().length() :
 			continue
 			
 		var alternate_basic := (
@@ -257,7 +290,7 @@ func choose_attack(distance: float) -> int:
 
 
 func validate_attack_anim(attack: Attacks) -> bool:
-	return animation_player.has_animation(attack_set[attack]["animation"])
+	return animation_player.has_animation(attack_set[attack].animation)
 
 
 func is_basic_attack(attack_id: int) -> bool:
@@ -272,12 +305,12 @@ func perform_attack(attack: Attacks) -> void:
 	hit_player_this_attack = false
 	active_attack = attack
 	
-	var entry: Dictionary = attack_set[attack]
+	var entry: AttackData = attack_set[attack]
 	
-	attack_cooldown_left = entry["cooldown"]
+	attack_cooldown_left = entry.cooldown
 	
 	animation_player.stop()
-	animation_player.play(entry["animation"])
+	animation_player.play(entry.animation)
 
 
 # HURT & DIE
@@ -322,20 +355,25 @@ func delete_corpse(time: float = 10.0) -> void:
 
 # RESETS & CLEANUPS
 func cleanup() -> void:
-	if state == States.ATTACK:
-		disable_monitoring()
-		allow_change_direction()
-		#hide_danger_zone()
-		current_hitbox = null
-		animation_player.stop()
-		active_attack = Attacks.NULL
-		current_hurtbox = data.default_hurtbox
-		Helpers.apply_box(hurtbox_cs, data.default_hurtbox, sprite.flip_h)
-		hit_player_this_attack = false
-		speed_while_attacking = 0.0
-		#att_speed = 0.0
-		#att_direction = Vector2.ZERO
-		state = States.IDLE
+	if state != States.ATTACK:
+		return
+		
+	if attack_speed_tween and attack_speed_tween.is_valid():
+		attack_speed_tween.kill()
+		
+	disable_monitoring()
+	hide_warning_zone()
+	allow_change_direction()
+	animation_player.stop()
+	
+	retreat_requested = false
+	current_hitbox = null
+	active_attack = Attacks.NULL
+	hit_player_this_attack = false
+	current_move_speed = 0.0
+	velocity = Vector2.ZERO
+	reset_hurtbox()
+	state = States.IDLE
 
 
 func reset_hurtbox() -> void:
@@ -347,7 +385,11 @@ func reset_hurtbox() -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	match anim_name:
 		&"Attack_1", &"Attack_2", &"Attack_3", &"Attack_4":
+			var should_retreat := retreat_requested
 			cleanup()
+			
+			if should_retreat and is_instance_valid(player):
+				begin_retreat()
 		&"Hurt":
 			if state == States.HURT:
 				state = States.IDLE
@@ -440,17 +482,40 @@ func has_line_of_sight() -> bool:
 	return false
 
 
+func begin_retreat() -> void:
+	state = States.RETREAT
+	retreat_time_left = retreat_duration
+	
+	var away := player.global_position.direction_to(global_position)
+	
+	if away.is_zero_approx():
+		away = Vector2.LEFT if sprite.flip_h else Vector2.RIGHT
+		
+	away = away.rotated(randf_range(-0.3, 0.3))
+	
+	nav_agent.target_position = global_position + away * retreat_distance
+
+
 # FOR ANIMATION PLAYER FUNCTIONS
 func tween_attack_speed(
 	target_speed: float,
 	duration: float,
 	ease_type: Tween.EaseType
 ) -> void:
+	if state != States.ATTACK:
+		return
+		
 	if attack_speed_tween and attack_speed_tween.is_valid():
 		attack_speed_tween.kill()
 		
-	attack_speed_tween = create_tween()
+	target_speed = maxf(target_speed, 0.0)
 	
+	if duration <= 0.0:
+		current_move_speed = target_speed
+		return
+		
+	attack_speed_tween = create_tween()
+	attack_speed_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	attack_speed_tween.tween_property(
 		self,
 		"current_move_speed",
@@ -471,6 +536,9 @@ func on_shoot() -> void:
 	if state != States.ATTACK or active_attack == Attacks.NULL:
 		return
 		
+	if not is_instance_valid(player):
+		return
+		
 	var spawn_pos := sprite.global_position
 	var aim_pos := player.global_position + Vector2.UP * randf_range(0.0, 14.0)
 	var shoot_direction := spawn_pos.direction_to(aim_pos)
@@ -482,6 +550,13 @@ func on_shoot() -> void:
 		attack_set[active_attack]["projectile"],
 		attack_set[active_attack]["damage"]
 	)
+
+
+func request_retreat(distance: float, duration: float) -> void:
+	if state == States.ATTACK:
+		retreat_distance = distance
+		retreat_duration = duration
+		retreat_requested = true
 
 
 func update_danger_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) -> void:
@@ -520,7 +595,7 @@ func update_danger_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) -
 			
 		wz_aoe_sprite.frame = index
 		var facing_sign := -1.0 if sprite.flip_h else 1.0
-		wz_aoe_sprite.position.x = data.aoe_danger_zone.position.x * facing_sign
+		wz_aoe_sprite.position.x = data.aoe_data.position.x * facing_sign
 		
 		wz_aoe_sprite.show()
 
@@ -569,7 +644,8 @@ func apply_attack_hurtbox(index: int) -> void:
 		push_error("Missing hurtbox configuration or shape.")
 		return
 		
-	reset_hurtbox()
+	current_hurtbox = hurtboxes[index]
+	Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
 
 
 func enable_monitoring() -> void:
@@ -592,23 +668,27 @@ func disable_monitoring() -> void:
 # SETUP FUNCTIONS
 func apply_danger_zone_config(
 	target: AnimatedSprite2D,
-	config: WarningZoneData,
-	anim_name: StringName
+	config: WarningZoneData
 ) -> void:
-	if not config or not anim_name:
-		push_error("Missing danger zone configuration or animation name.")
+	if not config or not target:
+		push_error("Missing danger zone configuration or target.")
 		return
 		
 	if not config.transform:
 		push_error("Missing danger zone sprite.")
 		return
 		
-	if not config.sprite_frames.has_animation(anim_name):
+	if config.sprite_frames == null:
+		push_error("Missing warning zone sprite frames.")
+		return
+		
+	if not config.sprite_frames.has_animation(config.animation):
 		push_error("Missing danger zone animation.")
 		return
 		
 	Helpers.apply_transform(target, config.transform)
-	target.animation = anim_name
+	target.sprite_frames = config.sprite_frames
+	target.animation = config.animation
 
 
 func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
