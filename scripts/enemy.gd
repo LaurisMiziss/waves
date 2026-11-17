@@ -41,6 +41,7 @@ var can_change_direction: bool = true
 var attack_speed_tween: Tween
 var current_move_speed: float
 
+var recovering_resources := false
 var retreat_requested := false
 var retreat_time_left := 0.0
 
@@ -49,11 +50,11 @@ var retreat_duration := 2.0
 
 var state: States = States.IDLE
 var current_hp: float
-var current_stamina: float
+var current_stamina: float = 0.0
 var current_mana: float
 
 var attack_set: Dictionary = {}
-var attack_cooldown_left: float = 0.0
+var attack_set_cooldowns: Dictionary = {}
 var last_basic_attack: int = Attacks.NULL
 var active_attack: Attacks = Attacks.NULL
 var hit_player_this_attack: bool = false
@@ -94,12 +95,15 @@ func _ready() -> void:
 	
 	# Attack set
 	attack_set[Attacks.FIRST_ATT] = data.first_attack
+	attack_set_cooldowns[Attacks.FIRST_ATT] = 0.0
 	
 	if data.second_attack:
 		attack_set[Attacks.SECOND_ATT] = data.second_attack
+		attack_set_cooldowns[Attacks.SECOND_ATT] = 0.0
 		
 	if data.third_attack:
 		attack_set[Attacks.THIRD_ATT] = data.third_attack
+		attack_set_cooldowns[Attacks.THIRD_ATT] = 0.0
 		apply_danger_zone_config(
 			wz_dash_base_sprite,
 			data.dash_base_data
@@ -111,6 +115,7 @@ func _ready() -> void:
 	
 	if data.fourth_attack:
 		attack_set[Attacks.FOURTH_ATT] = data.fourth_attack
+		attack_set_cooldowns[Attacks.FOURTH_ATT] = 0.0
 		apply_danger_zone_config(
 			wz_aoe_sprite,
 			data.aoe_data
@@ -128,11 +133,7 @@ func _physics_process(delta: float) -> void:
 	if state == States.RETREAT:
 		retreat_time_left = maxf(retreat_time_left - delta, 0.0)
 		
-	attack_cooldown_left = maxf(
-		attack_cooldown_left - delta,
-		0.0
-	)
-	
+	update_cooldowns_and_points(delta)
 	update_behaviour()
 	update_velocity(delta)
 	move_and_slide()
@@ -140,9 +141,33 @@ func _physics_process(delta: float) -> void:
 
 
 # MAIN
+func update_cooldowns_and_points(delta) -> void:
+	current_stamina = clampf(
+		current_stamina + data.stam_rps * delta, 
+		0.0,
+		data.max_stam
+	)
+	
+	current_mana = clampf(
+		current_mana + data.mana_rps * delta,
+		0.0,
+		data.max_mana
+	)
+	
+	for attack in attack_set_cooldowns:
+		attack_set_cooldowns[attack] = maxf(
+			attack_set_cooldowns[attack] - delta,
+			0.0
+		)
+
+
 func update_behaviour() -> void:
 	if not is_instance_valid(player):
+		cleanup()
+		path_timer.stop()
 		state = States.IDLE
+		direction = Vector2.ZERO
+		current_move_speed = 0.0
 		return
 		
 	offset = player.global_position - global_position
@@ -172,20 +197,21 @@ func update_behaviour() -> void:
 	]:
 		return
 		
-	if attack_cooldown_left > 0.0:
-		state = States.IDLE
-		return
-		
 	var attack := choose_attack(offset.length())
 	
 	if attack != Attacks.NULL:
 		path_timer.stop()
+		current_stamina -= attack_set[attack].stamina_cost
+		current_mana -= attack_set[attack].mana_cost
 		state = States.ATTACK
 		
 		if data.alternate_with_first_attack and is_basic_attack(attack):
 			last_basic_attack = attack
 			
 		perform_attack(attack)
+		return
+		
+	if handle_resource_recovery(offset.length()):
 		return
 		
 	if state != States.CHASE or path_timer.is_stopped():
@@ -252,6 +278,9 @@ func choose_attack(distance: float) -> int:
 	var best_attack: int = Attacks.NULL
 	var best_range: float = INF
 	
+	var actual_speed := get_real_velocity().length()
+	var player_is_in_sight := has_line_of_sight()
+	
 	for attack_id: int in attack_set:
 		var entry: AttackData = attack_set[attack_id]
 		var attack_range: float = entry.attack_range
@@ -268,10 +297,19 @@ func choose_attack(distance: float) -> int:
 		):
 			continue
 			
-		if entry.requires_line_of_sight and not has_line_of_sight():
+		if attack_set_cooldowns[attack_id] > 0.0:
 			continue
 			
-		if entry.minimal_speed > get_real_velocity().length() :
+		if (
+			entry.stamina_cost > current_stamina
+			or entry.mana_cost > current_mana
+		):
+			continue
+			
+		if entry.requires_line_of_sight and not player_is_in_sight:
+			continue
+			
+		if entry.minimal_speed > actual_speed:
 			continue
 			
 		var alternate_basic := (
@@ -302,15 +340,74 @@ func perform_attack(attack: Attacks) -> void:
 	current_hurtbox = data.default_hurtbox
 	Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
 	
+	attack_set_cooldowns[attack] = attack_set[attack].cooldown
 	hit_player_this_attack = false
 	active_attack = attack
 	
 	var entry: AttackData = attack_set[attack]
 	
-	attack_cooldown_left = entry.cooldown
 	
 	animation_player.stop()
 	animation_player.play(entry.animation)
+
+
+func can_afford_any_attack() -> bool:
+	for attack_id: int in attack_set:
+		var entry: AttackData = attack_set[attack_id]
+		
+		if not validate_attack_anim(attack_id):
+			continue
+			
+		if (
+			current_stamina >= entry.stamina_cost
+			and current_mana >= entry.mana_cost
+		):
+			return true
+			
+	return false
+
+
+func handle_resource_recovery(distance: float) -> bool:
+	if can_afford_any_attack():
+		recovering_resources = false
+		return false
+		
+	if recovering_resources:
+		state = States.IDLE
+		direction = Vector2.ZERO
+		current_move_speed = 0.0
+		return true
+		
+	match data.behavior:
+		EnemyData.CombatBehaviors.BRAWLER:
+			if distance > data.attack_spacing:
+				return false
+				
+		EnemyData.CombatBehaviors.SKIRMISHER:
+			if distance <= 60.0:
+				recovering_resources = true
+				retreat_distance = 60.0
+				retreat_duration = 2.0
+				path_timer.stop()
+				begin_retreat()
+				calc_nav()
+				return true
+				
+		EnemyData.CombatBehaviors.RAIDER:
+			recovering_resources = true
+			retreat_distance = 80.0
+			retreat_duration = 2.0
+			path_timer.stop()
+			begin_retreat()
+			calc_nav()
+			return true
+			
+	recovering_resources = true
+	path_timer.stop()
+	state = States.IDLE
+	direction = Vector2.ZERO
+	current_move_speed = 0.0
+	return true
 
 
 # HURT & DIE
@@ -410,7 +507,6 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		
 	hit_player_this_attack = true
 	player.take_damage(attack_set[active_attack]["damage"])
-
 
 
 # NAVIGATION

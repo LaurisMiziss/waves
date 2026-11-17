@@ -1,13 +1,13 @@
 class_name EnemyData
 extends Resource
 
-enum Types { CLOSE,  RANGED }
+enum CombatBehaviors { BRAWLER, SKIRMISHER, RAIDER, DEFENDER }
 enum Weights { LIGHT, MEDIUM, HEAVY }
 
 @export_group("Enemy description")
 @export var display_name: String = "Enemy"
+@export var behavior: CombatBehaviors = CombatBehaviors.BRAWLER
 @export var is_elite: bool = false
-@export var type: Types = Types.CLOSE
 @export var weight: Weights = Weights.MEDIUM
 
 @export_group("Setup")

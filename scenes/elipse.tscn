@@ -11,6 +11,7 @@ animations = [{
 }]
 
 [node name="Elipse" type="Node2D" unique_id=844880832]
+z_index = 2
 script = ExtResource("1_42016")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1228138557]

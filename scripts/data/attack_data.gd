@@ -12,8 +12,10 @@ extends Resource
 @export var min_attack_range: float = 0.0
 
 @export_category("Costs")
-@export var stamina_cost: float = 0.0
-@export var mana_cost: float = 0.0
+@export_range(0.0, 1000.0, 0.1, "or_greater")
+var stamina_cost: float = 0.0
+@export_range(0.0, 1000.0, 0.1, "or_greater")
+var mana_cost: float = 0.0
 
 @export_group("Alignment")
 @export var requires_vertical_alignment: bool = true
