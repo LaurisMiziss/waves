@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqm7bken13wbg"
-path="res://.godot/imported/Demon_D_Idle.png-30764a5d35fafdd165dc8e9117522295.ctex"
+uid="uid://c8r2eg5bwv6hx"
+path="res://.godot/imported/death.png-600df2df783163e2c5469adcd81f2ff7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/demon_d/character_textures/Demon_D_Idle.png"
-dest_files=["res://.godot/imported/Demon_D_Idle.png-30764a5d35fafdd165dc8e9117522295.ctex"]
+source_file="res://graphics/entities/enemies/demon_d/character_textures/death.png"
+dest_files=["res://.godot/imported/death.png-600df2df783163e2c5469adcd81f2ff7.ctex"]
 
 [params]
 

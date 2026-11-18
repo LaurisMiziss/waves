@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4ucfiansti0t"
-path="res://.godot/imported/Demon_D_Hurt.png-72fb402f5839d4bf97a0088e2ef3d2e4.ctex"
+uid="uid://cb5eb2oveh2ch"
+path="res://.godot/imported/attack_1.png-07dc5d204784ef6be8ad1789dffb0f5e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/demon_d/character_textures/Demon_D_Hurt.png"
-dest_files=["res://.godot/imported/Demon_D_Hurt.png-72fb402f5839d4bf97a0088e2ef3d2e4.ctex"]
+source_file="res://graphics/entities/enemies/demon_d/character_textures/attack_1.png"
+dest_files=["res://.godot/imported/attack_1.png-07dc5d204784ef6be8ad1789dffb0f5e.ctex"]
 
 [params]
 

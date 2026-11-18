@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r650rs0rbeyt"
-path="res://.godot/imported/Demon_D_Attack01.png-64fc7e0c89d0911ef92494178a3028ea.ctex"
+uid="uid://dwn0vj0wmh2t0"
+path="res://.godot/imported/idle.png-f97fc02ca46d7a67d963b5af0ab313d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/demon_d/character_textures/Demon_D_Attack01.png"
-dest_files=["res://.godot/imported/Demon_D_Attack01.png-64fc7e0c89d0911ef92494178a3028ea.ctex"]
+source_file="res://graphics/entities/enemies/demon_d/character_textures/idle.png"
+dest_files=["res://.godot/imported/idle.png-f97fc02ca46d7a67d963b5af0ab313d4.ctex"]
 
 [params]
 

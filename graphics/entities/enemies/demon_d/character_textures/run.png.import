@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7enu757pnbp0"
-path="res://.godot/imported/Demon_D_Walk.png-563041d59bf05507a55dd79214662d6f.ctex"
+uid="uid://1wklyr6phf03"
+path="res://.godot/imported/run.png-bd26f53c40fed387b5b599a1383a9f5f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/demon_d/character_textures/Demon_D_Walk.png"
-dest_files=["res://.godot/imported/Demon_D_Walk.png-563041d59bf05507a55dd79214662d6f.ctex"]
+source_file="res://graphics/entities/enemies/demon_d/character_textures/run.png"
+dest_files=["res://.godot/imported/run.png-bd26f53c40fed387b5b599a1383a9f5f.ctex"]
 
 [params]
 
