@@ -655,7 +655,7 @@ func request_retreat(distance: float, duration: float) -> void:
 		retreat_requested = true
 
 
-func update_danger_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) -> void:
+func update_warning_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) -> void:
 	if state != States.ATTACK or attack != active_attack:
 		return
 		
@@ -759,6 +759,10 @@ func enable_monitoring() -> void:
 func disable_monitoring() -> void:
 	hitbox_active = false
 	hitbox.set_deferred("monitoring", false)
+
+
+func reset_hit_player_this_attack() -> void:
+	hit_player_this_attack = false
 
 
 # SETUP FUNCTIONS

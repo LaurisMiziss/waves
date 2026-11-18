@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blphfmbjsixub"
-path="res://.godot/imported/Demon_C_Hurt.png-399593ea8e023e75d6380d2d4bc264df.ctex"
+uid="uid://yo737njfn7e6"
+path="res://.godot/imported/dash_base.png-cb29190bd0ae027af73b58ec288e73af.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/demon_c/character_textures/Demon_C_Hurt.png"
-dest_files=["res://.godot/imported/Demon_C_Hurt.png-399593ea8e023e75d6380d2d4bc264df.ctex"]
+source_file="res://graphics/warning_zones/infernal/dash_base.png"
+dest_files=["res://.godot/imported/dash_base.png-cb29190bd0ae027af73b58ec288e73af.ctex"]
 
 [params]
 

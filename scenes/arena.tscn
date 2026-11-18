@@ -4,8 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://8km2o1cmhl2l" path="res://scenes/floor_and_objects.tscn" id="2_7ft05"]
 [ext_resource type="PackedScene" uid="uid://fwywgdp4iu8t" path="res://scenes/player.tscn" id="2_olpmc"]
 [ext_resource type="PackedScene" uid="uid://so26u564abu" path="res://scenes/enemy.tscn" id="3_olpmc"]
-[ext_resource type="Resource" uid="uid://d2xvb2eu7b6bu" path="res://data/resources/enemies/blood_monster_a.tres" id="5_7ft05"]
+[ext_resource type="Resource" uid="uid://tit4vjyiq8yk" path="res://data/resources/enemies/demon_c.tres" id="5_7ft05"]
 [ext_resource type="Resource" uid="uid://c1724q07o2i8g" path="res://data/resources/enemies/hellhound.tres" id="6_4ag8t"]
+[ext_resource type="Resource" uid="uid://d2xvb2eu7b6bu" path="res://data/resources/enemies/blood_monster_a.tres" id="6_dpxgc"]
+[ext_resource type="Resource" uid="uid://ddvi58412ywr7" path="res://data/resources/enemies/blood_monster_b.tres" id="7_dpxgc"]
+[ext_resource type="Resource" uid="uid://d4m3nlfeq3p1y" path="res://data/resources/enemies/demoness_a.tres" id="7_naajo"]
+[ext_resource type="Resource" uid="uid://bd5fygccx34yf" path="res://data/resources/enemies/demoness_b.tres" id="9_k1k1x"]
+[ext_resource type="Resource" uid="uid://bwhoy5x8mslqx" path="res://data/resources/enemies/demon_a.tres" id="10_ajq0i"]
 
 [node name="Arena" type="Node2D" unique_id=1023943585]
 script = ExtResource("1_xdvfk")
@@ -24,15 +29,35 @@ y_sort_enabled = true
 [node name="Enemies" type="Node2D" parent="WorldObjects" unique_id=1553621091]
 y_sort_enabled = true
 
-[node name="Enemy" parent="WorldObjects/Enemies" unique_id=757742898 instance=ExtResource("3_olpmc")]
-position = Vector2(83, 77)
-
-[node name="Enemy2" parent="WorldObjects/Enemies" unique_id=1080962677 instance=ExtResource("3_olpmc")]
-position = Vector2(-74, -103)
+[node name="Enemy" parent="WorldObjects/Enemies" unique_id=1655317587 instance=ExtResource("3_olpmc")]
+position = Vector2(35, -118)
 data = ExtResource("5_7ft05")
 
-[node name="Enemy3" parent="WorldObjects/Enemies" unique_id=1084147454 instance=ExtResource("3_olpmc")]
-position = Vector2(69, -51)
+[node name="Enemy2" parent="WorldObjects/Enemies" unique_id=757742898 instance=ExtResource("3_olpmc")]
+position = Vector2(-31, -119)
+data = ExtResource("6_dpxgc")
+
+[node name="Enemy3" parent="WorldObjects/Enemies" unique_id=1496057851 instance=ExtResource("3_olpmc")]
+position = Vector2(96, -117)
+data = ExtResource("7_dpxgc")
+
+[node name="Enemy4" parent="WorldObjects/Enemies" unique_id=386963855 instance=ExtResource("3_olpmc")]
+position = Vector2(163, -80)
+data = ExtResource("7_naajo")
+
+[node name="Enemy5" parent="WorldObjects/Enemies" unique_id=2137224281 instance=ExtResource("3_olpmc")]
+position = Vector2(-75, -93)
+data = ExtResource("9_k1k1x")
+
+[node name="Enemy6" parent="WorldObjects/Enemies" unique_id=1565454363 instance=ExtResource("3_olpmc")]
+position = Vector2(-110, -60)
+data = ExtResource("10_ajq0i")
+
+[node name="Enemy7" parent="WorldObjects/Enemies" unique_id=217708109 instance=ExtResource("3_olpmc")]
+position = Vector2(75, -26)
+
+[node name="Enemy8" parent="WorldObjects/Enemies" unique_id=892963323 instance=ExtResource("3_olpmc")]
+position = Vector2(169, -23)
 data = ExtResource("6_4ag8t")
 
 [node name="ProjectilesAndExplosions" type="Node2D" parent="WorldObjects" unique_id=637739782]

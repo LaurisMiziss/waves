@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7u8s3qonsiy1"
-path="res://.godot/imported/Demon_C_Death.png-5899a766cad1a3abf4456a17176add62.ctex"
+uid="uid://ckanae2ijqa30"
+path="res://.godot/imported/dash_arrow.png-bbe52845c7873779d666c7f47f50efdc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/entities/enemies/demon_c/character_textures/Demon_C_Death.png"
-dest_files=["res://.godot/imported/Demon_C_Death.png-5899a766cad1a3abf4456a17176add62.ctex"]
+source_file="res://graphics/warning_zones/infernal/dash_arrow.png"
+dest_files=["res://.godot/imported/dash_arrow.png-bbe52845c7873779d666c7f47f50efdc.ctex"]
 
 [params]
 
