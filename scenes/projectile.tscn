@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://etkwcdgr6r2k" path="res://scripts/projectile.gd" id="1_c8fcr"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_ae8wu"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_c8fcr"]
 animations = [{
 "frames": [],
 "loop": 0,
@@ -31,7 +31,7 @@ metadata/_edit_vertical_guides_ = [-1.0]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1894024466]
 z_index = 1
-sprite_frames = SubResource("SpriteFrames_ae8wu")
+sprite_frames = SubResource("SpriteFrames_c8fcr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055229286]
 shape = SubResource("RectangleShape2D_br2l3")

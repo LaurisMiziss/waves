@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://dg3j1ngr6drn3" path="res://scripts/arena.gd" id="1_xdvfk"]
 [ext_resource type="PackedScene" uid="uid://8km2o1cmhl2l" path="res://scenes/floor_and_objects.tscn" id="2_7ft05"]
 [ext_resource type="PackedScene" uid="uid://fwywgdp4iu8t" path="res://scenes/player.tscn" id="2_olpmc"]
-[ext_resource type="PackedScene" uid="uid://so26u564abu" path="res://scenes/enemy.tscn" id="3_olpmc"]
-[ext_resource type="Resource" uid="uid://c6pvg6mriw82f" path="res://data/resources/enemies/eyeball_a.tres" id="5_7ft05"]
 
 [node name="Arena" type="Node2D" unique_id=1023943585]
 script = ExtResource("1_xdvfk")
@@ -22,10 +20,6 @@ y_sort_enabled = true
 
 [node name="Enemies" type="Node2D" parent="WorldObjects" unique_id=1553621091]
 y_sort_enabled = true
-
-[node name="Enemy" parent="WorldObjects/Enemies" unique_id=1655317587 instance=ExtResource("3_olpmc")]
-position = Vector2(35, -118)
-data = ExtResource("5_7ft05")
 
 [node name="ProjectilesAndExplosions" type="Node2D" parent="WorldObjects" unique_id=637739782]
 

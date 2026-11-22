@@ -35,6 +35,7 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 
 @export_group("Warnings")
 @export var dash_base_data: WarningZoneData
+@export var dash_rotation_data: TransformData
 @export var dash_arrow_data: WarningZoneData
 @export var aoe_data: WarningZoneData
 

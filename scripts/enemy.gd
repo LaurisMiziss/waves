@@ -108,11 +108,15 @@ func _ready() -> void:
 			wz_dash_base_sprite,
 			data.dash_base_data
 		)
+		Helpers.apply_transform(
+			wz_dash_rotation,
+			data.dash_rotation_data
+		)
 		apply_danger_zone_config(
 			wz_dash_arrow_sprite,
 			data.dash_arrow_data
 		)
-	
+		
 	if data.fourth_attack:
 		attack_set[Attacks.FOURTH_ATT] = data.fourth_attack
 		attack_set_cooldowns[Attacks.FOURTH_ATT] = 0.0
@@ -553,8 +557,6 @@ func update_chase_target() -> void:
 		nav_agent.target_position = opposite_target
 		return
 	
-	# Both side positions are blocked.
-	# Waits and retries on the timer timeout.
 	nav_agent.target_position = global_position
 
 
@@ -691,7 +693,7 @@ func update_warning_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) 
 			
 		wz_aoe_sprite.frame = index
 		var facing_sign := -1.0 if sprite.flip_h else 1.0
-		wz_aoe_sprite.position.x = data.aoe_data.position.x * facing_sign
+		wz_aoe_sprite.position.x = data.aoe_data.transform.position.x * facing_sign
 		
 		wz_aoe_sprite.show()
 
