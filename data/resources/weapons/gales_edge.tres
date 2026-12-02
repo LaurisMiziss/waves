@@ -1,0 +1,175 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cee1kqu8wc3gl"]
+
+[ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="1_7f5mm"]
+[ext_resource type="Script" uid="uid://ctshsaxpgxln4" path="res://scripts/data/weapon_data.gd" id="1_hlp1i"]
+[ext_resource type="Script" uid="uid://b54rq40iuw08a" path="res://scripts/data/weapon_attack_data.gd" id="1_igyix"]
+[ext_resource type="Script" uid="uid://csk3b6w43u03k" path="res://scripts/data/attack_boxes_data.gd" id="3_mdege"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igyix"]
+size = Vector2(28.269215, 20)
+
+[sub_resource type="Resource" id="Resource_3v2ag"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("RectangleShape2D_igyix")
+position = Vector2(-2, 21)
+rotation_degrees = 9.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_igyix"]
+radius = 12.000001
+height = 50.000004
+
+[sub_resource type="Resource" id="Resource_igyix"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_igyix")
+position = Vector2(12, 6)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mdege"]
+radius = 8.000002
+height = 34.0
+
+[sub_resource type="Resource" id="Resource_y4r1p"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_mdege")
+position = Vector2(13, -4)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6stvo"]
+radius = 5.0
+height = 12.0
+
+[sub_resource type="Resource" id="Resource_mdege"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_6stvo")
+position = Vector2(-0.5, -7)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_d2wvv"]
+script = ExtResource("3_mdege")
+hitboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_3v2ag"), SubResource("Resource_igyix"), SubResource("Resource_y4r1p")])
+hurtboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_mdege")])
+metadata/_custom_type_script = "uid://csk3b6w43u03k"
+
+[sub_resource type="Resource" id="Resource_mjfr4"]
+script = ExtResource("1_igyix")
+down = SubResource("Resource_d2wvv")
+metadata/_custom_type_script = "uid://b54rq40iuw08a"
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_igyix"]
+points = PackedVector2Array(9.000001, 18.000002, -15.000002, 18.000002, -24.000004, 15.000002, -11.000002, 0, -6.000001, -8.000001, 14.000002, -31.000004, 23.000002, -14.000002, 21.000002, 8.000001)
+
+[sub_resource type="Resource" id="Resource_6stvo"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("ConvexPolygonShape2D_igyix")
+position = Vector2(-2, 9)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdege"]
+size = Vector2(20, 10.000002)
+
+[sub_resource type="Resource" id="Resource_hkcxv"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("RectangleShape2D_mdege")
+position = Vector2(-13, 22)
+rotation_degrees = 10.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_trufy"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_6stvo")
+position = Vector2(-0.5, -7)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_oylb3"]
+script = ExtResource("3_mdege")
+hitboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_6stvo"), SubResource("Resource_hkcxv")])
+hurtboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_trufy")])
+metadata/_custom_type_script = "uid://csk3b6w43u03k"
+
+[sub_resource type="Resource" id="Resource_tyo1v"]
+script = ExtResource("1_igyix")
+down = SubResource("Resource_oylb3")
+metadata/_custom_type_script = "uid://b54rq40iuw08a"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjfr4"]
+size = Vector2(6, 26)
+
+[sub_resource type="Resource" id="Resource_qwsi2"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("RectangleShape2D_mjfr4")
+position = Vector2(-4, 19)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6stvo"]
+size = Vector2(6, 26)
+
+[sub_resource type="Resource" id="Resource_0iq18"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("RectangleShape2D_6stvo")
+position = Vector2(-2, 21)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tyo1v"]
+size = Vector2(6, 26)
+
+[sub_resource type="Resource" id="Resource_3v0nl"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("RectangleShape2D_tyo1v")
+position = Vector2(-2, 22)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_201im"]
+size = Vector2(6, 26)
+
+[sub_resource type="Resource" id="Resource_i6n3c"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("RectangleShape2D_201im")
+position = Vector2(5, 21)
+rotation_degrees = -27.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_201im"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("RectangleShape2D_201im")
+position = Vector2(6, 21)
+rotation_degrees = -27.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_p6dba"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_6stvo")
+position = Vector2(-0.5, -7)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_wmj22"]
+script = ExtResource("3_mdege")
+hitboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_qwsi2"), SubResource("Resource_0iq18"), SubResource("Resource_3v0nl"), SubResource("Resource_i6n3c"), SubResource("Resource_201im")])
+hurtboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_p6dba")])
+metadata/_custom_type_script = "uid://csk3b6w43u03k"
+
+[sub_resource type="Resource" id="Resource_0qp2v"]
+script = ExtResource("1_igyix")
+down = SubResource("Resource_wmj22")
+metadata/_custom_type_script = "uid://b54rq40iuw08a"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mjfr4"]
+radius = 5.0
+height = 14.0
+
+[sub_resource type="Resource" id="Resource_f1ej7"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_mjfr4")
+position = Vector2(-0.5, -7)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_jej6c"]
+script = ExtResource("1_igyix")
+metadata/_custom_type_script = "uid://b54rq40iuw08a"
+
+[resource]
+script = ExtResource("1_hlp1i")
+display_name = "Gales's Edge"
+default_hurtbox = SubResource("Resource_f1ej7")
+basic_attacks = Array[ExtResource("1_igyix")]([SubResource("Resource_mjfr4"), SubResource("Resource_tyo1v"), SubResource("Resource_0qp2v")])
+first_special_attack = SubResource("Resource_jej6c")
