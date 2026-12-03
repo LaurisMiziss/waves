@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://sus2loyd6r0x"]
+
+[ext_resource type="Script" uid="uid://b54rq40iuw08a" path="res://scripts/data/weapon_attack_data.gd" id="1_3efhl"]
+[ext_resource type="Script" uid="uid://ctshsaxpgxln4" path="res://scripts/data/weapon_data.gd" id="2_qiy4i"]
+
+[resource]
+script = ExtResource("2_qiy4i")
+id = 2
+display_name = "Dragon's Tooth"

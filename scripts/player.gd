@@ -1,340 +1,370 @@
 extends CharacterBody2D
 
-@export var weapon_data: Array[WeaponData] = []
-@onready var animation_tree : AnimationTree = $AnimationTree
-@onready var move_state_machine: AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/MoveStateMachine/playback")
-@onready var action_state_machine: AnimationNodeStateMachinePlayback = $AnimationTree.get("parameters/ActionStateMachine/playback")
-@onready var hitbox : Area2D = $Hitbox
-@onready var hitbox_cs: CollisionShape2D = $Hitbox/CollisionShape2D
+const GALE_EDGE_ID: int = 1
+const DRAGON_TOOTH_ID: int = 2
+const MAX_MOVE_SPEED := 90.0
+const ACCELERATION := 70.0
+const HURT_IMMUNITY := 0.60
+const BASIC_STATES: Array[StringName] = [
+	&"Basic_Att_FP", &"Basic_Att_SP", &"Basic_Att_TP",
+	&"Basic_Att_FoP", &"Basic_Att_FiP",
+]
+
+enum Actions { NULL, DASH, ATTACK, HURT, HEALING, DEAD }
+
+@export var weapon_lib: WeaponLibrary
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var move_state_machine: AnimationNodeStateMachinePlayback = (
+	animation_tree.get("parameters/MoveStateMachine/playback")
+)
+@onready var action_state_machine: AnimationNodeStateMachinePlayback = (
+	animation_tree.get("parameters/ActionStateMachine/playback")
+)
+@onready var hitbox: Area2D = $Hitbox
+@onready var hitbox_cp: CollisionPolygon2D = $Hitbox/CollisionPolygon2D
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hurtbox_cs: CollisionShape2D = $Hurtbox/CollisionShape2D
 
-enum Actions { NULL, DASH, ATTACK, HURT, DEAD }
-enum Weapon { FIRST, SECOND, THIRD }
-enum Attacks { BASIC_ATT, FIRST_SP_ATT, SECOND_SP_ATT, ULT_ATT, NULL }
-enum Basic_Attack_Part { FP, SP, TP, FoP, FiP, NULL }
-
-var attack_set: Dictionary = {}
+var active_weapon_id: int = GALE_EDGE_ID
+var active_weapon_data: WeaponData
+var active_attack: WeaponData.Attacks = WeaponData.Attacks.NULL
+var active_boxes: AttackBoxesData
+var current_hitbox: PolygonData
+var current_hurtbox: BoxData
+var enemies_that_were_hit: Array[CharacterBody2D] = []
+var hitbox_active := false
 
 var action: Actions = Actions.NULL
 var direction := Vector2.ZERO
 var aim_direction := Vector2.DOWN
 var last_move_direction := Vector2.DOWN
-var action_direction := Vector2.DOWN
+var can_change_direction := true
+var can_aim := true
+var current_move_speed := 0.0
+var current_hp := 100.0
+var immunity_left := 0.0
+var dash_tween: Tween
 
-const SPEED = 90.0
-var current_hp: float = 100.0
-
-var current_hitbox: BoxData
-var current_hurtbox: BoxData
-
-var can_change_direction: bool = true
-var window_is_open: bool = false
-var active_attack: Attacks = Attacks.NULL
-var active_basic_att_part: Basic_Attack_Part = Basic_Attack_Part.NULL
-var active_weapon: Weapon = Weapon.FIRST
-var enemies_that_were_hit: Array[CharacterBody2D] = []
+var combo_index := -1
+var combo_window_open := false
+var basic_queued := false
 
 
 func _ready() -> void:
-	if weapon_data == null:
-		push_error("Player needs an WeaponData resource.")
+	hitbox.monitoring = false
+	if weapon_lib != null:
+		active_weapon_data = weapon_lib.weapons.get(active_weapon_id) as WeaponData
+	if active_weapon_data == null:
+		push_error("Missing WeaponLibrary or starting weapon ID %d." % active_weapon_id)
 		set_physics_process(false)
 		queue_free()
 		return
-		
-	for i in weapon_data.size():
-		attack_set[i] = {
-			Attacks.BASIC_ATT: weapon_data[i].basic_attacks,
-			Attacks.FIRST_SP_ATT: weapon_data[i].first_special_attack,
-			Attacks.SECOND_SP_ATT: weapon_data[i].second_special_attack,
-			Attacks.ULT_ATT: weapon_data[i].ultimate_attack
-		}
-		
-	hitbox.monitoring = false
-	hitbox_cs.shape = hitbox_cs.shape.duplicate()
+	reset_hurtbox()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if action == Actions.DEAD:
+		return
+	immunity_left = maxf(immunity_left - delta, 0.0)
 	read_movement_input()
+	update_action_completion()
+	var previous_weapon := active_weapon_data
 	handle_action_input()
-	update_velocity()
+	if previous_weapon != active_weapon_data:
+		reset_hurtbox()
+	update_velocity(delta)
 	move_and_slide()
 	update_movement_animation()
 
 
 func read_movement_input() -> void:
-	var mouse_offset := get_global_mouse_position() - global_position
-	if mouse_offset.length_squared() > 0.001:
-		aim_direction = mouse_offset.normalized()
-		
+	if can_aim:
+		var mouse_offset := get_global_mouse_position() - global_position
+		if mouse_offset.length_squared() > 0.001:
+			aim_direction = mouse_offset.normalized()
 	if can_change_direction:
 		direction = Input.get_vector("left", "right", "up", "down")
-		
-		if direction != Vector2.ZERO:
-			last_move_direction = direction
+		if not direction.is_zero_approx():
+			last_move_direction = direction.normalized()
 
 
 func handle_action_input() -> void:
 	if Input.is_action_just_pressed("dash"):
 		try_dash()
 	elif Input.is_action_just_pressed("basic_attack"):
-		try_attack(Attacks.BASIC_ATT)
+		try_attack(WeaponData.Attacks.BASIC_ATT)
 	elif Input.is_action_just_pressed("f_sp_att"):
-		try_attack(Attacks.FIRST_SP_ATT)
+		try_attack(WeaponData.Attacks.FIRST_SP_ATT)
 	elif Input.is_action_just_pressed("s_sp_att"):
-		try_attack(Attacks.SECOND_SP_ATT)
+		try_attack(WeaponData.Attacks.SECOND_SP_ATT)
 	elif Input.is_action_just_pressed("ult_att"):
-		try_attack(Attacks.ULT_ATT)
+		try_attack(WeaponData.Attacks.ULT_ATT)
+	elif Input.is_action_just_pressed("take_first_weapon"):
+		try_take_weapon(1)
+	elif Input.is_action_just_pressed("take_second_weapon"):
+		try_take_weapon(2)
+	elif Input.is_action_just_pressed("take_third_weapon"):
+		try_take_weapon(3)
+
+
+func update_velocity(delta: float) -> void:
+	match action:
+		Actions.DASH:
+			velocity = last_move_direction * current_move_speed
+		Actions.ATTACK, Actions.HURT, Actions.DEAD:
+			current_move_speed = 0.0
+			velocity = Vector2.ZERO
+		_:
+			if direction.is_zero_approx():
+				current_move_speed = 0.0
+			else:
+				current_move_speed = move_toward(
+					current_move_speed,
+					MAX_MOVE_SPEED,
+					ACCELERATION * delta
+				)
+			velocity = direction * current_move_speed
+
+
+func update_movement_animation() -> void:
+	if action != Actions.NULL:
+		return
+	var moving := not direction.is_zero_approx()
+	var next_state: StringName = &"Run" if moving else &"Idle"
+	animation_tree.set("parameters/MoveStateMachine/Idle/blend_position", last_move_direction)
+	if moving:
+		animation_tree.set("parameters/MoveStateMachine/Run/blend_position", last_move_direction)
+	if move_state_machine.get_current_node() != next_state:
+		move_state_machine.travel(next_state)
 
 
 func can_make_action() -> bool:
-	if action == Actions.ATTACK:
-		return window_is_open
 	return action == Actions.NULL
 
 
-func try_attack(attack: Attacks) -> void:
-	if not can_make_action():
+func try_attack(attack: WeaponData.Attacks) -> void:
+	if action == Actions.ATTACK:
+		if (
+			combo_window_open
+			and attack == WeaponData.Attacks.BASIC_ATT
+			and active_attack == attack
+		):
+			basic_queued = true
+		return
+	if can_make_action():
+		start_attack(attack, 0)
+
+
+func start_attack(attack: WeaponData.Attacks, part: int) -> void:
+	var move: WeaponAttackData
+	var state_name: StringName
+	match attack:
+		WeaponData.Attacks.BASIC_ATT:
+			if part < 0 or part >= active_weapon_data.basic_attacks.size() or part >= BASIC_STATES.size():
+				push_error("Missing basic attack part or animation mapping: %d" % part)
+				return
+			move = active_weapon_data.basic_attacks[part]
+			state_name = BASIC_STATES[part]
+		WeaponData.Attacks.FIRST_SP_ATT:
+			state_name = &"F_Sp_Att"
+		WeaponData.Attacks.SECOND_SP_ATT:
+			state_name = &"S_Sp_Att"
+		WeaponData.Attacks.ULT_ATT:
+			state_name = &"Ult_Att"
+		_:
+			return
+			
+	if attack != WeaponData.Attacks.BASIC_ATT:
+		move = active_weapon_data.special_attacks.get(attack) as WeaponAttackData
+	if move == null:
+		push_warning("Weapon has no attack configured for %s." % state_name)
 		return
 		
+	# Use the same cardinal direction for the visual pose and its collision data.
+	var facing := cardinal_direction(aim_direction)
+	match facing:
+		Vector2.RIGHT: active_boxes = move.right
+		Vector2.LEFT: active_boxes = move.left
+		Vector2.UP: active_boxes = move.up
+		Vector2.DOWN: active_boxes = move.down
+	if active_boxes == null:
+		push_error("Missing directional attack data for %s facing %s." % [state_name, facing])
+		return
+
 	action = Actions.ATTACK
 	active_attack = attack
-	
-	var animation_name: StringName
-	
-	match attack:
-		Attacks.BASIC_ATT:
-			var current_anim: StringName = (
-				action_state_machine.get_current_node()
-			)
-			match current_anim:
-				&"Start", &"End":
-					animation_name = &"Basic_Att_FP"
-					active_basic_att_part = Basic_Attack_Part.FP
-				&"Basic_Att_FP":
-					animation_name = &"Basic_Att_SP"
-					active_basic_att_part = Basic_Attack_Part.SP
-				&"Basic_Att_SP":
-					animation_name = &"Basic_Att_TP"
-					active_basic_att_part = Basic_Attack_Part.TP
-				&"Basic_Att_TP":
-					animation_name = &"Basic_Att_FoP"
-					active_basic_att_part = Basic_Attack_Part.FoP
-				&"Basic_Att_FoP":
-					animation_name = &"Basic_Att_FiP"
-					active_basic_att_part = Basic_Attack_Part.FiP
-		Attacks.FIRST_SP_ATT:
-			animation_name = &"F_Sp_Att"
-		Attacks.SECOND_SP_ATT:
-			animation_name = &"S_Sp_Att"
-		Attacks.ULT_ATT:
-			animation_name = &"Ult_Att"
-			
-	play_action_animation(animation_name, aim_direction)
+	combo_index = part if attack == WeaponData.Attacks.BASIC_ATT else -1
+	combo_window_open = false
+	basic_queued = false
+	current_hitbox = null
+	reset_enemies_that_were_hit()
+	play_action_animation(state_name, facing)
 
 
-#func get_attack_facing() -> Vector2:
-	#if aim_direction.is_zero_approx():
-		#return Vector2.DOWN
-		#
-	#else:
-		#return Vector2(
-			#round(aim_direction.x),
-			#round(aim_direction.y)
-		#)
+func cardinal_direction(facing: Vector2) -> Vector2:
+	if absf(facing.x) > absf(facing.y):
+		return Vector2.RIGHT if facing.x > 0.0 else Vector2.LEFT
+	return Vector2.DOWN if facing.y >= 0.0 else Vector2.UP
+
+
+func open_combo_window() -> void:
+	combo_window_open = action == Actions.ATTACK and active_attack == WeaponData.Attacks.BASIC_ATT
+
+
+func close_combo_window() -> void:
+	combo_window_open = false
 
 
 func try_dash() -> void:
 	if not can_make_action():
 		return
-		
 	action = Actions.DASH
 	can_change_direction = false
-	play_action_animation(&"Dash", last_move_direction)
+	dash_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	dash_tween.tween_property(self, "current_move_speed", MAX_MOVE_SPEED * 1.6, 0.2
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	play_action_animation(&"Dash", cardinal_direction(last_move_direction))
 
 
-func update_velocity() -> void:
-	match action:
-		Actions.DEAD, Actions.HURT:
-			velocity = Vector2.ZERO
-		Actions.DASH:
-			velocity = direction * SPEED * 1.6
-		Actions.ATTACK:
-			velocity = direction * SPEED * 0.6
-		_:
-			velocity = direction * SPEED
+func try_take_weapon(slot_id: int) -> void:
+	#scenario that first slot is gale edge and second is dragons tooth
+	#change should be queued for future, if now is unavailable
+	if not can_make_action():
+		return
+	
+	if slot_id == 1:
+		active_weapon_id = 1
+	else:
+		active_weapon_id = 2
+		
+	active_weapon_data = weapon_lib.weapons[active_weapon_id]
 
 
 func play_action_animation(animation_name: StringName, facing: Vector2) -> void:
-	var parameter_path := (
-		"parameters/ActionStateMachine/%s/blend_position"
-		% animation_name
-	)
-	animation_tree.set(parameter_path, facing)
-	
+	animation_tree.set("parameters/ActionStateMachine/%s/blend_position" % animation_name, facing)
 	action_state_machine.start(animation_name, true)
-	animation_tree.set(
-		"parameters/OneShot/request",
-		AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
-	)
+	animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 
-func update_movement_animation() -> void:
-	if direction != Vector2.ZERO:
-		move_state_machine.travel("Run")
-		animation_tree.set(
-			"parameters/MoveStateMachine/Run/blend_position",
-			direction
-		)
-		animation_tree.set(
-			"parameters/MoveStateMachine/Idle/blend_position",
-			direction
-		)
-	else:
-		move_state_machine.travel("Idle")
+func update_action_completion() -> void:
+	if action not in [Actions.ATTACK, Actions.DASH, Actions.HURT]:
+		return
+	# FIRE is pending until the tree evaluates it; inactive alone is ambiguous.
+	if animation_tree.get("parameters/OneShot/request") == AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE:
+		return
+	if animation_tree.get("parameters/OneShot/active"):
+		return
+		
+	var next_part := -1
+	if action == Actions.ATTACK and basic_queued and active_attack == WeaponData.Attacks.BASIC_ATT:
+		var count := active_weapon_data.basic_attacks.size()
+		if count > 0:
+			next_part = (combo_index + 1) % count
+	var finished_dash := action == Actions.DASH
+	clear_action()
+	action = Actions.NULL
+	if finished_dash:
+		current_move_speed = MAX_MOVE_SPEED
+	if next_part >= 0:
+		start_attack(WeaponData.Attacks.BASIC_ATT, next_part)
 
 
-#func finish_action() -> void:
-	#if action == Actions.ATTACK or action == Actions.DASH:
-		#action = Actions.NONE
-#
-#
+func clear_action() -> void:
+	disable_monitoring()
+	current_hitbox = null
+	active_boxes = null
+	active_attack = WeaponData.Attacks.NULL
+	combo_index = -1
+	basic_queued = false
+	close_combo_window()
+	reset_enemies_that_were_hit()
+	reset_hurtbox()
+	if dash_tween != null:
+		dash_tween.kill()
+		dash_tween = null
+	current_move_speed = 0.0
+	velocity = Vector2.ZERO
+	can_change_direction = true
+	can_aim = true
+
+
 func take_damage(amount: float) -> void:
-	print("had:", current_hp)
-	#if action == Actions.DEAD or amount <= 0.0:
-		#return
-	#
-	#current_hp = maxf(current_hp - amount, 0.0)
-	#
-	#if current_hp > 0.0:
-		#action = Actions.HURT
-		#velocity = Vector2.ZERO
-		##play_action_animation(&"Hurt", last_move_direction)
-		#await get_tree().create_timer(0.0).timeout
-		#action = Actions.NONE
-#
-	##health_changed.emit(current_hp, data.max_hp)
-	#print("now:",current_hp)
-	#if current_hp <= 0.0:
-		##die()
-		#pass
-		##get_tree().quit()
+	if action == Actions.DEAD or amount <= 0.0 or immunity_left > 0.0:
+		return
+	current_hp = maxf(current_hp - amount, 0.0)
+	clear_action()
+	if current_hp <= 0.0:
+		action = Actions.DEAD
+		animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
+		return
+	immunity_left = HURT_IMMUNITY
+	action = Actions.HURT
+	play_action_animation(&"Hurt", cardinal_direction(last_move_direction))
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	var enemy: = area.get_parent()
-	if (
-		enemy and
-		not enemies_that_were_hit.has(enemy) and
-		enemy.has_method(&"take_damage")
-	):
-		enemy.take_damage(10.0)
-		enemies_that_were_hit.append(enemy)
-
-
-func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
-	if action != Actions.ATTACK and action != Actions.DASH:
+	if action != Actions.ATTACK or not hitbox_active:
 		return
-		
-	disable_monitoring()
-	close_attack_window()
-	reset_hurtbox()
-	active_attack = Attacks.NULL
-	action = Actions.NULL
-	can_change_direction = true
-	active_basic_att_part = Basic_Attack_Part.NULL
-	enemies_that_were_hit = []
-
-
-func get_direction_name() -> String:
-	if absf(aim_direction.x) > absf(aim_direction.y):
-		return "right" if aim_direction.x > 0 else "left"
-	else:
-		return "down" if aim_direction.y > 0 else "up"
+	var enemy := area.get_parent() as CharacterBody2D
+	if enemy == null or enemy == self or enemies_that_were_hit.has(enemy):
+		return
+	if enemy.has_method(&"take_damage"):
+		enemies_that_were_hit.append(enemy)
+		enemy.call(&"take_damage", 10.0)
 
 
 func apply_attack_hitbox(index: int) -> void:
-	if action != Actions.ATTACK or active_attack == Attacks.NULL:
+	if action != Actions.ATTACK or active_boxes == null:
 		return
-		
-	var direction_name := get_direction_name()
-	var hitboxes: Array = []
-	if active_attack == Attacks.BASIC_ATT:
-		hitboxes = (
-			attack_set[active_weapon][active_attack]
-			[active_basic_att_part][direction_name].hitboxes
-		)
-	else:
-		hitboxes = (
-			attack_set[active_weapon][active_attack]
-			[direction_name].hitboxes
-		)
-		
-	if (
-		index < 0
-		or index >= hitboxes.size()
-		or hitboxes[index] == null
-		or hitboxes[index].shape == null
-	):
+	var boxes := active_boxes.hitboxes
+	# 2 for now
+	if index < 0 or index >= boxes.size() or boxes[index] == null or boxes[index].points.size() < 2:
 		current_hitbox = null
 		disable_monitoring()
-		push_error("Missing hitbox configuration or shape.")
+		push_error("Invalid attack polygon at index %d." % index)
 		return
-		
-	current_hitbox = hitboxes[index]
-	Helpers.apply_box(hitbox_cs, current_hitbox, false)
+	current_hitbox = boxes[index]
+	Helpers.apply_polygon_box(hitbox_cp, current_hitbox)
 
 
 func apply_attack_hurtbox(index: int) -> void:
-	if action != Actions.ATTACK or active_attack == Attacks.NULL:
+	if action != Actions.ATTACK or active_boxes == null:
 		return
-		
-	var direction_name := get_direction_name()
-	var hurtboxes: Array = []
-	if active_attack == Attacks.BASIC_ATT:
-		hurtboxes = (
-			attack_set[active_weapon][active_attack]
-			[active_basic_att_part][direction_name].hurtboxes
-		)
-	else:
-		hurtboxes = (
-			attack_set[active_weapon][active_attack]
-			[direction_name].hurtboxes
-		)
-		
-	if (
-		index < 0
-		or index >= hurtboxes.size()
-		or hurtboxes[index] == null
-		or hurtboxes[index].shape == null
-	):
-		#current_hurtbox = data.default_hurtbox
-		#Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
-		#apply default hurtbox, it should come from hero data, not weapon
-		push_error("Missing hurtbox configuration or shape.")
+	var boxes := active_boxes.hurtboxes
+	if index < 0 or index >= boxes.size() or boxes[index] == null or boxes[index].shape == null:
+		reset_hurtbox()
+		push_error("Invalid attack hurtbox at index %d." % index)
 		return
-		
-	current_hurtbox = hurtboxes[index]
+	current_hurtbox = boxes[index]
 	Helpers.apply_box(hurtbox_cs, current_hurtbox, false)
 
 
 func reset_hurtbox() -> void:
-	current_hurtbox = weapon_data[active_weapon].default_hurtbox
+	if active_weapon_data == null or active_weapon_data.default_hurtbox == null:
+		push_error("Equipped weapon needs a default hurtbox.")
+		return
+	current_hurtbox = active_weapon_data.default_hurtbox
 	Helpers.apply_box(hurtbox_cs, current_hurtbox, false)
 
 
 func enable_monitoring() -> void:
-	hitbox.monitoring = true
+	if action == Actions.ATTACK and current_hitbox != null:
+		hitbox_active = true
+		hitbox.set_deferred("monitoring", true)
 
 
 func disable_monitoring() -> void:
-	hitbox.monitoring = false
+	hitbox_active = false
+	hitbox.set_deferred("monitoring", false)
 
 
-func open_attack_window() -> void:
-	window_is_open = true
+func allow_aim() -> void:
+	can_aim = true
 
 
-func close_attack_window() -> void:
-	window_is_open = false
+func forbid_aim() -> void:
+	can_aim = false
+
+
+func reset_enemies_that_were_hit() -> void:
+	enemies_that_were_hit.clear()

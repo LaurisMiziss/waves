@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://boe03o1kk2xd6" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://ctshsaxpgxln4" path="res://scripts/data/weapon_data.gd" id="2_3v2ag"]
+[ext_resource type="Script" uid="uid://bqdfm0styoclj" path="res://scripts/data/weapon_library.gd" id="2_jej6c"]
 [ext_resource type="Texture2D" uid="uid://dt3essiwurf2p" path="res://graphics/entities/weapons/gales_edge/heroes/swordsman/basic_att.png" id="2_ur7pv"]
+[ext_resource type="Resource" uid="uid://sus2loyd6r0x" path="res://data/resources/weapons/dragons_tooth.tres" id="3_3v2ag"]
 [ext_resource type="Resource" uid="uid://cee1kqu8wc3gl" path="res://data/resources/weapons/gales_edge.tres" id="3_jej6c"]
 [ext_resource type="Texture2D" uid="uid://b477yvdubsywl" path="res://graphics/entities/weapons/gales_edge/heroes/swordsman/dash.png" id="3_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://cjj7h1yjb5qxb" path="res://graphics/entities/weapons/gales_edge/heroes/swordsman/first_sp_att.png" id="4_d2wvv"]
@@ -12,6 +14,14 @@
 [ext_resource type="Texture2D" uid="uid://dd7wb3facta3h" path="res://graphics/entities/weapons/gales_edge/heroes/swordsman/second_sp_att.png" id="8_oprun"]
 [ext_resource type="Texture2D" uid="uid://chd553uokxdmh" path="res://graphics/entities/weapons/gales_edge/heroes/swordsman/ult.png" id="9_a8ls1"]
 [ext_resource type="AnimationLibrary" uid="uid://bc80j4pccp65e" path="res://data/libraries/gales_edge_swordsman_animations.res" id="10_y4r1p"]
+
+[sub_resource type="Resource" id="Resource_3efhl"]
+script = ExtResource("2_jej6c")
+weapons = Dictionary[int, ExtResource("2_3v2ag")]({
+1: ExtResource("3_jej6c"),
+2: ExtResource("3_3v2ag")
+})
+metadata/_custom_type_script = "uid://bqdfm0styoclj"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
 atlas = ExtResource("2_ur7pv")
@@ -1983,7 +1993,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"F_Sp_Att_D",
-"speed": 5.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3542,7 +3552,6 @@ graph_offset = Vector2(-13, -45)
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_fjrip"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ur7pv"]
-graph_offset = Vector2(-320.90942, 47.841602)
 nodes/output/position = Vector2(304, 208)
 nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_tuyoq")
 nodes/MoveStateMachine/position = Vector2(-432, 32)
@@ -3551,9 +3560,6 @@ nodes/OneShot/position = Vector2(-32, 128)
 nodes/ActionStateMachine/node = SubResource("AnimationNodeStateMachine_fjrip")
 nodes/ActionStateMachine/position = Vector2(-432, 352)
 node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"MoveStateMachine", &"OneShot", 1, &"ActionStateMachine"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6stvo"]
-size = Vector2(6, 26)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jej6c"]
 radius = 5.0
@@ -3564,7 +3570,7 @@ collision_layer = 2
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_3vyb7")
-weapon_data = Array[ExtResource("2_3v2ag")]([ExtResource("3_jej6c")])
+weapon_lib = SubResource("Resource_3efhl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1905267660]
 position = Vector2(0, -12)
@@ -3573,7 +3579,6 @@ animation = &"F_Sp_Att_U"
 frame = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=990170732]
-visible = false
 position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_d2wvv")
 
@@ -3607,11 +3612,10 @@ position = Vector2(0, -11)
 collision_layer = 0
 collision_mask = 64
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1991084155]
-position = Vector2(6.000001, 21.000002)
-rotation = -0.4712389
-scale = Vector2(0.9999998, 0.9999998)
-shape = SubResource("RectangleShape2D_6stvo")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox" unique_id=1132971892]
+position = Vector2(-23, -23)
+scale = Vector2(10.575949, 8.447681)
+polygon = PackedVector2Array(2.2693, 2.604265, 3.0257332, 2.604265, 2.7420707, -0.35512686)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1964732225]
 collision_layer = 32
@@ -3621,5 +3625,4 @@ collision_mask = 0
 position = Vector2(-0.5, -7)
 shape = SubResource("CapsuleShape2D_jej6c")
 
-[connection signal="animation_finished" from="AnimationTree" to="." method="_on_animation_tree_animation_finished"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

@@ -426,6 +426,7 @@ func take_damage(amount: float) -> void:
 	if current_hp > 0.0:
 		state = States.HURT
 		velocity = Vector2.ZERO
+		animation_player.stop()
 		animation_player.play(&"Hurt")
 
 	health_changed.emit(current_hp, data.max_hp)

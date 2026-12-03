@@ -42,3 +42,14 @@ static func apply_box(
 		"skew",
 		deg_to_rad(config.skew_degrees * facing_sign)
 	)
+
+
+static func apply_polygon_box(
+	target: CollisionPolygon2D,
+	config: PolygonData,
+) -> void:
+	if not is_instance_valid(target) or config == null:
+		push_error("Invalid target or missing box configuration.")
+		return
+		
+	target.set_deferred("polygon", config.points)
