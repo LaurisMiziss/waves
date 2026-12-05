@@ -51,5 +51,29 @@ static func apply_polygon_box(
 	if not is_instance_valid(target) or config == null:
 		push_error("Invalid target or missing box configuration.")
 		return
-		
+	
 	target.set_deferred("polygon", config.points)
+
+
+static func tween_move_speed(
+	actor: CharacterBody2D,
+	previous_tween: Tween,
+	target_speed: float,
+	duration: float,
+	ease_type: Tween.EaseType
+) -> Tween:
+	if previous_tween != null and previous_tween.is_valid():
+		previous_tween.kill()
+
+	target_speed = maxf(target_speed, 0.0)
+
+	if duration <= 0.0:
+		actor.set(&"current_move_speed", target_speed)
+		return null
+
+	var tween := actor.create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.set_trans(Tween.TRANS_QUAD)
+	tween.set_ease(ease_type)
+	tween.tween_property(actor, ^"current_move_speed", target_speed, duration)
+	return tween

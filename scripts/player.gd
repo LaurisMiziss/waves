@@ -24,6 +24,7 @@ enum Actions { NULL, DASH, ATTACK, HURT, HEALING, DEAD }
 @onready var hitbox_cp: CollisionPolygon2D = $Hitbox/CollisionPolygon2D
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hurtbox_cs: CollisionShape2D = $Hurtbox/CollisionShape2D
+@onready var damaged_enemies_timer: Timer = $DamagedEnemiesTimer
 
 var active_weapon_id: int = GALE_EDGE_ID
 var active_weapon_data: WeaponData
@@ -32,14 +33,16 @@ var active_boxes: AttackBoxesData
 var current_hitbox: PolygonData
 var current_hurtbox: BoxData
 var enemies_that_were_hit: Array[CharacterBody2D] = []
+var timer_loop := -1
 var hitbox_active := false
 
 var action: Actions = Actions.NULL
 var direction := Vector2.ZERO
 var aim_direction := Vector2.DOWN
+var attack_direction := Vector2.DOWN
 var last_move_direction := Vector2.DOWN
 var can_change_direction := true
-var can_aim := true
+var attack_speed_tween: Tween
 var current_move_speed := 0.0
 var current_hp := 100.0
 var immunity_left := 0.0
@@ -59,6 +62,10 @@ func _ready() -> void:
 		set_physics_process(false)
 		queue_free()
 		return
+		
+	var collision_polygon := $Hitbox/CollisionPolygon2D
+	collision_polygon.position = Vector2(-23, -23)
+	collision_polygon.scale = Vector2(10.5, 8.388)
 	reset_hurtbox()
 
 
@@ -78,10 +85,9 @@ func _physics_process(delta: float) -> void:
 
 
 func read_movement_input() -> void:
-	if can_aim:
-		var mouse_offset := get_global_mouse_position() - global_position
-		if mouse_offset.length_squared() > 0.001:
-			aim_direction = mouse_offset.normalized()
+	var mouse_offset := get_global_mouse_position() - global_position
+	if mouse_offset.length_squared() > 0.001:
+		aim_direction = mouse_offset.normalized()
 	if can_change_direction:
 		direction = Input.get_vector("left", "right", "up", "down")
 		if not direction.is_zero_approx():
@@ -111,7 +117,9 @@ func update_velocity(delta: float) -> void:
 	match action:
 		Actions.DASH:
 			velocity = last_move_direction * current_move_speed
-		Actions.ATTACK, Actions.HURT, Actions.DEAD:
+		Actions.ATTACK:
+			velocity = attack_direction * current_move_speed
+		Actions.HURT, Actions.DEAD:
 			current_move_speed = 0.0
 			velocity = Vector2.ZERO
 		_:
@@ -190,7 +198,8 @@ func start_attack(attack: WeaponData.Attacks, part: int) -> void:
 	if active_boxes == null:
 		push_error("Missing directional attack data for %s facing %s." % [state_name, facing])
 		return
-
+		
+	attack_direction = aim_direction.normalized()
 	action = Actions.ATTACK
 	active_attack = attack
 	combo_index = part if attack == WeaponData.Attacks.BASIC_ATT else -1
@@ -208,7 +217,10 @@ func cardinal_direction(facing: Vector2) -> Vector2:
 
 
 func open_combo_window() -> void:
-	combo_window_open = action == Actions.ATTACK and active_attack == WeaponData.Attacks.BASIC_ATT
+	if action != Actions.ATTACK or active_attack != WeaponData.Attacks.BASIC_ATT:
+		return
+		
+	combo_window_open = true
 
 
 func close_combo_window() -> void:
@@ -282,10 +294,12 @@ func clear_action() -> void:
 	if dash_tween != null:
 		dash_tween.kill()
 		dash_tween = null
+	if attack_speed_tween != null:
+		attack_speed_tween.kill()
+		attack_speed_tween = null
 	current_move_speed = 0.0
 	velocity = Vector2.ZERO
 	can_change_direction = true
-	can_aim = true
 
 
 func take_damage(amount: float) -> void:
@@ -299,6 +313,7 @@ func take_damage(amount: float) -> void:
 		return
 	immunity_left = HURT_IMMUNITY
 	action = Actions.HURT
+	apply_immunity_effect()
 	play_action_animation(&"Hurt", cardinal_direction(last_move_direction))
 
 
@@ -317,8 +332,7 @@ func apply_attack_hitbox(index: int) -> void:
 	if action != Actions.ATTACK or active_boxes == null:
 		return
 	var boxes := active_boxes.hitboxes
-	# 2 for now
-	if index < 0 or index >= boxes.size() or boxes[index] == null or boxes[index].points.size() < 2:
+	if index < 0 or index >= boxes.size() or boxes[index] == null or boxes[index].points.size() < 3:
 		current_hitbox = null
 		disable_monitoring()
 		push_error("Invalid attack polygon at index %d." % index)
@@ -358,13 +372,49 @@ func disable_monitoring() -> void:
 	hitbox.set_deferred("monitoring", false)
 
 
-func allow_aim() -> void:
-	can_aim = true
-
-
-func forbid_aim() -> void:
-	can_aim = false
-
-
 func reset_enemies_that_were_hit() -> void:
 	enemies_that_were_hit.clear()
+
+
+func tween_attack_speed(
+	target_speed: float,
+	duration: float,
+	ease_type: Tween.EaseType
+) -> void:
+	if action != Actions.ATTACK:
+		return
+		
+	attack_speed_tween = Helpers.tween_move_speed(
+		self, attack_speed_tween, target_speed, duration, ease_type
+	)
+
+
+func apply_immunity_effect() -> void:
+	const FLASH_COUNT := 3
+	var fade_duration := HURT_IMMUNITY / (2.0 * FLASH_COUNT)
+	var sprite := $AnimatedSprite2D as AnimatedSprite2D
+
+	var tween := create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.set_loops(FLASH_COUNT)
+	tween.tween_property(sprite, ^"modulate:a", 0.2, fade_duration)
+	tween.tween_property(sprite, ^"modulate:a", 1.0, fade_duration)
+
+
+func set_damaged_enemies_timer(
+	loop_count: int,
+	duration: float
+) -> void:
+	if loop_count < 1 or duration <= 0.0:
+		return
+		
+	for i in loop_count:
+		if damaged_enemies_timer.is_stopped():
+			damaged_enemies_timer.start(duration)
+		else:
+			await damaged_enemies_timer.timeout
+			damaged_enemies_timer.start(duration)
+
+
+func _on_damaged_enemies_timer_timeout() -> void:
+	reset_enemies_that_were_hit()
