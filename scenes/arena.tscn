@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://fwywgdp4iu8t" path="res://scenes/player.tscn" id="2_olpmc"]
 [ext_resource type="PackedScene" uid="uid://so26u564abu" path="res://scenes/enemy.tscn" id="4_xdvfk"]
 [ext_resource type="Resource" uid="uid://tit4vjyiq8yk" path="res://data/resources/enemies/demon_c.tres" id="5_7ft05"]
+[ext_resource type="Resource" uid="uid://bhax7pgc5ctcr" path="res://data/resources/enemies/ghostfire.tres" id="6_4ag8t"]
 
 [node name="Arena" type="Node2D" unique_id=1023943585]
 script = ExtResource("1_xdvfk")
@@ -27,6 +28,21 @@ y_sort_enabled = true
 [node name="Enemy" parent="WorldObjects/Enemies" unique_id=757742898 instance=ExtResource("4_xdvfk")]
 position = Vector2(85, -32)
 data = ExtResource("5_7ft05")
+
+[node name="Enemy2" parent="WorldObjects/Enemies" unique_id=1224585381 instance=ExtResource("4_xdvfk")]
+position = Vector2(57, -59)
+data = ExtResource("5_7ft05")
+
+[node name="Enemy3" parent="WorldObjects/Enemies" unique_id=1542712267 instance=ExtResource("4_xdvfk")]
+position = Vector2(57, 40)
+data = ExtResource("5_7ft05")
+
+[node name="Enemy4" parent="WorldObjects/Enemies" unique_id=184741350 instance=ExtResource("4_xdvfk")]
+position = Vector2(-17, -62)
+data = ExtResource("5_7ft05")
+
+[node name="Enemy5" parent="WorldObjects/Enemies" unique_id=1275825018 instance=ExtResource("4_xdvfk")]
+data = ExtResource("6_4ag8t")
 
 [node name="ProjectilesAndExplosions" type="Node2D" parent="WorldObjects" unique_id=637739782]
 

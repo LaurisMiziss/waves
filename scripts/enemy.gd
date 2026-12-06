@@ -596,6 +596,7 @@ func begin_retreat() -> void:
 
 
 # FOR ANIMATION PLAYER FUNCTIONS
+# update tween
 func tween_attack_speed(
 	target_speed: float,
 	duration: float,

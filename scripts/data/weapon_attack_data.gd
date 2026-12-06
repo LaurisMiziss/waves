@@ -5,3 +5,5 @@ extends Resource
 @export var left: AttackBoxesData
 @export var up: AttackBoxesData
 @export var down: AttackBoxesData
+
+@export var projectile: ProjectileData

@@ -7,8 +7,8 @@ extends Node2D
 @onready var projectiles_and_explosions: Node2D = $WorldObjects/ProjectilesAndExplosions
 
 func _ready() -> void:
-	#$WorldObjects/Enemies/Enemy.shoot.connect(instantiate_projectile)
-	pass
+	$WorldObjects/Enemies/Enemy5.shoot.connect(instantiate_projectile)
+	$WorldObjects/Player.shoot.connect(instantiate_projectile)
 
 func instantiate_projectile(
 		pos: Vector2,

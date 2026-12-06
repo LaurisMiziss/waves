@@ -1,5 +1,13 @@
 extends CharacterBody2D
 
+signal shoot(
+	pos: Vector2,
+	dir: Vector2,
+	shooter: Node2D,
+	projectile_config: ProjectileData,
+	damage: float
+)
+
 const GALE_EDGE_ID: int = 1
 const DRAGON_TOOTH_ID: int = 2
 const MAX_MOVE_SPEED := 90.0
@@ -24,7 +32,6 @@ enum Actions { NULL, DASH, ATTACK, HURT, HEALING, DEAD }
 @onready var hitbox_cp: CollisionPolygon2D = $Hitbox/CollisionPolygon2D
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hurtbox_cs: CollisionShape2D = $Hurtbox/CollisionShape2D
-@onready var damaged_enemies_timer: Timer = $DamagedEnemiesTimer
 
 var active_weapon_id: int = GALE_EDGE_ID
 var active_weapon_data: WeaponData
@@ -401,20 +408,16 @@ func apply_immunity_effect() -> void:
 	tween.tween_property(sprite, ^"modulate:a", 1.0, fade_duration)
 
 
-func set_damaged_enemies_timer(
-	loop_count: int,
-	duration: float
-) -> void:
-	if loop_count < 1 or duration <= 0.0:
+func on_shoot() -> void:
+	if action != Actions.ATTACK or active_attack == null:
 		return
 		
-	for i in loop_count:
-		if damaged_enemies_timer.is_stopped():
-			damaged_enemies_timer.start(duration)
-		else:
-			await damaged_enemies_timer.timeout
-			damaged_enemies_timer.start(duration)
-
-
-func _on_damaged_enemies_timer_timeout() -> void:
-	reset_enemies_that_were_hit()
+	var spawn_pos := global_position
+	
+	shoot.emit(
+		spawn_pos,
+		aim_direction,
+		self,
+		active_weapon_data["special_attacks"][active_attack]["projectile"],
+		30
+	)

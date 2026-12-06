@@ -19,7 +19,8 @@ signal projectile_has_elipse(
 @onready var damage_timer: Timer = $DamageTimer
 @onready var warning_zone: AnimatedSprite2D = $WarningZone
 
-var player: Node2D = null
+var damaged_entities: Array = []
+var target_is_player := true
 var current_index: int = -1
 var max_stage: int = -1
 var max_frame: int = -1
@@ -155,6 +156,11 @@ func setup(
 	
 	var sprite_config: TransformData = projectile_config.default_sprite_config
 	apply_sprite(sprite, sprite_config)
+	
+	if shooter.is_in_group(&"Player"):
+		self.set_collision_mask_value(7, 64)
+	else:
+		self.set_collision_mask_value(6, 32)
 		
 	if animation_player.has_animation_library(&""):
 		animation_player.remove_animation_library(&"")
@@ -217,7 +223,7 @@ func setup(
 		
 	flying = true
 	animation_player.play(&"Fly")
-
+	
 	if projectile_config.behavior == ProjectileData.Behaviors.GROUND_HAZARD:
 		update_hazard_growth()
 	else:
@@ -233,7 +239,7 @@ func enable_monitoring() -> void:
 
 
 func disable_monitoring() -> void:
-	player = null
+	damaged_entities = []
 	damage_active = false
 	set_deferred("monitoring", false)
 
@@ -243,7 +249,7 @@ func _on_body_entered(_body: Node2D) -> void:
 		return
 		
 	if projectile_config.behavior == ProjectileData.Behaviors.TRAVELING:
-		impact()
+		impact(null)
 
 
 func _on_area_entered(area: Area2D) -> void:
@@ -251,31 +257,46 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 		
 	var target := area.get_parent()
-	if target == null or not target.is_in_group("Player"):
+	if (
+		target == null 
+		or (
+			not target.is_in_group(&"Player") 
+			and not target.is_in_group(&"Enemy")
+		)
+	):
 		return
 		
 	match projectile_config.behavior:
 		ProjectileData.Behaviors.GROUND_HAZARD:
-			if player == target:
+			if target in damaged_entities:
 				return
-			player = target
+			damaged_entities.append(target)
 			target.take_damage(damage)
 		
 		ProjectileData.Behaviors.BEAM:
-			player = target
+			#myb if someone enters then it gets added to the array
+			#and try_beam_damage will be triggered in the setup
+			#it doesnt care is there someone or not it just calls
+			#it just iterates over damaged entities and calls take damage(dmg)
+			damaged_entities.append(target)
 			try_beam_damage()
 
 		ProjectileData.Behaviors.TRAVELING:
-			player = target
-			impact()
+			#if they were damaged then thye should be moved to an array
+			#that will never let them be damaged again
+			impact(target)
 
 
 func _on_area_exited(area: Area2D) -> void:
-	if is_instance_valid(player) and area.get_parent() == player:
-		player = null
+	var entity := area.get_parent()
+	if (
+			is_instance_valid(entity)
+			and (entity.is_in_group(&"Player") or entity.is_in_group(&"Enemy"))
+		):
+		damaged_entities.erase(entity)
 
 
-func impact() -> void:
+func impact(target: Node2D) -> void:
 	if impacted:
 		return
 		
@@ -283,8 +304,8 @@ func impact() -> void:
 	flying = false
 	damage_active = false
 	
-	if is_instance_valid(player):
-		player.take_damage(damage)
+	if is_instance_valid(target):
+		target.take_damage(damage)
 		
 	if projectile_config.explosion_data:
 		explode.emit(
@@ -300,12 +321,13 @@ func try_beam_damage() -> void:
 	if impacted or not damage_active:
 		return
 		
-	if not is_instance_valid(player) or not damage_timer.is_stopped():
+	if not damage_timer.is_stopped():
 		return
 		
 	damage_timer.start(projectile_config.damage_interval)
 	
-	player.take_damage(damage)
+	for entity in damaged_entities.size():
+		damaged_entities[entity].take_damage(damage)
 
 
 func _on_damage_timer_timeout() -> void:

@@ -3615,7 +3615,7 @@ collision_mask = 64
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox" unique_id=1132971892]
 position = Vector2(-23, -23)
 scale = Vector2(10.5, 8.388)
-polygon = PackedVector2Array(1.6190474, 3.9341917, 2.9523807, 6.795422, 3.4285712, 6.795422, 2.5714283, 3.9341917)
+polygon = PackedVector2Array(2.0952377, 2.6227944, 3.1428568, 2.6227944, 2.8571424, 0.11921787, 2.3809521, 0.11921787)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1964732225]
 collision_layer = 32
@@ -3625,9 +3625,4 @@ collision_mask = 0
 position = Vector2(-0.5, -6)
 shape = SubResource("CapsuleShape2D_jej6c")
 
-[node name="DamagedEnemiesTimer" type="Timer" parent="." unique_id=596735249]
-wait_time = 0.5
-one_shot = true
-
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="timeout" from="DamagedEnemiesTimer" to="." method="_on_damaged_enemies_timer_timeout"]
