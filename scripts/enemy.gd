@@ -647,8 +647,7 @@ func on_shoot() -> void:
 		spawn_pos,
 		shoot_direction,
 		self,
-		attack_set[active_attack]["projectile"],
-		attack_set[active_attack]["damage"]
+		attack_set[active_attack]["projectile"]
 	)
 
 

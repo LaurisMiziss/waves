@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://fmodilq8r2hy" path="res://scripts/explosion.gd" id="1_nfeox"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xmwuc"]
-radius = 8.0
+radius = 23.021729
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_3el85"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_euens"]
 animations = [{
 "frames": [],
 "loop": 0,
@@ -22,8 +22,7 @@ script = ExtResource("1_nfeox")
 shape = SubResource("CircleShape2D_xmwuc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1890052340]
-visible = false
-sprite_frames = SubResource("SpriteFrames_3el85")
+sprite_frames = SubResource("SpriteFrames_euens")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=222206959]
 root_node = NodePath("../AnimatedSprite2D")

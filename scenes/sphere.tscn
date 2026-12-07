@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c6u0uw435387o"]
+
+[ext_resource type="Texture2D" uid="uid://cuqu4nvy6jqtq" path="res://graphics/entities/weapons/gales_edge/projectiles/sphere.png" id="1_iyeiv"]
+[ext_resource type="Script" uid="uid://bi3da2v0it1tc" path="res://scripts/sphere.gd" id="1_kv0dn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv0dn"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(0, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qrmy"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(19, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htm4x"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(38, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k161k"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(57, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxfut"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(76, 0, 19, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x1342"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv0dn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qrmy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htm4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k161k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxfut")
+}],
+"loop": 0,
+"name": &"Sphere",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eedlv"]
+size = Vector2(14, 2)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xmwuc"]
+
+[node name="Sphere" type="Area2D" unique_id=329080972]
+collision_mask = 0
+script = ExtResource("1_kv0dn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1375008068]
+y_sort_enabled = true
+position = Vector2(0, -24)
+sprite_frames = SubResource("SpriteFrames_x1342")
+animation = &"Sphere"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=602062048]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_eedlv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=950042261]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=520379985]
+position = Vector2(0, -24)
+
+[node name="WarningZone" type="AnimatedSprite2D" parent="." unique_id=55168956]
+visible = false
+sprite_frames = SubResource("SpriteFrames_xmwuc")

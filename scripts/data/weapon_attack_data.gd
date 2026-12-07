@@ -7,3 +7,4 @@ extends Resource
 @export var down: AttackBoxesData
 
 @export var projectile: ProjectileData
+@export var sphere: SphereData

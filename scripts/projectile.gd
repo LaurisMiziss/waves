@@ -51,12 +51,12 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	match projectile_config.behavior:
-		ProjectileData.Behaviors.TRAVELING:
-			global_position += direction * speed * delta
 		ProjectileData.Behaviors.BEAM:
 			update_beam_growth()
 		ProjectileData.Behaviors.GROUND_HAZARD:
 				update_hazard_growth()
+		_:
+			global_position += direction * speed * delta
 
 
 func update_beam_growth() -> void:
@@ -115,7 +115,6 @@ func setup(
 		new_dir: Vector2,
 		new_shooter: Node2D,
 		new_projectile_config: ProjectileData,
-		new_damage: float
 	) -> void:
 	if new_projectile_config == null:
 		push_error("Missing projectile configuration.")
@@ -147,7 +146,7 @@ func setup(
 		sprite.flip_v = direction.x < 0.0
 	
 	speed = projectile_config.speed
-	damage = new_damage
+	damage = projectile_config.damage
 	shooter = new_shooter
 	
 	hitboxes = projectile_config.hitboxes
@@ -218,8 +217,11 @@ func setup(
 			warning_zone.stop()
 			warning_zone.animation = &"Warning_Zone"
 			
-	if projectile_config.behavior != projectile_config.Behaviors.TRAVELING:
-		shooter.got_hurt.connect(shooter_got_hurt)
+	if (
+		projectile_config.behavior != projectile_config.Behaviors.TRAVELING
+		and projectile_config.behavior != projectile_config.Behaviors.THROUGH
+	):
+			shooter.got_hurt.connect(shooter_got_hurt)
 		
 	flying = true
 	animation_player.play(&"Fly")
@@ -248,7 +250,10 @@ func _on_body_entered(_body: Node2D) -> void:
 	if impacted or not damage_active:
 		return
 		
-	if projectile_config.behavior == ProjectileData.Behaviors.TRAVELING:
+	if (
+		projectile_config.behavior == ProjectileData.Behaviors.TRAVELING
+		or projectile_config.behavior == ProjectileData.Behaviors.THROUGH
+	):
 		impact(null)
 
 
@@ -272,7 +277,7 @@ func _on_area_entered(area: Area2D) -> void:
 				return
 			damaged_entities.append(target)
 			target.take_damage(damage)
-		
+			
 		ProjectileData.Behaviors.BEAM:
 			#myb if someone enters then it gets added to the array
 			#and try_beam_damage will be triggered in the setup
@@ -280,17 +285,19 @@ func _on_area_entered(area: Area2D) -> void:
 			#it just iterates over damaged entities and calls take damage(dmg)
 			damaged_entities.append(target)
 			try_beam_damage()
-
+			
 		ProjectileData.Behaviors.TRAVELING:
-			#if they were damaged then thye should be moved to an array
-			#that will never let them be damaged again
 			impact(target)
+			
+		ProjectileData.Behaviors.THROUGH:
+			through(target)
 
 
 func _on_area_exited(area: Area2D) -> void:
 	var entity := area.get_parent()
 	if (
-			is_instance_valid(entity)
+			projectile_config.behavior != ProjectileData.Behaviors.THROUGH
+			and is_instance_valid(entity)
 			and (entity.is_in_group(&"Player") or entity.is_in_group(&"Enemy"))
 		):
 		damaged_entities.erase(entity)
@@ -308,13 +315,19 @@ func impact(target: Node2D) -> void:
 		target.take_damage(damage)
 		
 	if projectile_config.explosion_data:
-		explode.emit(
-			sprite.global_position,
-			projectile_config.explosion_data
-		)
-		
+		call_explode()
+	
 	disable_monitoring()
 	queue_free()
+
+
+func through(target: Node2D) -> void:
+	if target in damaged_entities:
+		return
+		
+	damaged_entities.append(target)
+	if is_instance_valid(target):
+		target.take_damage(damage)
 
 
 func try_beam_damage() -> void:
@@ -326,8 +339,8 @@ func try_beam_damage() -> void:
 		
 	damage_timer.start(projectile_config.damage_interval)
 	
-	for entity in damaged_entities.size():
-		damaged_entities[entity].take_damage(damage)
+	for entity in damaged_entities:
+		entity.take_damage(damage)
 
 
 func _on_damage_timer_timeout() -> void:
@@ -548,7 +561,7 @@ func place_warning(cluster: int) -> void:
 	warning_zone.position = sprite.transform * (sprite.offset + point)
 
 
-func explode_in_the_end() -> void:
+func call_explode() -> void:
 	explode.emit(
 		sprite.global_position,
 		projectile_config.explosion_data

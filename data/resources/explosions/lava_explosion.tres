@@ -164,7 +164,7 @@ animations = [{
 
 [resource]
 script = ExtResource("2_w4sru")
-damage = 20.0
+damage = 25.0
 default_hitbox = SubResource("Resource_n1bj3")
 hitboxes = Array[ExtResource("1_35018")]([SubResource("Resource_nfeox"), SubResource("Resource_aw4cw"), SubResource("Resource_hbmxj")])
 sprite_frames = SubResource("SpriteFrames_otmr2")

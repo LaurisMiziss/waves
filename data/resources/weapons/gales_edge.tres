@@ -9,6 +9,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://pswbskmmi3jr" path="res://data/libraries/projectiles/gales_edge_projectile_animations.res" id="6_qwsi2"]
 [ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="7_qwsi2"]
 [ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="8_0iq18"]
+[ext_resource type="Resource" uid="uid://by7ujjnqxo7eb" path="res://data/resources/spheres/gale_edge_sphere_ult.tres" id="10_0iq18"]
 
 [sub_resource type="Resource" id="Resource_f1ej7"]
 script = ExtResource("2_mdege")
@@ -592,27 +593,87 @@ up = SubResource("Resource_rh6ku")
 down = SubResource("Resource_trufy")
 metadata/_custom_type_script = "uid://b54rq40iuw08a"
 
+[sub_resource type="Resource" id="Resource_ucvbm"]
+script = ExtResource("2_mdege")
+points = [Vector2(-0.38095236, 3.45732), Vector2(0.09523797, 5.364807), Vector2(1.238095, 6.31855), Vector2(3.333333, 6.437768), Vector2(1.8095236, 2.3843584)]
+metadata/_custom_type_script = "uid://d4b8d6lrejucb"
+
+[sub_resource type="Resource" id="Resource_p3mwl"]
+script = ExtResource("2_mdege")
+points = [Vector2(0.47619033, 5.7224607), Vector2(2.0952377, 6.31855), Vector2(3.8095236, 6.31855), Vector2(2.2857141, 3.218884), Vector2(-0.19047642, 4.1726274)]
+metadata/_custom_type_script = "uid://d4b8d6lrejucb"
+
+[sub_resource type="Resource" id="Resource_02lb0"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_jej6c")
+position = Vector2(-0.5, -6)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
 [sub_resource type="Resource" id="Resource_1vkof"]
 script = ExtResource("3_mdege")
+hitboxes = Array[ExtResource("2_mdege")]([SubResource("Resource_ucvbm"), SubResource("Resource_p3mwl")])
+hurtboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_02lb0")])
 metadata/_custom_type_script = "uid://csk3b6w43u03k"
+
+[sub_resource type="Resource" id="Resource_nl0k3"]
+script = ExtResource("2_mdege")
+points = [Vector2(-0.47619057, 0.7153075), Vector2(1.5238093, 3.099666), Vector2(2.7619045, 0.23843575), Vector2(1.9999998, -0.3576541), Vector2(0.5714284, -0.11921787)]
+metadata/_custom_type_script = "uid://d4b8d6lrejucb"
+
+[sub_resource type="Resource" id="Resource_uoj1e"]
+script = ExtResource("2_mdege")
+points = [Vector2(0.5714284, 5.9608965), Vector2(1.7142855, 3.8149738), Vector2(1.9047617, 1.3113971), Vector2(-0.09523821, 0.35765362), Vector2(-0.95238113, 1.9074869), Vector2(-0.47619057, 3.9341917)]
+metadata/_custom_type_script = "uid://d4b8d6lrejucb"
+
+[sub_resource type="Resource" id="Resource_hmdvm"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_mdege")
+position = Vector2(0, -6)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="Resource" id="Resource_8mtsr"]
 script = ExtResource("3_mdege")
+hitboxes = Array[ExtResource("2_mdege")]([SubResource("Resource_nl0k3"), SubResource("Resource_uoj1e")])
+hurtboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_hmdvm")])
 metadata/_custom_type_script = "uid://csk3b6w43u03k"
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hkcxv"]
-radius = 18.0
-height = 46.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_knchs"]
+radius = 6.0
+height = 22.0
 
 [sub_resource type="Resource" id="Resource_0kfkd"]
 script = ExtResource("1_7f5mm")
-shape = SubResource("CapsuleShape2D_hkcxv")
-position = Vector2(-1, 0)
+shape = SubResource("CapsuleShape2D_knchs")
+position = Vector2(28, 0)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="Resource" id="Resource_ptgjv"]
 script = ExtResource("8_0iq18")
+position = Vector2(22, 0)
+scale = Vector2(0.8, 0.8)
 metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="Resource" id="Resource_0bcqp"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_knchs")
+position = Vector2(28, 0)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_x8nbs"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_knchs")
+position = Vector2(29, 0)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qwsi2"]
+radius = 6.0
+height = 22.0
+
+[sub_resource type="Resource" id="Resource_2cgrk"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_qwsi2")
+position = Vector2(34, 0)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3v0nl"]
 atlas = ExtResource("6_hkcxv")
@@ -667,18 +728,57 @@ animations = [{
 [sub_resource type="Resource" id="Resource_q2gmm"]
 script = ExtResource("7_qwsi2")
 speed = 160.0
+damage = 20.0
+behavior = 3
 projectile_sprite_frames = SubResource("SpriteFrames_oprun")
 default_hitbox = SubResource("Resource_0kfkd")
+hitboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_0bcqp"), SubResource("Resource_x8nbs"), SubResource("Resource_2cgrk")])
 default_sprite_config = SubResource("Resource_ptgjv")
 animation_library = ExtResource("6_qwsi2")
 metadata/_custom_type_script = "uid://15c7mxvyn7t0"
 
+[sub_resource type="Resource" id="Resource_iih7v"]
+script = ExtResource("2_mdege")
+points = [Vector2(2.9523807, 2.7420123), Vector2(4.666666, 0.4768715), Vector2(2.3809521, -0.59608984), Vector2(1.0476189, 0)]
+metadata/_custom_type_script = "uid://d4b8d6lrejucb"
+
+[sub_resource type="Resource" id="Resource_kxgss"]
+script = ExtResource("2_mdege")
+points = [Vector2(0.5714284, 6.0801144), Vector2(3.0476189, 6.31855), Vector2(4.666666, 5.8416786), Vector2(5.9047613, 3.5765378), Vector2(5.333333, 1.1921792), Vector2(2.190476, 2.8612304)]
+metadata/_custom_type_script = "uid://d4b8d6lrejucb"
+
+[sub_resource type="Resource" id="Resource_1s5y0"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_mdege")
+position = Vector2(0, -6)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
 [sub_resource type="Resource" id="Resource_ackfq"]
 script = ExtResource("3_mdege")
+hitboxes = Array[ExtResource("2_mdege")]([SubResource("Resource_iih7v"), SubResource("Resource_kxgss")])
+hurtboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_1s5y0")])
 metadata/_custom_type_script = "uid://csk3b6w43u03k"
+
+[sub_resource type="Resource" id="Resource_wh625"]
+script = ExtResource("2_mdege")
+points = [Vector2(0, 1.549833), Vector2(1.6190474, 3.45732), Vector2(4.0952377, 1.3113971), Vector2(3.2380948, 0), Vector2(1.0476189, 0.4768715)]
+metadata/_custom_type_script = "uid://d4b8d6lrejucb"
+
+[sub_resource type="Resource" id="Resource_v1oq7"]
+script = ExtResource("2_mdege")
+points = [Vector2(-0.09523821, 5.126371), Vector2(1.4285712, 4.0534096), Vector2(1.6190474, 1.0729613), Vector2(0.09523797, 1.6690509), Vector2(-0.38095236, 2.6227944)]
+metadata/_custom_type_script = "uid://d4b8d6lrejucb"
+
+[sub_resource type="Resource" id="Resource_jay1k"]
+script = ExtResource("1_7f5mm")
+shape = SubResource("CapsuleShape2D_jej6c")
+position = Vector2(-0.5, -6)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="Resource" id="Resource_c88ow"]
 script = ExtResource("3_mdege")
+hitboxes = Array[ExtResource("2_mdege")]([SubResource("Resource_wh625"), SubResource("Resource_v1oq7")])
+hurtboxes = Array[ExtResource("1_7f5mm")]([SubResource("Resource_jay1k")])
 metadata/_custom_type_script = "uid://csk3b6w43u03k"
 
 [sub_resource type="Resource" id="Resource_khwu7"]
@@ -712,6 +812,7 @@ right = SubResource("Resource_fxu7e")
 left = SubResource("Resource_lwu4k")
 up = SubResource("Resource_2wmi6")
 down = SubResource("Resource_bbnjv")
+sphere = ExtResource("10_0iq18")
 metadata/_custom_type_script = "uid://b54rq40iuw08a"
 
 [resource]

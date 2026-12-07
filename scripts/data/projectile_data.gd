@@ -1,12 +1,13 @@
 class_name ProjectileData
 extends Resource
 
-enum Behaviors { TRAVELING, BEAM, GROUND_HAZARD }
+enum Behaviors { TRAVELING, BEAM, GROUND_HAZARD, THROUGH }
 #enum WallResponses { SHATTER, EXPLODE, BLOCK }
 #enum TargetResponses { HIT_ONCE, REPEAT_DAMAGE, EXPLODE }
 enum SwordResponses { SHATTER, REFLECT, RECOIL_PLAYER }
 
 @export var speed: float = 0.0
+@export var damage: float = 5.0
 @export var behavior: Behaviors = Behaviors.TRAVELING
 @export var explosion_data: ExplosionData
 @export var damage_interval: float = 0.2

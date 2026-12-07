@@ -33,18 +33,12 @@ data = ExtResource("5_7ft05")
 position = Vector2(57, -59)
 data = ExtResource("5_7ft05")
 
-[node name="Enemy3" parent="WorldObjects/Enemies" unique_id=1542712267 instance=ExtResource("4_xdvfk")]
-position = Vector2(57, 40)
-data = ExtResource("5_7ft05")
-
-[node name="Enemy4" parent="WorldObjects/Enemies" unique_id=184741350 instance=ExtResource("4_xdvfk")]
-position = Vector2(-17, -62)
-data = ExtResource("5_7ft05")
-
 [node name="Enemy5" parent="WorldObjects/Enemies" unique_id=1275825018 instance=ExtResource("4_xdvfk")]
+position = Vector2(-63, 50)
 data = ExtResource("6_4ag8t")
 
 [node name="ProjectilesAndExplosions" type="Node2D" parent="WorldObjects" unique_id=637739782]
+y_sort_enabled = true
 
 [node name="Buildings" type="Node2D" parent="WorldObjects" unique_id=357756102]
 y_sort_enabled = true

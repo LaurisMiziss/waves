@@ -4,8 +4,13 @@ signal shoot(
 	pos: Vector2,
 	dir: Vector2,
 	shooter: Node2D,
-	projectile_config: ProjectileData,
-	damage: float
+	projectile_config: ProjectileData
+)
+signal spawn_sphere(
+	pos: Vector2,
+	dir: Vector2,
+	shooter: Node2D,
+	sphere_config: SphereData
 )
 
 const GALE_EDGE_ID: int = 1
@@ -54,6 +59,7 @@ var current_move_speed := 0.0
 var current_hp := 100.0
 var immunity_left := 0.0
 var dash_tween: Tween
+var current_facing: Vector2 = Vector2.ZERO
 
 var combo_index := -1
 var combo_window_open := false
@@ -196,14 +202,14 @@ func start_attack(attack: WeaponData.Attacks, part: int) -> void:
 		return
 		
 	# Use the same cardinal direction for the visual pose and its collision data.
-	var facing := cardinal_direction(aim_direction)
-	match facing:
+	current_facing = cardinal_direction(aim_direction)
+	match current_facing:
 		Vector2.RIGHT: active_boxes = move.right
 		Vector2.LEFT: active_boxes = move.left
 		Vector2.UP: active_boxes = move.up
 		Vector2.DOWN: active_boxes = move.down
 	if active_boxes == null:
-		push_error("Missing directional attack data for %s facing %s." % [state_name, facing])
+		push_error("Missing directional attack data for %s facing %s." % [state_name, current_facing])
 		return
 		
 	attack_direction = aim_direction.normalized()
@@ -214,7 +220,7 @@ func start_attack(attack: WeaponData.Attacks, part: int) -> void:
 	basic_queued = false
 	current_hitbox = null
 	reset_enemies_that_were_hit()
-	play_action_animation(state_name, facing)
+	play_action_animation(state_name)
 
 
 func cardinal_direction(facing: Vector2) -> Vector2:
@@ -242,7 +248,8 @@ func try_dash() -> void:
 	dash_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	dash_tween.tween_property(self, "current_move_speed", MAX_MOVE_SPEED * 1.6, 0.2
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	play_action_animation(&"Dash", cardinal_direction(last_move_direction))
+	current_facing = cardinal_direction(last_move_direction)
+	play_action_animation(&"Dash")
 
 
 func try_take_weapon(slot_id: int) -> void:
@@ -259,8 +266,8 @@ func try_take_weapon(slot_id: int) -> void:
 	active_weapon_data = weapon_lib.weapons[active_weapon_id]
 
 
-func play_action_animation(animation_name: StringName, facing: Vector2) -> void:
-	animation_tree.set("parameters/ActionStateMachine/%s/blend_position" % animation_name, facing)
+func play_action_animation(animation_name: StringName) -> void:
+	animation_tree.set("parameters/ActionStateMachine/%s/blend_position" % animation_name, current_facing)
 	action_state_machine.start(animation_name, true)
 	animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
@@ -295,6 +302,7 @@ func clear_action() -> void:
 	active_attack = WeaponData.Attacks.NULL
 	combo_index = -1
 	basic_queued = false
+	current_facing = Vector2.ZERO
 	close_combo_window()
 	reset_enemies_that_were_hit()
 	reset_hurtbox()
@@ -320,8 +328,9 @@ func take_damage(amount: float) -> void:
 		return
 	immunity_left = HURT_IMMUNITY
 	action = Actions.HURT
+	current_facing = cardinal_direction(last_move_direction)
 	apply_immunity_effect()
-	play_action_animation(&"Hurt", cardinal_direction(last_move_direction))
+	play_action_animation(&"Hurt")
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
@@ -418,6 +427,24 @@ func on_shoot() -> void:
 		spawn_pos,
 		aim_direction,
 		self,
-		active_weapon_data["special_attacks"][active_attack]["projectile"],
-		30
+		active_weapon_data["special_attacks"][active_attack]["projectile"]
+	)
+
+
+func on_spawn_projectile() -> void:
+	if (
+		action != Actions.ATTACK 
+		or active_attack == null
+		or current_facing == Vector2.ZERO
+	):
+		return
+		
+	var sphere_data: SphereData= active_weapon_data["special_attacks"][active_attack]["sphere"]
+	var spawn_pos: Vector2 = global_position + sphere_data["spawn_offset"][current_facing]
+	
+	spawn_sphere.emit(
+		spawn_pos,
+		aim_direction,
+		self,
+		sphere_data
 	)

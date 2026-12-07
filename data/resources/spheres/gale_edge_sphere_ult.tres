@@ -1,0 +1,159 @@
+[gd_resource type="Resource" script_class="SphereData" format=3 uid="uid://by7ujjnqxo7eb"]
+
+[ext_resource type="AnimationLibrary" uid="uid://bcn7ak645kto" path="res://data/libraries/spheres/gale_edge_sphere_animations.res" id="1_1i1a7"]
+[ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="1_toxt1"]
+[ext_resource type="Script" uid="uid://15c7mxvyn7t0" path="res://scripts/data/projectile_data.gd" id="2_b425o"]
+[ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="3_1i1a7"]
+[ext_resource type="Resource" uid="uid://cq4shjp43xfgh" path="res://data/resources/explosions/wind_magic_sphere_explosion.tres" id="3_eedlv"]
+[ext_resource type="AnimationLibrary" uid="uid://pe30mw5kekcr" path="res://data/libraries/projectiles/gale_edge_sword_projectile_animations.res" id="3_t6gqe"]
+[ext_resource type="Script" uid="uid://bl1t8righqe0f" path="res://scripts/data/sphere_data.gd" id="4_ho3hu"]
+[ext_resource type="Texture2D" uid="uid://cuqu4nvy6jqtq" path="res://graphics/entities/weapons/gales_edge/projectiles/sphere.png" id="5_b425o"]
+[ext_resource type="Texture2D" uid="uid://45teqs0rjxgi" path="res://graphics/entities/weapons/gales_edge/projectiles/sword_2.png" id="5_t6gqe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4qrmy"]
+radius = 4.0
+
+[sub_resource type="Resource" id="Resource_iyeiv"]
+script = ExtResource("1_toxt1")
+shape = SubResource("CircleShape2D_4qrmy")
+position = Vector2(0, -22)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ag8t"]
+size = Vector2(14, 2)
+
+[sub_resource type="Resource" id="Resource_t6gqe"]
+script = ExtResource("1_toxt1")
+shape = SubResource("RectangleShape2D_4ag8t")
+position = Vector2(-3.5, -0.5)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_ho3hu"]
+script = ExtResource("3_1i1a7")
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="Resource" id="Resource_eedlv"]
+script = ExtResource("1_toxt1")
+shape = SubResource("RectangleShape2D_4ag8t")
+position = Vector2(-1, -0.5)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eedlv"]
+size = Vector2(14, 2)
+
+[sub_resource type="Resource" id="Resource_ir2c8"]
+script = ExtResource("1_toxt1")
+shape = SubResource("RectangleShape2D_eedlv")
+position = Vector2(0, -0.5)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvc6w"]
+atlas = ExtResource("5_t6gqe")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bveeh"]
+atlas = ExtResource("5_t6gqe")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3eck"]
+atlas = ExtResource("5_t6gqe")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwjo8"]
+atlas = ExtResource("5_t6gqe")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ho3hu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvc6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bveeh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3eck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwjo8")
+}],
+"loop": 0,
+"name": &"Projectile",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_f1ej7"]
+script = ExtResource("2_b425o")
+speed = 140.0
+projectile_sprite_frames = SubResource("SpriteFrames_ho3hu")
+default_hitbox = SubResource("Resource_t6gqe")
+hitboxes = Array[ExtResource("1_toxt1")]([SubResource("Resource_eedlv"), SubResource("Resource_ir2c8")])
+default_sprite_config = SubResource("Resource_ho3hu")
+animation_library = ExtResource("3_t6gqe")
+metadata/_custom_type_script = "uid://15c7mxvyn7t0"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i1a7"]
+atlas = ExtResource("5_b425o")
+region = Rect2(0, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho3hu"]
+atlas = ExtResource("5_b425o")
+region = Rect2(19, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6gqe"]
+atlas = ExtResource("5_b425o")
+region = Rect2(38, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eedlv"]
+atlas = ExtResource("5_b425o")
+region = Rect2(57, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir2c8"]
+atlas = ExtResource("5_b425o")
+region = Rect2(76, 0, 19, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iyeiv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i1a7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho3hu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6gqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eedlv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir2c8")
+}],
+"loop": 0,
+"name": &"Sphere",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_oprun"]
+script = ExtResource("3_1i1a7")
+position = Vector2(0, -24)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[resource]
+script = ExtResource("4_ho3hu")
+transform = SubResource("Resource_oprun")
+collision_shape = SubResource("Resource_iyeiv")
+first_projectile_data = SubResource("Resource_f1ej7")
+second_projectile_data = SubResource("Resource_f1ej7")
+sprite = SubResource("SpriteFrames_iyeiv")
+animation_library = ExtResource("1_1i1a7")
+spawn_offset = {
+Vector2(-1, 0): Vector2(-22.5, -2.5),
+Vector2(0, -1): Vector2(12.5, -3.5),
+Vector2(0, 1): Vector2(-3.5, 30),
+Vector2(1, 0): Vector2(19.7, -3)
+}
+shots_per_second = 40.0
+explosion_data = ExtResource("3_eedlv")

@@ -3615,7 +3615,7 @@ collision_mask = 64
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox" unique_id=1132971892]
 position = Vector2(-23, -23)
 scale = Vector2(10.5, 8.388)
-polygon = PackedVector2Array(2.0952377, 2.6227944, 3.1428568, 2.6227944, 2.8571424, 0.11921787, 2.3809521, 0.11921787)
+polygon = PackedVector2Array(-0.09523821, 5.126371, 1.4285712, 4.0534096, 1.6190474, 1.0729613, 0.09523797, 1.6690509, -0.38095236, 2.6227944)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1964732225]
 collision_layer = 32
