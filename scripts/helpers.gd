@@ -77,3 +77,78 @@ static func tween_move_speed(
 	tween.set_ease(ease_type)
 	tween.tween_property(actor, ^"current_move_speed", target_speed, duration)
 	return tween
+
+
+static func apply_danger_zone_config(
+	target: AnimatedSprite2D,
+	config: WarningZoneData
+) -> void:
+	if not config or not target:
+		push_error("Missing danger zone configuration or target.")
+		return
+		
+	if not config.transform:
+		push_error("Missing danger zone sprite.")
+		return
+		
+	if config.sprite_frames == null:
+		push_error("Missing warning zone sprite frames.")
+		return
+		
+	if not config.sprite_frames.has_animation(config.animation):
+		push_error("Missing danger zone animation.")
+		return
+		
+	Helpers.apply_transform(target, config.transform)
+	target.sprite_frames = config.sprite_frames
+	target.animation = config.animation
+
+
+static  func apply_arrow_zone_config(
+	base: AnimatedSprite2D,
+	rotation: Node2D,
+	arrow: AnimatedSprite2D,
+	index: int,
+	direction: Vector2
+) -> void:
+		var base_frame_count := base.sprite_frames \
+		.get_frame_count(&"Dash_Base")
+		var arrow_frame_count := arrow.sprite_frames \
+		.get_frame_count(&"Dash_Arrow")
+		
+		if index < 0 or (index >= base_frame_count or index >= arrow_frame_count):
+			hide_warning_zone(base)
+			hide_warning_zone(arrow)
+			push_error("Incorrect danger zone frame index.")
+			return
+			
+		base.frame = index
+		rotation.rotation = direction.angle()
+		arrow.frame = index
+		
+		base.show()
+		arrow.show()
+
+
+static func apply_aoe_zone_config(
+	aoe: AnimatedSprite2D,
+	index: int,
+	facing_sign: float,
+	x_pos_data: float
+) -> void:
+	var aoe_frame_count := aoe.sprite_frames \
+	.get_frame_count(&"AOE")
+	
+	if index < 0 or index >= aoe_frame_count:
+		hide_warning_zone(aoe)
+		push_error("Incorrect danger zone frame index.")
+		return
+		
+	aoe.frame = index
+	aoe.position.x = x_pos_data * facing_sign
+	
+	aoe.show()
+
+
+static func hide_warning_zone(target: Node2D) -> void:
+	target.hide()

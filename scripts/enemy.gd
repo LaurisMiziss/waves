@@ -30,11 +30,14 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @onready var wz_dash_rotation: Node2D = $Visuals/WarningZones/DashBase/DashRotation
 @onready var wz_dash_arrow_sprite: AnimatedSprite2D = $Visuals/WarningZones/DashBase/DashRotation/DashArrow
 @onready var wz_aoe_sprite: AnimatedSprite2D = $Visuals/WarningZones/AOE
+@onready var combat_slots: Node2D
 
 var walls: TileMapLayer
 var player: CharacterBody2D
 
+var assigned_slot: Combat_Slots.Slots = Combat_Slots.Slots.NULL
 var direction: Vector2
+var last_approach_side: float = -1.0
 var approach_side: float = -1.0
 var offset: Vector2
 var can_change_direction: bool = true
@@ -50,8 +53,7 @@ var retreat_duration := 2.0
 
 var state: States = States.IDLE
 var current_hp: float
-var current_stamina: float = 0.0
-var current_mana: float
+var current_energy: float
 
 var attack_set: Dictionary = {}
 var attack_set_cooldowns: Dictionary = {}
@@ -71,7 +73,6 @@ func _ready() -> void:
 		queue_free()
 		return
 		
-	# Setup sprites and boxes
 	hitbox.monitoring = false
 	hide_warning_zone()
 	Helpers.apply_transform(sprite, data.transform)
@@ -79,12 +80,9 @@ func _ready() -> void:
 	current_hurtbox = data.default_hurtbox
 	Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
 	
-	# Stats
 	current_hp = data.max_hp
-	current_stamina = data.max_stam
-	current_mana = data.max_mana
+	current_energy = data.max_energy
 	
-	# Visuals
 	sprite.sprite_frames = data.sprite_frames
 	if animation_player.has_animation_library(&""):
 		animation_player.remove_animation_library(&"")
@@ -93,7 +91,6 @@ func _ready() -> void:
 		data.animation_library
 	)
 	
-	# Attack set
 	attack_set[Attacks.FIRST_ATT] = data.first_attack
 	attack_set_cooldowns[Attacks.FIRST_ATT] = 0.0
 	
@@ -104,7 +101,7 @@ func _ready() -> void:
 	if data.third_attack:
 		attack_set[Attacks.THIRD_ATT] = data.third_attack
 		attack_set_cooldowns[Attacks.THIRD_ATT] = 0.0
-		apply_danger_zone_config(
+		Helpers.apply_danger_zone_config(
 			wz_dash_base_sprite,
 			data.dash_base_data
 		)
@@ -112,7 +109,7 @@ func _ready() -> void:
 			wz_dash_rotation,
 			data.dash_rotation_data
 		)
-		apply_danger_zone_config(
+		Helpers.apply_danger_zone_config(
 			wz_dash_arrow_sprite,
 			data.dash_arrow_data
 		)
@@ -120,14 +117,18 @@ func _ready() -> void:
 	if data.fourth_attack:
 		attack_set[Attacks.FOURTH_ATT] = data.fourth_attack
 		attack_set_cooldowns[Attacks.FOURTH_ATT] = 0.0
-		apply_danger_zone_config(
-			wz_aoe_sprite,
-			data.aoe_data
-		)
+		Helpers.apply_danger_zone_config(wz_aoe_sprite, data.aoe_data)
+		
+	nav_agent.radius = data.avoidance_radius
+	nav_agent.neighbor_distance = data.avoidance_neighbor_distance
+	nav_agent.time_horizon_agents = data.avoidance_time_horizon_agents
+	nav_agent.avoidance_priority = data.avoidance_priority
+	nav_agent.max_speed = data.move_speed
+	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	
-	# Nodes
 	walls = get_tree().get_first_node_in_group(&"Walls")
 	player = get_tree().get_first_node_in_group(&"Player")
+	combat_slots = player.get_child(-1)
 
 
 func _physics_process(delta: float) -> void:
@@ -137,25 +138,23 @@ func _physics_process(delta: float) -> void:
 	if state == States.RETREAT:
 		retreat_time_left = maxf(retreat_time_left - delta, 0.0)
 		
+	if active_attack == Attacks.THIRD_ATT:
+		if wz_dash_arrow_sprite.visible:
+			wz_dash_rotation.rotation = direction.angle()
+			
 	update_cooldowns_and_points(delta)
 	update_behaviour()
 	update_velocity(delta)
-	move_and_slide()
+	move_enemy()
 	update_animation()
 
 
 # MAIN
 func update_cooldowns_and_points(delta) -> void:
-	current_stamina = clampf(
-		current_stamina + data.stam_rps * delta, 
+	current_energy = clampf(
+		current_energy + data.energy_rps * delta, 
 		0.0,
-		data.max_stam
-	)
-	
-	current_mana = clampf(
-		current_mana + data.mana_rps * delta,
-		0.0,
-		data.max_mana
+		data.max_energy
 	)
 	
 	for attack in attack_set_cooldowns:
@@ -205,8 +204,7 @@ func update_behaviour() -> void:
 	
 	if attack != Attacks.NULL:
 		path_timer.stop()
-		current_stamina -= attack_set[attack].stamina_cost
-		current_mana -= attack_set[attack].mana_cost
+		current_energy -= attack_set[attack].energy_cost
 		state = States.ATTACK
 		
 		if data.alternate_with_first_attack and is_basic_attack(attack):
@@ -219,6 +217,7 @@ func update_behaviour() -> void:
 		return
 		
 	if state != States.CHASE or path_timer.is_stopped():
+		last_approach_side = approach_side
 		approach_side = -1.0 if offset.x >= 0.0 else 1.0
 		update_chase_target()
 		path_timer.start()
@@ -246,6 +245,21 @@ func update_velocity(delta: float) -> void:
 				data.acceleration * delta
 			)
 			velocity = direction * current_move_speed
+
+
+func move_enemy() -> void:
+	var use_avoidance := (
+		data.uses_avoidance
+		and state in [States.CHASE, States.RETREAT]
+	)
+	
+	if nav_agent.avoidance_enabled != use_avoidance:
+		nav_agent.avoidance_enabled = use_avoidance
+		
+	if use_avoidance:
+		nav_agent.velocity = velocity
+	else:
+		move_and_slide()
 
 
 func update_animation() -> void:
@@ -301,12 +315,9 @@ func choose_attack(distance: float) -> int:
 		):
 			continue
 			
-		if attack_set_cooldowns[attack_id] > 0.0:
-			continue
-			
 		if (
-			entry.stamina_cost > current_stamina
-			or entry.mana_cost > current_mana
+			attack_set_cooldowns[attack_id] > 0.0
+			or entry.energy_cost > current_energy
 		):
 			continue
 			
@@ -362,10 +373,7 @@ func can_afford_any_attack() -> bool:
 		if not validate_attack_anim(attack_id):
 			continue
 			
-		if (
-			current_stamina >= entry.stamina_cost
-			and current_mana >= entry.mana_cost
-		):
+		if current_energy >= entry.energy_cost:
 			return true
 			
 	return false
@@ -440,8 +448,11 @@ func die() -> void:
 		return
 	
 	cleanup()
+	if assigned_slot != Combat_Slots.Slots.NULL:
+		combat_slots.releaset_slot(assigned_slot)
 	hurtbox.set_deferred("monitorable", false)
 	path_timer.stop()
+	nav_agent.avoidance_enabled = false
 	state = States.DEAD
 	velocity = Vector2.ZERO
 	collision_layer = 0
@@ -533,32 +544,40 @@ func _on_path_timer_timeout() -> void:
 	var horizontal_offset := player.global_position.x - global_position.x
 
 	if absf(horizontal_offset) > 8.0:
+		last_approach_side = approach_side
 		approach_side = -1.0 if horizontal_offset > 0.0 else 1.0
 
 	update_chase_target()
 
 
 func update_chase_target() -> void:
-	var target := player.global_position + Vector2(
-		approach_side * data.attack_spacing,
-		0.0
-	)
-
-	if not is_wall_at(target):
-		nav_agent.target_position = target
-		return
-
-	var opposite_target := player.global_position + Vector2(
-		-approach_side * data.attack_spacing,
-		0.0
+	var spacing := data.attack_spacing
+	
+	if assigned_slot != Combat_Slots.Slots.NULL:
+		var target: Vector2 = combat_slots.get_slot_target(assigned_slot, spacing)
+		
+		if not is_wall_at(target) and approach_side == last_approach_side:
+			nav_agent.target_position = target
+			return
+			
+		combat_slots.release_slot(assigned_slot)
+		assigned_slot = Combat_Slots.Slots.NULL
+		
+	var blocked_slots: Array[Combat_Slots.Slots] = []
+	for slot: Combat_Slots.Slots in combat_slots.slots:
+		var slot_target: Vector2 = combat_slots.get_slot_target(slot, spacing)
+		if is_wall_at(slot_target):
+			blocked_slots.append(slot)
+			
+	assigned_slot = combat_slots.claim_slot(
+		global_position, data.preferred_slots, blocked_slots
 	)
 	
-	if not is_wall_at(opposite_target):
-		approach_side *= -1.0
-		nav_agent.target_position = opposite_target
+	if assigned_slot == Combat_Slots.Slots.NULL:
+		nav_agent.target_position = global_position
 		return
-	
-	nav_agent.target_position = global_position
+		
+	nav_agent.target_position = combat_slots.get_slot_target(assigned_slot, spacing)
 
 
 func is_wall_at(world_position: Vector2) -> bool:
@@ -595,8 +614,17 @@ func begin_retreat() -> void:
 	nav_agent.target_position = global_position + away * retreat_distance
 
 
+func _on_velocity_computed(safe_velocity: Vector2) -> void:
+	if not nav_agent.avoidance_enabled:
+		return
+	if state not in [States.CHASE, States.RETREAT]:
+		return
+		
+	velocity = safe_velocity
+	move_and_slide()
+
+
 # FOR ANIMATION PLAYER FUNCTIONS
-# update tween
 func tween_attack_speed(
 	target_speed: float,
 	duration: float,
@@ -605,23 +633,9 @@ func tween_attack_speed(
 	if state != States.ATTACK:
 		return
 		
-	if attack_speed_tween and attack_speed_tween.is_valid():
-		attack_speed_tween.kill()
-		
-	target_speed = maxf(target_speed, 0.0)
-	
-	if duration <= 0.0:
-		current_move_speed = target_speed
-		return
-		
-	attack_speed_tween = create_tween()
-	attack_speed_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	attack_speed_tween.tween_property(
-		self,
-		"current_move_speed",
-		target_speed,
-		duration
-	).set_trans(Tween.TRANS_QUAD).set_ease(ease_type)
+	attack_speed_tween = Helpers.tween_move_speed(
+		self, attack_speed_tween, target_speed, duration, ease_type
+	)
 
 
 func forbid_change_direction() -> void:
@@ -666,37 +680,16 @@ func update_warning_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) 
 		return
 		
 	if attack == Attacks.THIRD_ATT:
-		var base_frame_count := wz_dash_base_sprite.sprite_frames \
-		.get_frame_count(&"Dash_Base")
-		var arrow_frame_count := wz_dash_arrow_sprite.sprite_frames \
-		.get_frame_count(&"Dash_Arrow")
-		
-		if index < 0 or (index >= base_frame_count or index >= arrow_frame_count):
-			hide_warning_zone()
-			push_error("Incorrect danger zone frame index.")
-			return
-			
-		wz_dash_base_sprite.frame = index
-		wz_dash_rotation.rotation = direction.angle()
-		wz_dash_arrow_sprite.frame = index
-		
-		wz_dash_base_sprite.show()
-		wz_dash_arrow_sprite.show()
-		
+		Helpers.apply_arrow_zone_config(
+			wz_dash_base_sprite,
+			wz_dash_rotation,
+			wz_dash_arrow_sprite,
+			index,
+			direction
+		)
 	else:
-		var aoe_frame_count := wz_aoe_sprite.sprite_frames \
-		.get_frame_count(&"AOE")
-		
-		if index < 0 or index >= aoe_frame_count:
-			hide_warning_zone()
-			push_error("Incorrect danger zone frame index.")
-			return
-			
-		wz_aoe_sprite.frame = index
 		var facing_sign := -1.0 if sprite.flip_h else 1.0
-		wz_aoe_sprite.position.x = data.aoe_data.transform.position.x * facing_sign
-		
-		wz_aoe_sprite.show()
+		Helpers.apply_aoe_zone_config(wz_aoe_sprite, index, facing_sign, data.aoe_data.transform.position.x)
 
 
 func hide_warning_zone() -> void:
@@ -769,31 +762,6 @@ func reset_hit_player_this_attack() -> void:
 
 
 # SETUP FUNCTIONS
-func apply_danger_zone_config(
-	target: AnimatedSprite2D,
-	config: WarningZoneData
-) -> void:
-	if not config or not target:
-		push_error("Missing danger zone configuration or target.")
-		return
-		
-	if not config.transform:
-		push_error("Missing danger zone sprite.")
-		return
-		
-	if config.sprite_frames == null:
-		push_error("Missing warning zone sprite frames.")
-		return
-		
-	if not config.sprite_frames.has_animation(config.animation):
-		push_error("Missing danger zone animation.")
-		return
-		
-	Helpers.apply_transform(target, config.transform)
-	target.sprite_frames = config.sprite_frames
-	target.animation = config.animation
-
-
 func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
 	attack_set[attack] = {
 		"animation": attack_data.animation,

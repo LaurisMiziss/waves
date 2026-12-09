@@ -478,3 +478,4 @@ second_attack = SubResource("Resource_8lkg1")
 alternate_with_first_attack = true
 sprite_frames = SubResource("SpriteFrames_x68sh")
 animation_library = ExtResource("1_k6dsp")
+avoidance_priority = 0.35

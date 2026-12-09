@@ -48,9 +48,7 @@ func setup(
 		queue_free()
 		return
 		
-	if not apply_box(explosion_data.default_hitbox):
-		queue_free()
-		return
+	Helpers.apply_box(collision_shape, explosion_data.default_hitbox, false)
 		
 	global_position = explosion_position
 	hitboxes = explosion_data.hitboxes
@@ -79,32 +77,7 @@ func disable_monitoring() -> void:
 
 
 func apply_explosion_hitbox(index: int) -> void:
-	if (
-		index < 0
-		or index >= hitboxes.size()
-		or hitboxes[index] == null
-		or hitboxes[index].shape == null
-	):
-		push_error("Missing box configuration.")
-		call_deferred(&"queue_free")
-		return
-		
-	apply_box(hitboxes[index])
-
-
-func apply_box(config: BoxData) -> bool:
-	if config == null or config.shape == null:
-		push_error("Missing target or box configuration.")
-		queue_free()
-		return false
-		
-	collision_shape.set_deferred("position", config.position)
-	collision_shape.set_deferred(
-		"rotation",
-		deg_to_rad(config.rotation_degrees)
-		)
-	collision_shape.set_deferred("shape", config.shape)
-	return true
+	Helpers.apply_box(collision_shape, hitboxes[index], false)
 
 
 func _on_area_entered(area: Area2D) -> void:

@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://bl1t8righqe0f" path="res://scripts/data/sphere_data.gd" id="4_ho3hu"]
 [ext_resource type="Texture2D" uid="uid://cuqu4nvy6jqtq" path="res://graphics/entities/weapons/gales_edge/projectiles/sphere.png" id="5_b425o"]
 [ext_resource type="Texture2D" uid="uid://45teqs0rjxgi" path="res://graphics/entities/weapons/gales_edge/projectiles/sword_2.png" id="5_t6gqe"]
+[ext_resource type="Script" uid="uid://cyqcd087mws0w" path="res://scripts/data/warning_zone_data.gd" id="9_ir2c8"]
+[ext_resource type="Texture2D" uid="uid://dhkrbf0377ivj" path="res://graphics/warning_zones/weapons/blue_magic/blue_magic_warning_zone_without_symbol.png" id="11_gvc6w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4qrmy"]
 radius = 4.0
@@ -93,43 +95,76 @@ default_sprite_config = SubResource("Resource_ho3hu")
 animation_library = ExtResource("3_t6gqe")
 metadata/_custom_type_script = "uid://15c7mxvyn7t0"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1i1a7"]
+[sub_resource type="Resource" id="Resource_kv0dn"]
+script = ExtResource("3_1i1a7")
+position = Vector2(0.5, -24)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l510u"]
 atlas = ExtResource("5_b425o")
 region = Rect2(0, 0, 19, 19)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ho3hu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_muuq0"]
 atlas = ExtResource("5_b425o")
 region = Rect2(19, 0, 19, 19)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t6gqe"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujs0b"]
 atlas = ExtResource("5_b425o")
 region = Rect2(38, 0, 19, 19)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_eedlv"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3uo5"]
 atlas = ExtResource("5_b425o")
 region = Rect2(57, 0, 19, 19)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ir2c8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4gdi"]
 atlas = ExtResource("5_b425o")
 region = Rect2(76, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3mdk"]
+atlas = ExtResource("5_b425o")
+region = Rect2(95, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olepx"]
+atlas = ExtResource("5_b425o")
+region = Rect2(114, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf3g8"]
+atlas = ExtResource("5_b425o")
+region = Rect2(133, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pact"]
+atlas = ExtResource("5_b425o")
+region = Rect2(152, 0, 19, 19)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_iyeiv"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1i1a7")
+"texture": SubResource("AtlasTexture_l510u")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ho3hu")
+"texture": SubResource("AtlasTexture_muuq0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t6gqe")
+"texture": SubResource("AtlasTexture_ujs0b")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_eedlv")
+"texture": SubResource("AtlasTexture_w3uo5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ir2c8")
+"texture": SubResource("AtlasTexture_t4gdi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3mdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olepx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf3g8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pact")
 }],
 "loop": 0,
 "name": &"Sphere",
@@ -138,8 +173,49 @@ animations = [{
 
 [sub_resource type="Resource" id="Resource_oprun"]
 script = ExtResource("3_1i1a7")
-position = Vector2(0, -24)
+position = Vector2(1, -24)
 metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtodg"]
+atlas = ExtResource("11_gvc6w")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2alen"]
+atlas = ExtResource("11_gvc6w")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avjrl"]
+atlas = ExtResource("11_gvc6w")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aw4cw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtodg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2alen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avjrl")
+}],
+"loop": 0,
+"name": &"AOE",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_gvc6w"]
+script = ExtResource("3_1i1a7")
+position = Vector2(-0.5, -22)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="Resource" id="Resource_nfeox"]
+script = ExtResource("9_ir2c8")
+sprite_frames = SubResource("SpriteFrames_aw4cw")
+animation = &"AOE"
+transform = SubResource("Resource_gvc6w")
+metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
 [resource]
 script = ExtResource("4_ho3hu")
@@ -150,10 +226,12 @@ second_projectile_data = SubResource("Resource_f1ej7")
 sprite = SubResource("SpriteFrames_iyeiv")
 animation_library = ExtResource("1_1i1a7")
 spawn_offset = {
-Vector2(-1, 0): Vector2(-22.5, -2.5),
-Vector2(0, -1): Vector2(12.5, -3.5),
-Vector2(0, 1): Vector2(-3.5, 30),
-Vector2(1, 0): Vector2(19.7, -3)
+Vector2(-1, 0): Vector2(-21.5, -2.5),
+Vector2(0, -1): Vector2(11.5, -3.5),
+Vector2(0, 1): Vector2(-4, 30),
+Vector2(1, 0): Vector2(18.7, -3.3)
 }
-shots_per_second = 40.0
 explosion_data = ExtResource("3_eedlv")
+marker_transform = SubResource("Resource_kv0dn")
+warning_zone_data = SubResource("Resource_nfeox")
+shots_per_second = 40.0

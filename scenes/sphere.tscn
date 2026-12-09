@@ -2,44 +2,73 @@
 
 [ext_resource type="Texture2D" uid="uid://cuqu4nvy6jqtq" path="res://graphics/entities/weapons/gales_edge/projectiles/sphere.png" id="1_iyeiv"]
 [ext_resource type="Script" uid="uid://bi3da2v0it1tc" path="res://scripts/sphere.gd" id="1_kv0dn"]
+[ext_resource type="Texture2D" uid="uid://c8nk5y8u4y7qn" path="res://graphics/warning_zones/weapons/blue_magic/blue_magic_warning_zone.png" id="4_htm4x"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kv0dn"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_l510u"]
 atlas = ExtResource("1_iyeiv")
 region = Rect2(0, 0, 19, 19)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4qrmy"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_muuq0"]
 atlas = ExtResource("1_iyeiv")
 region = Rect2(19, 0, 19, 19)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_htm4x"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujs0b"]
 atlas = ExtResource("1_iyeiv")
 region = Rect2(38, 0, 19, 19)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_k161k"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3uo5"]
 atlas = ExtResource("1_iyeiv")
 region = Rect2(57, 0, 19, 19)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dxfut"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4gdi"]
 atlas = ExtResource("1_iyeiv")
 region = Rect2(76, 0, 19, 19)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_x1342"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3mdk"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(95, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_olepx"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(114, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf3g8"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(133, 0, 19, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pact"]
+atlas = ExtResource("1_iyeiv")
+region = Rect2(152, 0, 19, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k161k"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kv0dn")
+"texture": SubResource("AtlasTexture_l510u")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4qrmy")
+"texture": SubResource("AtlasTexture_muuq0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_htm4x")
+"texture": SubResource("AtlasTexture_ujs0b")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_k161k")
+"texture": SubResource("AtlasTexture_w3uo5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dxfut")
+"texture": SubResource("AtlasTexture_t4gdi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3mdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olepx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf3g8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pact")
 }],
 "loop": 0,
 "name": &"Sphere",
@@ -49,7 +78,34 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eedlv"]
 size = Vector2(14, 2)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_xmwuc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6tpn"]
+atlas = ExtResource("4_htm4x")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwlgs"]
+atlas = ExtResource("4_htm4x")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vy8c"]
+atlas = ExtResource("4_htm4x")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_htm4x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6tpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwlgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vy8c")
+}],
+"loop": 0,
+"name": &"AOE",
+"speed": 5.0
+}]
 
 [node name="Sphere" type="Area2D" unique_id=329080972]
 collision_mask = 0
@@ -57,9 +113,9 @@ script = ExtResource("1_kv0dn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1375008068]
 y_sort_enabled = true
-position = Vector2(0, -24)
-sprite_frames = SubResource("SpriteFrames_x1342")
+sprite_frames = SubResource("SpriteFrames_k161k")
 animation = &"Sphere"
+frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=602062048]
 position = Vector2(0, -0.5)
@@ -72,4 +128,7 @@ position = Vector2(0, -24)
 
 [node name="WarningZone" type="AnimatedSprite2D" parent="." unique_id=55168956]
 visible = false
-sprite_frames = SubResource("SpriteFrames_xmwuc")
+z_index = -1
+y_sort_enabled = true
+sprite_frames = SubResource("SpriteFrames_htm4x")
+animation = &"AOE"

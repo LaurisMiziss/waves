@@ -4,8 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://8km2o1cmhl2l" path="res://scenes/floor_and_objects.tscn" id="2_7ft05"]
 [ext_resource type="PackedScene" uid="uid://fwywgdp4iu8t" path="res://scenes/player.tscn" id="2_olpmc"]
 [ext_resource type="PackedScene" uid="uid://so26u564abu" path="res://scenes/enemy.tscn" id="4_xdvfk"]
-[ext_resource type="Resource" uid="uid://tit4vjyiq8yk" path="res://data/resources/enemies/demon_c.tres" id="5_7ft05"]
-[ext_resource type="Resource" uid="uid://bhax7pgc5ctcr" path="res://data/resources/enemies/ghostfire.tres" id="6_4ag8t"]
+[ext_resource type="Resource" uid="uid://cj06vcn4otiua" path="res://data/resources/enemies/demon_b.tres" id="5_7ft05"]
+[ext_resource type="Resource" uid="uid://d2xvb2eu7b6bu" path="res://data/resources/enemies/blood_monster_a.tres" id="6_4ag8t"]
+[ext_resource type="Resource" uid="uid://ddvi58412ywr7" path="res://data/resources/enemies/blood_monster_b.tres" id="6_dpxgc"]
 
 [node name="Arena" type="Node2D" unique_id=1023943585]
 script = ExtResource("1_xdvfk")
@@ -26,16 +27,36 @@ position = Vector2(7, -21)
 y_sort_enabled = true
 
 [node name="Enemy" parent="WorldObjects/Enemies" unique_id=757742898 instance=ExtResource("4_xdvfk")]
-position = Vector2(85, -32)
-data = ExtResource("5_7ft05")
-
-[node name="Enemy2" parent="WorldObjects/Enemies" unique_id=1224585381 instance=ExtResource("4_xdvfk")]
-position = Vector2(57, -59)
-data = ExtResource("5_7ft05")
-
-[node name="Enemy5" parent="WorldObjects/Enemies" unique_id=1275825018 instance=ExtResource("4_xdvfk")]
-position = Vector2(-63, 50)
+position = Vector2(99, -41)
 data = ExtResource("6_4ag8t")
+
+[node name="Enemy2" parent="WorldObjects/Enemies" unique_id=425954210 instance=ExtResource("4_xdvfk")]
+position = Vector2(93, -93)
+data = ExtResource("6_4ag8t")
+
+[node name="Enemy4" parent="WorldObjects/Enemies" unique_id=874468308 instance=ExtResource("4_xdvfk")]
+position = Vector2(50, -123)
+data = ExtResource("6_4ag8t")
+
+[node name="Enemy5" parent="WorldObjects/Enemies" unique_id=236198907 instance=ExtResource("4_xdvfk")]
+position = Vector2(65, 68)
+data = ExtResource("6_4ag8t")
+
+[node name="Enemy3" parent="WorldObjects/Enemies" unique_id=948407066 instance=ExtResource("4_xdvfk")]
+position = Vector2(102, 10)
+data = ExtResource("6_4ag8t")
+
+[node name="Enemy6" parent="WorldObjects/Enemies" unique_id=811058982 instance=ExtResource("4_xdvfk")]
+position = Vector2(222, -18)
+data = ExtResource("6_dpxgc")
+
+[node name="Enemy7" parent="WorldObjects/Enemies" unique_id=2066055654 instance=ExtResource("4_xdvfk")]
+position = Vector2(217, -70)
+data = ExtResource("6_4ag8t")
+
+[node name="Enemy8" parent="WorldObjects/Enemies" unique_id=1197451646 instance=ExtResource("4_xdvfk")]
+position = Vector2(-89, 44)
+data = ExtResource("5_7ft05")
 
 [node name="ProjectilesAndExplosions" type="Node2D" parent="WorldObjects" unique_id=637739782]
 y_sort_enabled = true

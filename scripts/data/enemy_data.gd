@@ -20,11 +20,8 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var move_speed: float = 60.0
 @export var acceleration: float = 30.0
 @export var max_hp: float = 50.0
-@export var max_stam: float = 10.0
-@export var max_mana: float = 0.0
-@export var hp_rps : float = 0.0
-@export var stam_rps : float = 1.0
-@export var mana_rps : float = 0.5
+@export var max_energy: float = 50.0
+@export var energy_rps: float = 3.0
 
 @export_group("Attack set")
 @export var first_attack: AttackData
@@ -43,3 +40,13 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var has_left_side_sprite: bool = false
 @export var sprite_frames: SpriteFrames
 @export var animation_library: AnimationLibrary
+
+@export_group("Navigation Avoidance")
+@export var uses_avoidance: bool = true
+@export var avoidance_radius: float = 10.0
+@export var avoidance_neighbor_distance: float = 100.0
+@export var avoidance_time_horizon_agents: float = 0.5
+@export_range(0.0, 1.0, 0.05) var avoidance_priority: float = 0.5
+
+@export_group("Combat positioning")
+@export var preferred_slots: Array[Combat_Slots.Slots] = []

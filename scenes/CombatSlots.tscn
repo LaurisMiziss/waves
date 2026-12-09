@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ca7g4i1qchjd6"]
+
+[ext_resource type="Script" uid="uid://cwlambfwvgn3b" path="res://scripts/combat_slots.gd" id="1_l0xr2"]
+
+[node name="CombatSlots" type="Node2D" unique_id=1922724017]
+script = ExtResource("1_l0xr2")
+
+[node name="EastSouth" type="Marker2D" parent="." unique_id=340588789]
+position = Vector2(18, 4)
+
+[node name="EastNorth" type="Marker2D" parent="." unique_id=854792955]
+position = Vector2(18, -4)
+
+[node name="SouthEast" type="Marker2D" parent="." unique_id=1553421293]
+position = Vector2(14, 12)
+
+[node name="South" type="Marker2D" parent="." unique_id=931547213]
+position = Vector2(0, 18)
+
+[node name="SouthWest" type="Marker2D" parent="." unique_id=621365055]
+position = Vector2(-14, 12)
+
+[node name="WestSouth" type="Marker2D" parent="." unique_id=1626676224]
+position = Vector2(-18, 4)
+
+[node name="WestNorth" type="Marker2D" parent="." unique_id=263802635]
+position = Vector2(-18, -4)
+
+[node name="NorthWest" type="Marker2D" parent="." unique_id=1709892863]
+position = Vector2(-14, -12)
+
+[node name="North" type="Marker2D" parent="." unique_id=31680947]
+position = Vector2(0, -18)
+
+[node name="NorthEast" type="Marker2D" parent="." unique_id=638394789]
+position = Vector2(14, -12)

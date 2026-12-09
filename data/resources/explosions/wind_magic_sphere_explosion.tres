@@ -6,31 +6,50 @@
 [ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="3_6qbga"]
 [ext_resource type="Texture2D" uid="uid://ccmmed3gj4bbp" path="res://graphics/effects/shockwave_sphere.png" id="3_g5xsc"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_xmwuc"]
-radius = 23.021729
+[sub_resource type="CircleShape2D" id="CircleShape2D_ykpqe"]
+radius = 8.0
 
 [sub_resource type="Resource" id="Resource_ykpqe"]
 script = ExtResource("1_8q7vi")
-shape = SubResource("CircleShape2D_xmwuc")
+shape = SubResource("CircleShape2D_ykpqe")
+rotation_degrees = 22.5
+skew_degrees = 45.0
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="Resource" id="Resource_q38cu"]
 script = ExtResource("3_6qbga")
+position = Vector2(-1, 0)
+scale = Vector2(1.2, 0.5)
 metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6qbga"]
+radius = 13.0
 
 [sub_resource type="Resource" id="Resource_6qbga"]
 script = ExtResource("1_8q7vi")
-shape = SubResource("CircleShape2D_xmwuc")
+shape = SubResource("CircleShape2D_6qbga")
+rotation_degrees = 22.5
+skew_degrees = 45.0
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ohd0x"]
+radius = 18.0
 
 [sub_resource type="Resource" id="Resource_ohd0x"]
 script = ExtResource("1_8q7vi")
-shape = SubResource("CircleShape2D_xmwuc")
+shape = SubResource("CircleShape2D_ohd0x")
+rotation_degrees = 22.5
+skew_degrees = 45.0
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yfbvp"]
+radius = 23.0
 
 [sub_resource type="Resource" id="Resource_yfbvp"]
 script = ExtResource("1_8q7vi")
-shape = SubResource("CircleShape2D_xmwuc")
+shape = SubResource("CircleShape2D_yfbvp")
+rotation_degrees = 22.5
+skew_degrees = 45.0
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v8gpv"]

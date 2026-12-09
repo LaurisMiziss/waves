@@ -56,7 +56,7 @@ var last_move_direction := Vector2.DOWN
 var can_change_direction := true
 var attack_speed_tween: Tween
 var current_move_speed := 0.0
-var current_hp := 100.0
+var current_hp := 10110.0
 var immunity_left := 0.0
 var dash_tween: Tween
 var current_facing: Vector2 = Vector2.ZERO
