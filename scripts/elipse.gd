@@ -2,13 +2,24 @@ extends Node2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var parent: Node2D
+
+
+func _physics_process(_delta: float) -> void:
+	if parent:
+		global_rotation = parent.global_rotation
+	else:
+		if not is_queued_for_deletion():
+			queue_free()
+
 
 func setup(
 	new_position: Vector2,
 	new_rotation_radians: float,
 	new_sprite_frames: SpriteFrames,
 	new_config: TransformData,
-	new_animation_library: AnimationLibrary
+	new_animation_library: AnimationLibrary,
+	projectile_scene: Area2D
 ) -> void:
 	if (
 		new_sprite_frames == null
@@ -24,6 +35,7 @@ func setup(
 		
 	global_position = new_position
 	global_rotation = new_rotation_radians
+	parent = projectile_scene
 	
 	sprite.sprite_frames = new_sprite_frames
 	sprite.position = new_config.position

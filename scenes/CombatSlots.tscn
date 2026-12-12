@@ -6,31 +6,31 @@
 script = ExtResource("1_l0xr2")
 
 [node name="EastSouth" type="Marker2D" parent="." unique_id=340588789]
-position = Vector2(18, 4)
+position = Vector2(10, 2)
 
 [node name="EastNorth" type="Marker2D" parent="." unique_id=854792955]
-position = Vector2(18, -4)
+position = Vector2(10, -2)
 
 [node name="SouthEast" type="Marker2D" parent="." unique_id=1553421293]
-position = Vector2(14, 12)
+position = Vector2(8, 8)
 
 [node name="South" type="Marker2D" parent="." unique_id=931547213]
-position = Vector2(0, 18)
+position = Vector2(0, 10)
 
 [node name="SouthWest" type="Marker2D" parent="." unique_id=621365055]
-position = Vector2(-14, 12)
+position = Vector2(-8, 8)
 
 [node name="WestSouth" type="Marker2D" parent="." unique_id=1626676224]
-position = Vector2(-18, 4)
+position = Vector2(-10, 2)
 
 [node name="WestNorth" type="Marker2D" parent="." unique_id=263802635]
-position = Vector2(-18, -4)
+position = Vector2(-10, -2)
 
 [node name="NorthWest" type="Marker2D" parent="." unique_id=1709892863]
-position = Vector2(-14, -12)
+position = Vector2(-8, -8)
 
 [node name="North" type="Marker2D" parent="." unique_id=31680947]
-position = Vector2(0, -18)
+position = Vector2(0, -10)
 
 [node name="NorthEast" type="Marker2D" parent="." unique_id=638394789]
-position = Vector2(14, -12)
+position = Vector2(8, -8)

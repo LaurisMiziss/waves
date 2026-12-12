@@ -4,11 +4,13 @@ extends Node2D
 @onready var explosion_scene: PackedScene = preload("res://scenes/explosion.tscn")
 @onready var elipse_scene: PackedScene = preload("res://scenes/elipse.tscn")
 @onready var sphere_scene: PackedScene = preload("res://scenes/sphere.tscn")
+@onready var beam_scene: PackedScene = preload("res://scenes/beam.tscn")
 
 @onready var projectiles_and_explosions: Node2D = $WorldObjects/ProjectilesAndExplosions
 
 func _ready() -> void:
 	$WorldObjects/Enemies/Enemy.shoot.connect(instantiate_projectile)
+	$WorldObjects/Enemies/Enemy.beam.connect(instantiate_beam)
 	$WorldObjects/Player.shoot.connect(instantiate_projectile)
 	$WorldObjects/Player.spawn_sphere.connect(instantiate_sphere)
 
@@ -34,10 +36,10 @@ func instantiate_explosion(
 	explosion.setup(explosion_position, explosion_data)
 
 
-func instantiate_elipse(pos, rot, frames, config, anim_lib) -> void:
+func instantiate_elipse(pos, rot, frames, config, anim_lib, projectile) -> void:
 	var elipse: Node2D = elipse_scene.instantiate() as Node2D
 	projectiles_and_explosions.add_child(elipse)
-	elipse.setup(pos, rot, frames, config, anim_lib)
+	elipse.setup(pos, rot, frames, config, anim_lib, projectile)
 
 
 func instantiate_sphere(
@@ -51,3 +53,13 @@ func instantiate_sphere(
 	sphere.shoot.connect(instantiate_projectile)
 	sphere.explode.connect(instantiate_explosion, CONNECT_DEFERRED)
 	sphere.setup(pos, dir, shooter, sphere_config)
+
+
+func instantiate_beam(
+	pos: Vector2,
+	target_group: StringName,
+	beam_config: BeamData
+) -> void:
+	var beam: Area2D = beam_scene.instantiate() as Area2D
+	projectiles_and_explosions.add_child(beam)
+	beam.setup(pos, target_group, beam_config)

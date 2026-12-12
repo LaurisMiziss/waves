@@ -18,13 +18,11 @@ animations = [{
 }]
 
 [node name="Projectile" type="Area2D" unique_id=933910907]
-z_index = 1
 collision_layer = 0
 script = ExtResource("1_c8fcr")
 metadata/_edit_vertical_guides_ = [-1.0]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1894024466]
-z_index = 1
 sprite_frames = SubResource("SpriteFrames_eedlv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055229286]

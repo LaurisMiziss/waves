@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://k6ks7p4qesku"]
+
+[ext_resource type="Script" uid="uid://etkwcdgr6r2k" path="res://scripts/projectile.gd" id="1_c8fcr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eedlv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ag8t"]
+size = Vector2(14, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fx64a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtq4b"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Projectile" type="Area2D" unique_id=933910907]
+z_index = 1
+collision_layer = 0
+script = ExtResource("1_c8fcr")
+metadata/_edit_vertical_guides_ = [-1.0]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1894024466]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_eedlv")
+animation = &"Projectile"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055229286]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_4ag8t")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=204451636]
+
+[node name="StageProbe" type="ShapeCast2D" parent="." unique_id=1285948768]
+visible = false
+enabled = false
+shape = SubResource("RectangleShape2D_fx64a")
+target_position = Vector2(0, 0)
+
+[node name="DamageTimer" type="Timer" parent="." unique_id=2094472255]
+one_shot = true
+
+[node name="WarningZone" type="AnimatedSprite2D" parent="." unique_id=21064572]
+visible = false
+sprite_frames = SubResource("SpriteFrames_wtq4b")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]

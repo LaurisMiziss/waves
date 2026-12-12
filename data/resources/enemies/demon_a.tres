@@ -73,7 +73,6 @@ metadata/_custom_type_script = "uid://utmx0mbxo21l"
 [sub_resource type="Resource" id="Resource_ab316"]
 script = ExtResource("3_542bd")
 attack_range = 28.0
-stamina_cost = 18.0
 hitboxes = Array[ExtResource("2_2mrbs")]([SubResource("Resource_shcg2"), SubResource("Resource_ile5s")])
 hurtboxes = Array[ExtResource("2_2mrbs")]([SubResource("Resource_wngvu"), SubResource("Resource_pttxt")])
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
@@ -107,38 +106,41 @@ metadata/_custom_type_script = "uid://utmx0mbxo21l"
 script = ExtResource("3_542bd")
 animation = &"Attack_2"
 attack_range = 28.0
-stamina_cost = 20.0
 hitboxes = Array[ExtResource("2_2mrbs")]([SubResource("Resource_vqvmj"), SubResource("Resource_rnc6l")])
 hurtboxes = Array[ExtResource("2_2mrbs")]([SubResource("Resource_pqu4t")])
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6awcb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_otmr2"]
 atlas = ExtResource("3_nbf7w")
 region = Rect2(0, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wjec0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtq4b"]
 atlas = ExtResource("3_nbf7w")
 region = Rect2(100, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_i4rgx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_shcg2"]
 atlas = ExtResource("3_nbf7w")
 region = Rect2(200, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2mchx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6awcb"]
 atlas = ExtResource("3_nbf7w")
 region = Rect2(300, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t3vcr"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjec0"]
 atlas = ExtResource("3_nbf7w")
 region = Rect2(400, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qaulx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4rgx"]
 atlas = ExtResource("3_nbf7w")
 region = Rect2(500, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1f82d"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mchx"]
 atlas = ExtResource("3_nbf7w")
 region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3vcr"]
+atlas = ExtResource("3_nbf7w")
+region = Rect2(700, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lioqc"]
 atlas = ExtResource("4_s4sjv")
@@ -260,6 +262,15 @@ region = Rect2(700, 0, 100, 100)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_otmr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtq4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shcg2")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_6awcb")
 }, {
 "duration": 1.0,
@@ -273,12 +284,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t3vcr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qaulx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1f82d")
 }],
 "loop": 0,
 "name": &"Attack_1",
@@ -408,14 +413,14 @@ display_name = "Cinderknife"
 transform = SubResource("Resource_r52la")
 body_collision = SubResource("Resource_s4sjv")
 default_hurtbox = SubResource("Resource_542bd")
-attack_spacing = 16.0
 move_speed = 70.0
 acceleration = 40.0
-max_stam = 80.0
-stam_rps = 10.0
-mana_rps = 0.0
+max_hp = 70.0
+max_energy = 55.0
+energy_rps = 6.0
 first_attack = SubResource("Resource_ab316")
 second_attack = SubResource("Resource_egso3")
 alternate_with_first_attack = true
 sprite_frames = SubResource("SpriteFrames_fdggr")
 animation_library = ExtResource("1_3bxjo")
+preferred_slots = Array[int]([0, 1, 5, 6])

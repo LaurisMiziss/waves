@@ -11,6 +11,11 @@ signal shoot(
 	projectile_config: ProjectileData,
 	damage: float
 )
+signal beam(
+	pos: Vector2,
+	target_group: StringName,
+	beam_config: BeamData
+)
 
 enum States { IDLE, CHASE, ATTACK, RETREAT, HURT, DEAD }
 enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
@@ -40,9 +45,10 @@ var direction: Vector2
 var last_approach_side: float = -1.0
 var approach_side: float = -1.0
 var offset: Vector2
-var can_change_direction: bool = true
+var can_change_direction := true
 var attack_speed_tween: Tween
 var current_move_speed: float
+var attack_avoidance := false
 
 var recovering_resources := false
 var retreat_requested := false
@@ -59,9 +65,9 @@ var attack_set: Dictionary = {}
 var attack_set_cooldowns: Dictionary = {}
 var last_basic_attack: int = Attacks.NULL
 var active_attack: Attacks = Attacks.NULL
-var hit_player_this_attack: bool = false
+var hit_player_this_attack := false
 
-var hitbox_active: bool = false
+var hitbox_active := false
 var current_hitbox: BoxData
 var current_hurtbox: BoxData
 
@@ -101,23 +107,25 @@ func _ready() -> void:
 	if data.third_attack:
 		attack_set[Attacks.THIRD_ATT] = data.third_attack
 		attack_set_cooldowns[Attacks.THIRD_ATT] = 0.0
-		Helpers.apply_danger_zone_config(
-			wz_dash_base_sprite,
-			data.dash_base_data
-		)
-		Helpers.apply_transform(
-			wz_dash_rotation,
-			data.dash_rotation_data
-		)
-		Helpers.apply_danger_zone_config(
-			wz_dash_arrow_sprite,
-			data.dash_arrow_data
-		)
+		if data.dash_base_data:
+			Helpers.apply_danger_zone_config(
+				wz_dash_base_sprite,
+				data.dash_base_data
+			)
+			Helpers.apply_transform(
+				wz_dash_rotation,
+				data.dash_rotation_data
+			)
+			Helpers.apply_danger_zone_config(
+				wz_dash_arrow_sprite,
+				data.dash_arrow_data
+			)
 		
 	if data.fourth_attack:
 		attack_set[Attacks.FOURTH_ATT] = data.fourth_attack
 		attack_set_cooldowns[Attacks.FOURTH_ATT] = 0.0
-		Helpers.apply_danger_zone_config(wz_aoe_sprite, data.aoe_data)
+		if data.aoe_data:
+			Helpers.apply_danger_zone_config(wz_aoe_sprite, data.aoe_data)
 		
 	nav_agent.radius = data.avoidance_radius
 	nav_agent.neighbor_distance = data.avoidance_neighbor_distance
@@ -249,8 +257,8 @@ func update_velocity(delta: float) -> void:
 
 func move_enemy() -> void:
 	var use_avoidance := (
-		data.uses_avoidance
-		and state in [States.CHASE, States.RETREAT]
+		(data.uses_avoidance and state in [States.CHASE, States.RETREAT])
+		or (state == States.ATTACK and attack_avoidance)
 	)
 	
 	if nav_agent.avoidance_enabled != use_avoidance:
@@ -392,7 +400,7 @@ func handle_resource_recovery(distance: float) -> bool:
 		
 	match data.behavior:
 		EnemyData.CombatBehaviors.BRAWLER:
-			if distance > data.attack_spacing:
+			if distance > 24.0:
 				return false
 				
 		EnemyData.CombatBehaviors.SKIRMISHER:
@@ -449,7 +457,7 @@ func die() -> void:
 	
 	cleanup()
 	if assigned_slot != Combat_Slots.Slots.NULL:
-		combat_slots.releaset_slot(assigned_slot)
+		combat_slots.release_slot(assigned_slot)
 	hurtbox.set_deferred("monitorable", false)
 	path_timer.stop()
 	nav_agent.avoidance_enabled = false
@@ -477,6 +485,7 @@ func cleanup() -> void:
 	disable_monitoring()
 	hide_warning_zone()
 	allow_change_direction()
+	disable_attack_avoidance()
 	animation_player.stop()
 	
 	retreat_requested = false
@@ -551,10 +560,8 @@ func _on_path_timer_timeout() -> void:
 
 
 func update_chase_target() -> void:
-	var spacing := data.attack_spacing
-	
 	if assigned_slot != Combat_Slots.Slots.NULL:
-		var target: Vector2 = combat_slots.get_slot_target(assigned_slot, spacing)
+		var target: Vector2 = combat_slots.get_slot_target(assigned_slot)
 		
 		if not is_wall_at(target) and approach_side == last_approach_side:
 			nav_agent.target_position = target
@@ -565,7 +572,7 @@ func update_chase_target() -> void:
 		
 	var blocked_slots: Array[Combat_Slots.Slots] = []
 	for slot: Combat_Slots.Slots in combat_slots.slots:
-		var slot_target: Vector2 = combat_slots.get_slot_target(slot, spacing)
+		var slot_target: Vector2 = combat_slots.get_slot_target(slot)
 		if is_wall_at(slot_target):
 			blocked_slots.append(slot)
 			
@@ -577,7 +584,7 @@ func update_chase_target() -> void:
 		nav_agent.target_position = global_position
 		return
 		
-	nav_agent.target_position = combat_slots.get_slot_target(assigned_slot, spacing)
+	nav_agent.target_position = combat_slots.get_slot_target(assigned_slot)
 
 
 func is_wall_at(world_position: Vector2) -> bool:
@@ -761,6 +768,28 @@ func reset_hit_player_this_attack() -> void:
 	hit_player_this_attack = false
 
 
+func enable_attack_avoidance() -> void:
+	attack_avoidance = true
+
+
+func disable_attack_avoidance() -> void:
+	attack_avoidance = false
+
+
+func set_airborne(airborne: bool) -> void:
+	collision_shape.set_deferred("disabled", airborne)
+
+
+func call_beam() -> void:
+	var config: BeamData = attack_set[active_attack]["beam"]
+	var facing_sign := -1.0 if sprite.flip_h else 1.0
+	var calc_pos := Vector2(
+		global_position.x + (facing_sign * config.spawn_offset.x),
+		global_position.y + config.spawn_offset.y
+	)
+	beam.emit(calc_pos, &"Player", config)
+
+
 # SETUP FUNCTIONS
 func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
 	attack_set[attack] = {
@@ -774,5 +803,6 @@ func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
 		"y_tolerance": attack_data.y_tolerance,
 		"hitboxes": attack_data.hitboxes,
 		"hurtboxes": attack_data.hurtboxes,
-		"projectile": attack_data.projectile
+		"projectile": attack_data.projectile,
+		"beam": attack_data.beam
 	}

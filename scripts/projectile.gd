@@ -9,7 +9,8 @@ signal projectile_has_elipse(
 	rotation_radians: float,
 	elipse_sprite_frames: SpriteFrames,
 	sprite_data: TransformData,
-	elipse_animation_library: AnimationLibrary
+	elipse_animation_library: AnimationLibrary,
+	projectile: Area2D
 )
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -18,9 +19,10 @@ signal projectile_has_elipse(
 @onready var stage_probe: ShapeCast2D = $StageProbe
 @onready var damage_timer: Timer = $DamageTimer
 @onready var warning_zone: AnimatedSprite2D = $WarningZone
+@onready var player: Node2D
 
+const ROT_SPEED := 0.8
 var damaged_entities: Array = []
-var target_is_player := true
 var current_index: int = -1
 var max_stage: int = -1
 var max_frame: int = -1
@@ -53,6 +55,8 @@ func _physics_process(delta: float) -> void:
 	match projectile_config.behavior:
 		ProjectileData.Behaviors.BEAM:
 			update_beam_growth()
+			rotate_beam(delta)
+			try_beam_damage()
 		ProjectileData.Behaviors.GROUND_HAZARD:
 				update_hazard_growth()
 		_:
@@ -110,12 +114,24 @@ func update_hazard_growth() -> void:
 		enable_monitoring()
 
 
+func rotate_beam(delta) -> void:
+	if not shooter.is_in_group(&"Enemy") or not is_instance_valid(player):
+		return
+		
+	direction = global_position.direction_to(player.global_position)
+	global_rotation = rotate_toward(
+		global_rotation,
+		direction.angle(), 
+		ROT_SPEED * delta
+	)
+
+
 func setup(
-		new_pos: Vector2,
-		new_dir: Vector2,
-		new_shooter: Node2D,
-		new_projectile_config: ProjectileData,
-	) -> void:
+	new_pos: Vector2,
+	new_dir: Vector2,
+	new_shooter: Node2D,
+	new_projectile_config: ProjectileData,
+) -> void:
 	if new_projectile_config == null:
 		push_error("Missing projectile configuration.")
 		queue_free()
@@ -184,7 +200,8 @@ func setup(
 			global_rotation,
 			projectile_config.elipse_sprite_frames,
 			projectile_config.default_elipse_sprite_config,
-			projectile_config.elipse_animation_library
+			projectile_config.elipse_animation_library,
+			self
 		)
 		
 	match projectile_config.behavior:
@@ -193,12 +210,14 @@ func setup(
 				queue_free()
 				return
 				
+			player = get_tree().get_first_node_in_group(&"Player")
+				
 		ProjectileData.Behaviors.GROUND_HAZARD:
 			if not calculate_frames():
 				queue_free()
 				return
 				
-			var warning_frames := warning_zone.sprite_frames
+			var warning_frames := projectile_config.warning_zone_sprite_frames
 			if warning_frames == null or not warning_frames.has_animation(&"Warning_Zone"):
 				push_error("Ground hazard needs a Warning_Zone animation.")
 				queue_free()
@@ -215,7 +234,11 @@ func setup(
 			sprite.stop()
 			sprite.animation = &"Projectile"
 			warning_zone.stop()
+			Helpers.apply_transform(warning_zone, projectile_config.warning_zone_transform)
+			warning_zone.sprite_frames = warning_frames
 			warning_zone.animation = &"Warning_Zone"
+			sprite.z_index = -1
+			sprite.y_sort_enabled = true
 			
 	if (
 		projectile_config.behavior != projectile_config.Behaviors.TRAVELING
@@ -279,12 +302,7 @@ func _on_area_entered(area: Area2D) -> void:
 			target.take_damage(damage)
 			
 		ProjectileData.Behaviors.BEAM:
-			#myb if someone enters then it gets added to the array
-			#and try_beam_damage will be triggered in the setup
-			#it doesnt care is there someone or not it just calls
-			#it just iterates over damaged entities and calls take damage(dmg)
 			damaged_entities.append(target)
-			try_beam_damage()
 			
 		ProjectileData.Behaviors.TRAVELING:
 			impact(target)
@@ -535,9 +553,6 @@ func update_hazard_warning(hazard_frame: int) -> void:
 		var warning_start := eruption_frame - warning_frame_count
 		
 		if hazard_frame >= warning_start and hazard_frame < eruption_frame:
-			print(hazard_frame)
-			print(warning_start)
-			print('a')
 			place_warning(cluster)
 			warning_zone.frame = hazard_frame - warning_start
 			warning_zone.show()

@@ -3,15 +3,61 @@
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="1_cu7x7"]
 [ext_resource type="Script" uid="uid://csq0psmmul4qy" path="res://scripts/data/enemy_data.gd" id="1_o3nil"]
 [ext_resource type="AnimationLibrary" uid="uid://df3dvaqwbin6t" path="res://data/libraries/knight_a_animations.res" id="1_sol3h"]
+[ext_resource type="Script" uid="uid://cyqcd087mws0w" path="res://scripts/data/warning_zone_data.gd" id="2_0cq7o"]
 [ext_resource type="Script" uid="uid://cjgfpws4j0h6v" path="res://scripts/data/attack_data.gd" id="3_3t143"]
+[ext_resource type="Texture2D" uid="uid://c0m1tt8jeadpd" path="res://graphics/warning_zones/oathbound/aoe.png" id="3_w7kp3"]
 [ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="4_inx0n"]
 [ext_resource type="Texture2D" uid="uid://ca12k4dggw8wf" path="res://graphics/entities/enemies/black_knight_a/character_textures/attack_1.png" id="4_rhoq2"]
 [ext_resource type="Texture2D" uid="uid://dbfcbwbrf6ms0" path="res://graphics/entities/enemies/black_knight_a/character_textures/attack_2.png" id="5_j5ltn"]
+[ext_resource type="Texture2D" uid="uid://cuatshatvodyd" path="res://graphics/warning_zones/oathbound/dash_arrow.png" id="5_w7kp3"]
+[ext_resource type="Texture2D" uid="uid://bd1pb7qhoxg18" path="res://graphics/warning_zones/oathbound/dash_base.png" id="6_22w3g"]
 [ext_resource type="Texture2D" uid="uid://4s1krxtu1jx" path="res://graphics/entities/enemies/black_knight_a/character_textures/attack_3.png" id="6_bje74"]
 [ext_resource type="Texture2D" uid="uid://4hu2cltgute7" path="res://graphics/entities/enemies/black_knight_a/character_textures/death.png" id="8_3frd6"]
 [ext_resource type="Texture2D" uid="uid://bbfgd0trcsfp8" path="res://graphics/entities/enemies/black_knight_a/character_textures/hurt.png" id="9_n6yxa"]
 [ext_resource type="Texture2D" uid="uid://c1fvy6ww488yx" path="res://graphics/entities/enemies/black_knight_a/character_textures/idle.png" id="10_0cq7o"]
 [ext_resource type="Texture2D" uid="uid://bx3y0r04kywcm" path="res://graphics/entities/enemies/black_knight_a/character_textures/run.png" id="11_w7kp3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0wcc"]
+atlas = ExtResource("3_w7kp3")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pwtc"]
+atlas = ExtResource("3_w7kp3")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6awcb"]
+atlas = ExtResource("3_w7kp3")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2pwtc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0wcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pwtc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6awcb")
+}],
+"loop": 0,
+"name": &"AOE",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_rogs8"]
+script = ExtResource("4_inx0n")
+position = Vector2(11, 2)
+scale = Vector2(1.4, 1.5)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="Resource" id="Resource_1x4g4"]
+script = ExtResource("2_0cq7o")
+sprite_frames = SubResource("SpriteFrames_2pwtc")
+animation = &"AOE"
+transform = SubResource("Resource_rogs8")
+metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_otmr2"]
 radius = 8.0
@@ -21,6 +67,95 @@ script = ExtResource("1_cu7x7")
 shape = SubResource("CircleShape2D_otmr2")
 position = Vector2(0, -8)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8xre"]
+atlas = ExtResource("5_w7kp3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87och"]
+atlas = ExtResource("5_w7kp3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmvn8"]
+atlas = ExtResource("5_w7kp3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ile5s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8xre")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87och")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmvn8")
+}],
+"loop": 0,
+"name": &"Dash_Arrow",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_2o2d4"]
+script = ExtResource("4_inx0n")
+position = Vector2(6, 0)
+scale = Vector2(0.13, 0.13)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="Resource" id="Resource_shcg2"]
+script = ExtResource("2_0cq7o")
+sprite_frames = SubResource("SpriteFrames_ile5s")
+animation = &"Dash_Arrow"
+transform = SubResource("Resource_2o2d4")
+metadata/_custom_type_script = "uid://cyqcd087mws0w"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rakh"]
+atlas = ExtResource("6_22w3g")
+region = Rect2(0, 0, 42, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbw7h"]
+atlas = ExtResource("6_22w3g")
+region = Rect2(42, 0, 42, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1jvr"]
+atlas = ExtResource("6_22w3g")
+region = Rect2(84, 0, 42, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j0cyh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rakh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbw7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1jvr")
+}],
+"loop": 0,
+"name": &"Dash_Base",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_ogfoh"]
+script = ExtResource("4_inx0n")
+position = Vector2(0, 7)
+scale = Vector2(0.16, 0.16)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="Resource" id="Resource_wtq4b"]
+script = ExtResource("2_0cq7o")
+sprite_frames = SubResource("SpriteFrames_j0cyh")
+animation = &"Dash_Base"
+transform = SubResource("Resource_ogfoh")
+metadata/_custom_type_script = "uid://cyqcd087mws0w"
+
+[sub_resource type="Resource" id="Resource_s1ycm"]
+script = ExtResource("4_inx0n")
+scale = Vector2(25, 25)
+metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rhoq2"]
 radius = 7.0
@@ -32,8 +167,100 @@ shape = SubResource("CapsuleShape2D_rhoq2")
 position = Vector2(1, -10)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cq7o"]
+size = Vector2(50.000023, 32.000015)
+
+[sub_resource type="Resource" id="Resource_im60y"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_0cq7o")
+position = Vector2(24, -16)
+skew_degrees = 16.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7kp3"]
+size = Vector2(48.000023, 10.000004)
+
+[sub_resource type="Resource" id="Resource_w7kp3"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_w7kp3")
+position = Vector2(25, -7)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22w3g"]
+size = Vector2(48.000023, 12.000005)
+
+[sub_resource type="Resource" id="Resource_22w3g"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_22w3g")
+position = Vector2(26, -8)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8xre"]
+size = Vector2(38.00002, 12.000005)
+
+[sub_resource type="Resource" id="Resource_k8xre"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_k8xre")
+position = Vector2(45, -8)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0cq7o"]
+radius = 7.0
+height = 18.0
+
+[sub_resource type="Resource" id="Resource_87och"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("CapsuleShape2D_0cq7o")
+position = Vector2(1, -9)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
 [sub_resource type="Resource" id="Resource_j5ltn"]
 script = ExtResource("3_3t143")
+attack_range = 50.0
+cooldown = 2.8
+energy_cost = 22.0
+y_tolerance = 14.0
+hitboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_im60y"), SubResource("Resource_w7kp3"), SubResource("Resource_22w3g"), SubResource("Resource_k8xre")])
+hurtboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_87och")])
+metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wtq4b"]
+radius = 44.0
+
+[sub_resource type="Resource" id="Resource_ci45d"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("CircleShape2D_wtq4b")
+position = Vector2(10, 1)
+rotation_degrees = 19.2
+skew_degrees = 51.6
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_22w3g"]
+radius = 44.0
+
+[sub_resource type="Resource" id="Resource_liak2"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("CircleShape2D_22w3g")
+position = Vector2(10, 1)
+rotation_degrees = 19.2
+skew_degrees = 51.6
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_31k22"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("CapsuleShape2D_0cq7o")
+position = Vector2(1, -9)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_3lhxc"]
+script = ExtResource("3_3t143")
+animation = &"Attack_4"
+attack_range = 46.0
+cooldown = 20.0
+energy_cost = 48.0
+y_tolerance = 16.0
+hitboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_ci45d"), SubResource("Resource_liak2")])
+hurtboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_31k22")])
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s1ycm"]
@@ -550,6 +777,89 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_0cq7o"]
+radius = 19.64689
+
+[sub_resource type="Resource" id="Resource_3rakh"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("CircleShape2D_0cq7o")
+position = Vector2(18, -21)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87och"]
+size = Vector2(20.000011, 24.000011)
+
+[sub_resource type="Resource" id="Resource_y1jvr"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_87och")
+position = Vector2(15, 2)
+skew_degrees = 15.5
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmvn8"]
+size = Vector2(34.688667, 24.000011)
+
+[sub_resource type="Resource" id="Resource_vbw7h"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_rmvn8")
+position = Vector2(-5, 0)
+skew_degrees = 19.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w7kp3"]
+radius = 16.000008
+
+[sub_resource type="Resource" id="Resource_otmr2"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("CircleShape2D_w7kp3")
+position = Vector2(-2, -27)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2o2d4"]
+size = Vector2(52.000023, 16.00001)
+
+[sub_resource type="Resource" id="Resource_j0cyh"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_2o2d4")
+position = Vector2(51, -10)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rakh"]
+size = Vector2(38.000023, 28.00002)
+
+[sub_resource type="Resource" id="Resource_b4isc"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_3rakh")
+position = Vector2(42, -11)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3lhxc"]
+size = Vector2(38.000023, 14.0000105)
+
+[sub_resource type="Resource" id="Resource_ni0qc"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("RectangleShape2D_3lhxc")
+position = Vector2(40, -11)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_0cq7o"]
+script = ExtResource("1_cu7x7")
+shape = SubResource("CapsuleShape2D_0cq7o")
+position = Vector2(1, -9)
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_rmvn8"]
+script = ExtResource("3_3t143")
+animation = &"Attack_3"
+attack_range = 80.0
+cooldown = 3.6
+min_attack_range = 40.0
+energy_cost = 30.0
+y_tolerance = 18.0
+hitboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_3rakh"), SubResource("Resource_y1jvr"), SubResource("Resource_vbw7h"), SubResource("Resource_otmr2"), SubResource("Resource_j0cyh"), SubResource("Resource_b4isc"), SubResource("Resource_ni0qc")])
+hurtboxes = Array[ExtResource("1_cu7x7")]([SubResource("Resource_0cq7o")])
+metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
+
 [sub_resource type="Resource" id="Resource_0bjys"]
 script = ExtResource("4_inx0n")
 position = Vector2(0, -11)
@@ -563,12 +873,20 @@ weight = 2
 transform = SubResource("Resource_0bjys")
 body_collision = SubResource("Resource_w8i8w")
 default_hurtbox = SubResource("Resource_w4m83")
-attack_spacing = 52.0
-move_speed = 50.0
-max_stam = 140.0
-max_mana = 50.0
-stam_rps = 25.0
-mana_rps = 3.5
+move_speed = 70.0
+acceleration = 40.0
+max_hp = 140.0
+max_energy = 80.0
+energy_rps = 8.0
 first_attack = SubResource("Resource_j5ltn")
+third_attack = SubResource("Resource_rmvn8")
+fourth_attack = SubResource("Resource_3lhxc")
+dash_base_data = SubResource("Resource_wtq4b")
+dash_rotation_data = SubResource("Resource_s1ycm")
+dash_arrow_data = SubResource("Resource_shcg2")
+aoe_data = SubResource("Resource_1x4g4")
 sprite_frames = SubResource("SpriteFrames_40l06")
 animation_library = ExtResource("1_sol3h")
+avoidance_radius = 16.0
+avoidance_neighbor_distance = 120.0
+preferred_slots = Array[int]([0, 1, 5, 6])

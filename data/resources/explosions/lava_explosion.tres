@@ -6,40 +6,49 @@
 [ext_resource type="Script" uid="uid://nbxtb5ai7ufp" path="res://scripts/data/explosion_data.gd" id="2_w4sru"]
 [ext_resource type="Texture2D" uid="uid://cnvj7cudxwdn1" path="res://graphics/effects/explosion_lava_frames.png" id="3_78jgn"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_35018"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_bveeh"]
 radius = 8.0
 
 [sub_resource type="Resource" id="Resource_n1bj3"]
 script = ExtResource("1_35018")
-shape = SubResource("CircleShape2D_35018")
+shape = SubResource("CircleShape2D_bveeh")
+rotation_degrees = -27.7
+skew_degrees = -34.0
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="Resource" id="Resource_c0r01"]
 script = ExtResource("2_78jgn")
+scale = Vector2(1.4, 0.8)
 metadata/_custom_type_script = "uid://c802bcoenahic"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_w4sru"]
-radius = 23.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_c0r01"]
+radius = 14.0
 
 [sub_resource type="Resource" id="Resource_nfeox"]
 script = ExtResource("1_35018")
-shape = SubResource("CircleShape2D_w4sru")
-metadata/_custom_type_script = "uid://utmx0mbxo21l"
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_78jgn"]
-radius = 30.016663
-
-[sub_resource type="Resource" id="Resource_aw4cw"]
-script = ExtResource("1_35018")
-shape = SubResource("CircleShape2D_78jgn")
+shape = SubResource("CircleShape2D_c0r01")
+rotation_degrees = -27.7
+skew_degrees = -34.0
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qv57u"]
-radius = 18.0
+radius = 22.0
+
+[sub_resource type="Resource" id="Resource_aw4cw"]
+script = ExtResource("1_35018")
+shape = SubResource("CircleShape2D_qv57u")
+rotation_degrees = -27.7
+skew_degrees = -34.0
+metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_78jgn"]
+radius = 28.0
 
 [sub_resource type="Resource" id="Resource_hbmxj"]
 script = ExtResource("1_35018")
-shape = SubResource("CircleShape2D_qv57u")
+shape = SubResource("CircleShape2D_78jgn")
+rotation_degrees = -27.7
+skew_degrees = -34.0
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qv57u"]

@@ -24,29 +24,29 @@ shape = SubResource("CircleShape2D_k2vsv")
 position = Vector2(0, -6)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qnsj2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrm80"]
 atlas = ExtResource("4_uvim2")
-region = Rect2(0, 0, 724, 724)
+region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4cfkj"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ile5s"]
 atlas = ExtResource("4_uvim2")
-region = Rect2(724, 0, 724, 724)
+region = Rect2(64, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ro6l3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1x4g4"]
 atlas = ExtResource("4_uvim2")
-region = Rect2(1448, 0, 724, 724)
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cxkxm"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qnsj2")
+"texture": SubResource("AtlasTexture_wrm80")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4cfkj")
+"texture": SubResource("AtlasTexture_ile5s")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ro6l3")
+"texture": SubResource("AtlasTexture_1x4g4")
 }],
 "loop": 0,
 "name": &"Dash_Arrow",
@@ -55,8 +55,8 @@ animations = [{
 
 [sub_resource type="Resource" id="Resource_migq7"]
 script = ExtResource("3_k46db")
-position = Vector2(60, -3)
-scale = Vector2(0.12, 0.12)
+position = Vector2(6, 0)
+scale = Vector2(0.13, 0.13)
 metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="Resource" id="Resource_1sbb5"]
@@ -66,29 +66,29 @@ animation = &"Dash_Arrow"
 transform = SubResource("Resource_migq7")
 metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_k2vsv"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtq4b"]
 atlas = ExtResource("4_2i1sy")
-region = Rect2(0, 0, 580, 670)
+region = Rect2(0, 0, 42, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uvim2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
 atlas = ExtResource("4_2i1sy")
-region = Rect2(580, 0, 580, 670)
+region = Rect2(42, 0, 42, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_un08e"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0wcc"]
 atlas = ExtResource("4_2i1sy")
-region = Rect2(1160, 0, 580, 670)
+region = Rect2(84, 0, 42, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hurhb"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_k2vsv")
+"texture": SubResource("AtlasTexture_wtq4b")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uvim2")
+"texture": SubResource("AtlasTexture_j0cyh")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_un08e")
+"texture": SubResource("AtlasTexture_g0wcc")
 }],
 "loop": 0,
 "name": &"Dash_Base",
@@ -97,8 +97,8 @@ animations = [{
 
 [sub_resource type="Resource" id="Resource_4fukp"]
 script = ExtResource("3_k46db")
-position = Vector2(0, 4)
-scale = Vector2(0.01, 0.01)
+position = Vector2(0, 6)
+scale = Vector2(0.13, 0.13)
 metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="Resource" id="Resource_johgy"]
@@ -107,6 +107,11 @@ sprite_frames = SubResource("SpriteFrames_hurhb")
 animation = &"Dash_Base"
 transform = SubResource("Resource_4fukp")
 metadata/_custom_type_script = "uid://cyqcd087mws0w"
+
+[sub_resource type="Resource" id="Resource_46mya"]
+script = ExtResource("3_k46db")
+scale = Vector2(25, 25)
+metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k2vsv"]
 radius = 5.0
@@ -163,7 +168,8 @@ metadata/_custom_type_script = "uid://utmx0mbxo21l"
 script = ExtResource("5_k2vsv")
 attack_range = 32.0
 cooldown = 1.4
-stamina_cost = 30.0
+energy_cost = 14.0
+y_tolerance = 12.0
 hitboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_ysqct"), SubResource("Resource_sldb5")])
 hurtboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_v11en"), SubResource("Resource_dil5d")])
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
@@ -538,8 +544,8 @@ attack_range = 70.0
 cooldown = 2.0
 minimal_speed = 45.0
 min_attack_range = 40.0
-stamina_cost = 50.0
-y_tolerance = 20.0
+energy_cost = 28.0
+y_tolerance = 26.0
 hitboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_mau4b"), SubResource("Resource_5tr4f")])
 hurtboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_440y5"), SubResource("Resource_ogre6"), SubResource("Resource_cxkxm"), SubResource("Resource_oq3vj")])
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
@@ -553,19 +559,21 @@ metadata/_custom_type_script = "uid://c802bcoenahic"
 script = ExtResource("2_teg20")
 display_name = "Cindermaw"
 behavior = 2
-weight = 0
 transform = SubResource("Resource_md484")
 body_collision = SubResource("Resource_uvim2")
 default_hurtbox = SubResource("Resource_k2vsv")
-attack_spacing = 16.0
 move_speed = 110.0
 acceleration = 80.0
-max_stam = 110.0
-stam_rps = 13.0
-mana_rps = 0.0
+max_hp = 75.0
+max_energy = 60.0
+energy_rps = 7.0
 first_attack = SubResource("Resource_knchs")
 third_attack = SubResource("Resource_xmwuc")
 dash_base_data = SubResource("Resource_johgy")
+dash_rotation_data = SubResource("Resource_46mya")
 dash_arrow_data = SubResource("Resource_1sbb5")
 sprite_frames = SubResource("SpriteFrames_m1mhg")
 animation_library = ExtResource("1_26l3p")
+avoidance_radius = 14.0
+avoidance_priority = 0.6
+preferred_slots = Array[int]([0, 1, 5, 7])

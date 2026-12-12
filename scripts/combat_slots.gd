@@ -8,43 +8,43 @@ enum Slots {
 var slots: Dictionary = {
 	Slots.EAST_SOUTH: {
 		"members": 0,
-		"position": Vector2(18.0, 4.0)
+		"position": Vector2(10.0, 2.0)
 	},
 	Slots.EAST_NORTH: {
 		"members": 0,
-		"position": Vector2(18.0, -4.0)
+		"position": Vector2(10.0, -2.0)
 	},
 	Slots.SOUTH_EAST: {
 		"members": 0,
-		"position": Vector2(14.0, 12.0)
+		"position": Vector2(8.0, 8.0)
 	},
 	Slots.SOUTH: {
 		"members": 0,
-		"position": Vector2(0.0, 18.0)
+		"position": Vector2(0.0, 10.0)
 	},
 	Slots.SOUTH_WEST: {
 		"members": 0,
-		"position": Vector2(-14.0, 12.0)
+		"position": Vector2(-8.0, 8.0)
 	},
 	Slots.WEST_SOUTH: {
 		"members": 0,
-		"position": Vector2(-18.0, 4.0)
+		"position": Vector2(-10.0, 2.0)
 	},
 	Slots.WEST_NORTH: {
 		"members": 0,
-		"position": Vector2(-18.0, -4.0)
+		"position": Vector2(-10.0, -2.0)
 	},
 	Slots.NORTH_WEST: {
 		"members": 0,
-		"position": Vector2(-14.0, -12.0)
+		"position": Vector2(-8.0, -8.0)
 	},
 	Slots.NORTH: {
 		"members": 0,
-		"position": Vector2(0.0, -18.0)
+		"position": Vector2(0.0, -10.0)
 	},
 	Slots.NORTH_EAST: {
 		"members": 0,
-		"position": Vector2(14.0, -12.0)
+		"position": Vector2(8.0, -8.0)
 	},
 }
 
@@ -75,7 +75,7 @@ func claim_slot(
 		var score := approach_direction.dot(offset.normalized())
 		
 		if slot in preferred:
-			score += 0.35
+			score += 12.5
 			
 		if (
 			best_slot == Slots.NULL
@@ -92,6 +92,6 @@ func claim_slot(
 	return best_slot
 
 
-func get_slot_target(slot: Slots, spacing: float) -> Vector2:
+func get_slot_target(slot: Slots) -> Vector2:
 	var offset: Vector2 = slots[slot]["position"]
-	return to_global(offset.normalized() * spacing)
+	return to_global(offset)

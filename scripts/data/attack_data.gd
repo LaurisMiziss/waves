@@ -17,7 +17,7 @@ var energy_cost: float = 10.0
 
 @export_group("Alignment")
 @export var requires_vertical_alignment: bool = true
-@export var y_tolerance: float = 8.0
+@export var y_tolerance: float = 10.0
 
 @export_group("Collision")
 @export var hitboxes: Array[BoxData] = []
@@ -25,3 +25,6 @@ var energy_cost: float = 10.0
 
 @export_group("Projectile")
 @export var projectile: ProjectileData
+
+@export_group("Beam")
+@export var beam: BeamData

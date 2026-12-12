@@ -25,6 +25,8 @@ enum SwordResponses { SHATTER, REFLECT, RECOIL_PLAYER }
 @export var elipse_animation_library: AnimationLibrary
 
 @export_group("Ground hazard warning")
+@export var warning_zone_sprite_frames: SpriteFrames
+@export var warning_zone_transform: TransformData
 @export var cluster_eruption_frames: Array[int] = []
 @export var first_crack_px: Vector2 = Vector2.ZERO
 @export var cluster_spacing_px: float = 0.0

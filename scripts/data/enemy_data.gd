@@ -14,7 +14,6 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var transform: TransformData
 @export var body_collision: BoxData
 @export var default_hurtbox: BoxData
-@export var attack_spacing: float = 22.0
 
 @export_group("Stats")
 @export var move_speed: float = 60.0
