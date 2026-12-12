@@ -1,35 +1,66 @@
 [gd_scene format=3 uid="uid://cusydx36gcvkl"]
 
 [ext_resource type="Script" uid="uid://drvpt0uw0mlri" path="res://scripts/beam.gd" id="1_5ijbd"]
+[ext_resource type="Texture2D" uid="uid://b3fruyu2qsmbt" path="res://graphics/warning_zones/oathbound/beam.png" id="4_bawts"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_hl8vi"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_daiji"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xmwuc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbeww"]
+atlas = ExtResource("4_bawts")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0ut3"]
+atlas = ExtResource("4_bawts")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pablb"]
+atlas = ExtResource("4_bawts")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a06w7"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbeww")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0ut3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pablb")
+}],
 "loop": 0,
-"name": &"default",
+"name": &"Beam_Warning",
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_xmwuc"]
-radius = 13.159715
-
 [node name="Beam" type="Area2D" unique_id=1808964427]
 collision_layer = 0
-collision_mask = 0
+collision_mask = 96
 script = ExtResource("1_5ijbd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1798257969]
 z_index = 1
-scale = Vector2(1.5, 1.5)
-sprite_frames = SubResource("SpriteFrames_hl8vi")
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_daiji")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1820184974]
 z_index = 1
-position = Vector2(-4, 8)
-rotation = 0.43633232
-skew = 0.6632251
+position = Vector2(0, -1)
+rotation = 0.40142572
+skew = 0.7766715
 shape = SubResource("CircleShape2D_xmwuc")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=928286049]
+
+[node name="WarningZone" type="AnimatedSprite2D" parent="." unique_id=2097539450]
+visible = false
+z_index = -1
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_a06w7")
+animation = &"Beam_Warning"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

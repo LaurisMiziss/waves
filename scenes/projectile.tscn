@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://etkwcdgr6r2k" path="res://scripts/projectile.gd" id="1_c8fcr"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_eedlv"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_r138y"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ag8t"]
-size = Vector2(14, 2)
+[sub_resource type="CircleShape2D" id="CircleShape2D_3sih5"]
+radius = 3.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fx64a"]
 
@@ -23,11 +23,13 @@ script = ExtResource("1_c8fcr")
 metadata/_edit_vertical_guides_ = [-1.0]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1894024466]
-sprite_frames = SubResource("SpriteFrames_eedlv")
+position = Vector2(30, 0)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_r138y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2055229286]
-position = Vector2(0, -0.5)
-shape = SubResource("RectangleShape2D_4ag8t")
+position = Vector2(32, -0.5)
+shape = SubResource("CircleShape2D_3sih5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=204451636]
 
@@ -43,6 +45,8 @@ one_shot = true
 [node name="WarningZone" type="AnimatedSprite2D" parent="." unique_id=21064572]
 visible = false
 sprite_frames = SubResource("SpriteFrames_wtq4b")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1351515718]
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

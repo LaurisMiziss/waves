@@ -20,6 +20,8 @@ signal projectile_has_elipse(
 @onready var damage_timer: Timer = $DamageTimer
 @onready var warning_zone: AnimatedSprite2D = $WarningZone
 @onready var player: Node2D
+@onready var screen_notifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
+
 
 const ROT_SPEED := 0.8
 var damaged_entities: Array = []
@@ -51,7 +53,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not flying or impacted:
 		return
-		
+	if screen_notifier.is_on_screen():
+		print("Projectile")
+	else:
+		print("Null")
 	match projectile_config.behavior:
 		ProjectileData.Behaviors.BEAM:
 			update_beam_growth()

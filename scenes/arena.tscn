@@ -5,6 +5,24 @@
 [ext_resource type="PackedScene" uid="uid://fwywgdp4iu8t" path="res://scenes/player.tscn" id="2_olpmc"]
 [ext_resource type="PackedScene" uid="uid://so26u564abu" path="res://scenes/enemy.tscn" id="4_xdvfk"]
 [ext_resource type="Resource" uid="uid://b46mf4dbxs0lk" path="res://data/resources/enemies/warlock.tres" id="5_7ft05"]
+[ext_resource type="Resource" uid="uid://d2xvb2eu7b6bu" path="res://data/resources/enemies/blood_monster_a.tres" id="5_dpxgc"]
+[ext_resource type="Resource" uid="uid://cfe7wjv75otww" path="res://data/resources/enemies/knight_c.tres" id="6_4ag8t"]
+[ext_resource type="Resource" uid="uid://ddvi58412ywr7" path="res://data/resources/enemies/blood_monster_b.tres" id="6_oexds"]
+[ext_resource type="Resource" uid="uid://dqmeys2flecyd" path="res://data/resources/enemies/knight_a.tres" id="7_dpxgc"]
+[ext_resource type="Resource" uid="uid://bd5fygccx34yf" path="res://data/resources/enemies/demoness_b.tres" id="7_naajo"]
+[ext_resource type="Resource" uid="uid://bwhoy5x8mslqx" path="res://data/resources/enemies/demon_a.tres" id="8_oexds"]
+[ext_resource type="Resource" uid="uid://cj06vcn4otiua" path="res://data/resources/enemies/demon_b.tres" id="9_8vbsj"]
+[ext_resource type="Resource" uid="uid://tit4vjyiq8yk" path="res://data/resources/enemies/demon_c.tres" id="10_xsx6r"]
+[ext_resource type="Resource" uid="uid://b2s30a74t8w5m" path="res://data/resources/enemies/demon_d.tres" id="11_ixwup"]
+[ext_resource type="Resource" uid="uid://csgboue06tatf" path="res://data/resources/enemies/demon_e.tres" id="12_a43o1"]
+[ext_resource type="Resource" uid="uid://c6pvg6mriw82f" path="res://data/resources/enemies/eyeball_a.tres" id="13_ow1aj"]
+[ext_resource type="Resource" uid="uid://bs3x82hnegv08" path="res://data/resources/enemies/flame_golem.tres" id="14_ixwup"]
+[ext_resource type="Resource" uid="uid://bhax7pgc5ctcr" path="res://data/resources/enemies/ghostfire.tres" id="15_a43o1"]
+[ext_resource type="Resource" uid="uid://ch6kensuba1e7" path="res://data/resources/enemies/hellbat_a.tres" id="16_a43o1"]
+[ext_resource type="Resource" uid="uid://c1724q07o2i8g" path="res://data/resources/enemies/hellhound.tres" id="17_ow1aj"]
+[ext_resource type="Resource" uid="uid://cjklkm2id2rgf" path="res://data/resources/enemies/knight_b.tres" id="19_7wjmx"]
+[ext_resource type="Resource" uid="uid://bovjef3jy6lnj" path="res://data/resources/enemies/lava_slime.tres" id="21_htucp"]
+[ext_resource type="Resource" uid="uid://blg0u428l0ys0" path="res://data/resources/enemies/minotaur.tres" id="22_4cf4i"]
 
 [node name="Arena" type="Node2D" unique_id=1023943585]
 script = ExtResource("1_xdvfk")
@@ -25,7 +43,82 @@ position = Vector2(7, -21)
 y_sort_enabled = true
 
 [node name="Enemy" parent="WorldObjects/Enemies" unique_id=757742898 instance=ExtResource("4_xdvfk")]
-position = Vector2(115, -6)
+position = Vector2(-115, -58)
+data = ExtResource("5_dpxgc")
+
+[node name="Enemy2" parent="WorldObjects/Enemies" unique_id=1452990175 instance=ExtResource("4_xdvfk")]
+position = Vector2(-71, -75)
+data = ExtResource("6_oexds")
+
+[node name="Enemy3" parent="WorldObjects/Enemies" unique_id=1602675798 instance=ExtResource("4_xdvfk")]
+position = Vector2(-32, -83)
+
+[node name="Enemy4" parent="WorldObjects/Enemies" unique_id=419720255 instance=ExtResource("4_xdvfk")]
+position = Vector2(42, -60)
+data = ExtResource("7_naajo")
+
+[node name="Enemy5" parent="WorldObjects/Enemies" unique_id=1639426837 instance=ExtResource("4_xdvfk")]
+position = Vector2(78, -91)
+data = ExtResource("8_oexds")
+
+[node name="Enemy6" parent="WorldObjects/Enemies" unique_id=1928437036 instance=ExtResource("4_xdvfk")]
+position = Vector2(116, -83)
+data = ExtResource("9_8vbsj")
+
+[node name="Enemy7" parent="WorldObjects/Enemies" unique_id=819265608 instance=ExtResource("4_xdvfk")]
+position = Vector2(139, -57)
+data = ExtResource("10_xsx6r")
+
+[node name="Enemy8" parent="WorldObjects/Enemies" unique_id=974582833 instance=ExtResource("4_xdvfk")]
+position = Vector2(116, -83)
+data = ExtResource("11_ixwup")
+
+[node name="Enemy9" parent="WorldObjects/Enemies" unique_id=1527070174 instance=ExtResource("4_xdvfk")]
+position = Vector2(-98, -97)
+data = ExtResource("12_a43o1")
+
+[node name="Enemy10" parent="WorldObjects/Enemies" unique_id=879360789 instance=ExtResource("4_xdvfk")]
+position = Vector2(-50, -119)
+data = ExtResource("13_ow1aj")
+
+[node name="Enemy11" parent="WorldObjects/Enemies" unique_id=495382001 instance=ExtResource("4_xdvfk")]
+position = Vector2(11, -103)
+data = ExtResource("14_ixwup")
+
+[node name="Enemy12" parent="WorldObjects/Enemies" unique_id=32713672 instance=ExtResource("4_xdvfk")]
+position = Vector2(88, -35)
+data = ExtResource("15_a43o1")
+
+[node name="Enemy13" parent="WorldObjects/Enemies" unique_id=1763999919 instance=ExtResource("4_xdvfk")]
+position = Vector2(116, -16)
+data = ExtResource("16_a43o1")
+
+[node name="Enemy14" parent="WorldObjects/Enemies" unique_id=1261042509 instance=ExtResource("4_xdvfk")]
+position = Vector2(-86, -26)
+data = ExtResource("17_ow1aj")
+
+[node name="Enemy15" parent="WorldObjects/Enemies" unique_id=1961427955 instance=ExtResource("4_xdvfk")]
+position = Vector2(-34, -16)
+data = ExtResource("7_dpxgc")
+
+[node name="Enemy16" parent="WorldObjects/Enemies" unique_id=105479145 instance=ExtResource("4_xdvfk")]
+position = Vector2(-75, 20)
+data = ExtResource("19_7wjmx")
+
+[node name="Enemy17" parent="WorldObjects/Enemies" unique_id=644382981 instance=ExtResource("4_xdvfk")]
+position = Vector2(42, 56)
+data = ExtResource("6_4ag8t")
+
+[node name="Enemy18" parent="WorldObjects/Enemies" unique_id=411304541 instance=ExtResource("4_xdvfk")]
+position = Vector2(-28, 55)
+data = ExtResource("21_htucp")
+
+[node name="Enemy19" parent="WorldObjects/Enemies" unique_id=1770539483 instance=ExtResource("4_xdvfk")]
+position = Vector2(95, 55)
+data = ExtResource("22_4cf4i")
+
+[node name="Enemy20" parent="WorldObjects/Enemies" unique_id=428950429 instance=ExtResource("4_xdvfk")]
+position = Vector2(117, 21)
 data = ExtResource("5_7ft05")
 
 [node name="ProjectilesAndExplosions" type="Node2D" parent="WorldObjects" unique_id=637739782]

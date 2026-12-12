@@ -13,7 +13,7 @@ signal shoot(
 )
 signal beam(
 	pos: Vector2,
-	target_group: StringName,
+	caster: Node2D,
 	beam_config: BeamData
 )
 
@@ -783,11 +783,19 @@ func set_airborne(airborne: bool) -> void:
 func call_beam() -> void:
 	var config: BeamData = attack_set[active_attack]["beam"]
 	var facing_sign := -1.0 if sprite.flip_h else 1.0
-	var calc_pos := Vector2(
-		global_position.x + (facing_sign * config.spawn_offset.x),
-		global_position.y + config.spawn_offset.y
-	)
-	beam.emit(calc_pos, &"Player", config)
+	match config.behaviour:
+		config.BeamBehaviours.OFFSET:
+			var calc_pos := Vector2(
+				global_position.x + (facing_sign * config.spawn_offset.x),
+				global_position.y + config.spawn_offset.y
+			)
+			beam.emit(calc_pos, self, config)
+		config.BeamBehaviours.TARGET:
+			var calc_pos := Vector2(
+				player.global_position.x + (facing_sign * config.spawn_offset.x),
+				player.global_position.y + config.spawn_offset.y
+			)
+			beam.emit(calc_pos, self, config)
 
 
 # SETUP FUNCTIONS

@@ -11,6 +11,12 @@ extends Node2D
 func _ready() -> void:
 	$WorldObjects/Enemies/Enemy.shoot.connect(instantiate_projectile)
 	$WorldObjects/Enemies/Enemy.beam.connect(instantiate_beam)
+	#$WorldObjects/Enemies/Enemy2.shoot.connect(instantiate_projectile)
+	#$WorldObjects/Enemies/Enemy2.beam.connect(instantiate_beam)
+	#$WorldObjects/Enemies/Enemy3.shoot.connect(instantiate_projectile)
+	#$WorldObjects/Enemies/Enemy3.beam.connect(instantiate_beam)
+	#$WorldObjects/Enemies/Enemy4.shoot.connect(instantiate_projectile)
+	#$WorldObjects/Enemies/Enemy4.beam.connect(instantiate_beam)
 	$WorldObjects/Player.shoot.connect(instantiate_projectile)
 	$WorldObjects/Player.spawn_sphere.connect(instantiate_sphere)
 
@@ -57,9 +63,9 @@ func instantiate_sphere(
 
 func instantiate_beam(
 	pos: Vector2,
-	target_group: StringName,
+	caster: Node2D,
 	beam_config: BeamData
 ) -> void:
 	var beam: Area2D = beam_scene.instantiate() as Area2D
 	projectiles_and_explosions.add_child(beam)
-	beam.setup(pos, target_group, beam_config)
+	beam.setup(pos, caster, beam_config)

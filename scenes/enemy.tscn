@@ -4,8 +4,10 @@
 [ext_resource type="Resource" uid="uid://d4m3nlfeq3p1y" path="res://data/resources/enemies/demoness_a.tres" id="2_8qclf"]
 [ext_resource type="Texture2D" uid="uid://5tkg8ncwtk4o" path="res://graphics/entities/enemies/warlock/character_textures/attack_1.png" id="3_w8i8w"]
 [ext_resource type="Texture2D" uid="uid://cxtcbi7538hjf" path="res://graphics/entities/enemies/warlock/character_textures/attack_2.png" id="4_otmr2"]
+[ext_resource type="Texture2D" uid="uid://ccn27ks1boqpf" path="res://graphics/entities/enemies/warlock/character_textures/attack_3.png" id="5_j0cyh"]
 [ext_resource type="Texture2D" uid="uid://bw0aa18tnb2sd" path="res://graphics/entities/enemies/warlock/character_textures/death.png" id="5_wtq4b"]
 [ext_resource type="Texture2D" uid="uid://cdlw6g55u3tnb" path="res://graphics/entities/enemies/warlock/character_textures/hurt.png" id="6_j0cyh"]
+[ext_resource type="Texture2D" uid="uid://dmp3yjm8fs83k" path="res://graphics/entities/enemies/warlock/character_textures/attack_4.png" id="6_wtq4b"]
 [ext_resource type="Texture2D" uid="uid://bduv8mrki0mqw" path="res://graphics/entities/enemies/warlock/character_textures/idle.png" id="7_g0wcc"]
 [ext_resource type="Texture2D" uid="uid://k2i6fga30dgs" path="res://graphics/entities/enemies/warlock/character_textures/run.png" id="8_s1ycm"]
 [ext_resource type="Texture2D" uid="uid://kulab2xyijt" path="res://graphics/warning_zones/hellbeasts/dash_arrow.png" id="10_otmr2"]
@@ -62,6 +64,54 @@ region = Rect2(400, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a4kxl"]
 atlas = ExtResource("4_otmr2")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1ycm"]
+atlas = ExtResource("5_j0cyh")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shcg2"]
+atlas = ExtResource("5_j0cyh")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rogs8"]
+atlas = ExtResource("5_j0cyh")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjec0"]
+atlas = ExtResource("5_j0cyh")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4rgx"]
+atlas = ExtResource("5_j0cyh")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mchx"]
+atlas = ExtResource("5_j0cyh")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
+atlas = ExtResource("6_wtq4b")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3vcr"]
+atlas = ExtResource("6_wtq4b")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaulx"]
+atlas = ExtResource("6_wtq4b")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f82d"]
+atlas = ExtResource("6_wtq4b")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lioqc"]
+atlas = ExtResource("6_wtq4b")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lg75"]
+atlas = ExtResource("6_wtq4b")
 region = Rect2(500, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7rdli"]
@@ -180,7 +230,7 @@ region = Rect2(600, 0, 100, 100)
 atlas = ExtResource("8_s1ycm")
 region = Rect2(700, 0, 100, 100)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_shcg2"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_lsnsy"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -229,6 +279,52 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Attack_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1ycm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shcg2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rogs8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjec0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4rgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mchx")
+}],
+"loop": 0,
+"name": &"Attack_3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0cyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3vcr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qaulx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1f82d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lioqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lg75")
+}],
+"loop": 0,
+"name": &"Attack_4",
 "speed": 5.0
 }, {
 "frames": [{
@@ -342,8 +438,8 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_bbeck"]
 radius = 4.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ih5y6"]
-radius = 11.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8j2a1"]
+size = Vector2(34.035698, 39.08351)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w8i8w"]
 radius = 4.0
@@ -446,8 +542,8 @@ metadata/_edit_vertical_guides_ = [218.0]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1829631349]
 position = Vector2(0, -7)
-sprite_frames = SubResource("SpriteFrames_shcg2")
-animation = &"Attack_1"
+sprite_frames = SubResource("SpriteFrames_lsnsy")
+animation = &"Attack_4"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1740235633]
 visible = false
@@ -463,7 +559,6 @@ path_postprocessing = 1
 avoidance_enabled = true
 radius = 30.0
 neighbor_distance = 80.0
-debug_enabled = true
 debug_path_custom_color = Color(1, 0.2, 0.827451, 1)
 
 [node name="PathTimer" type="Timer" parent="." unique_id=2058271718]
@@ -479,11 +574,14 @@ collision_layer = 0
 collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=208304220]
-position = Vector2(11, -10.000001)
-skew = -0.14660765
-shape = SubResource("CircleShape2D_ih5y6")
+position = Vector2(23, -15.000002)
+rotation = -0.9145525
+scale = Vector2(1, 0.99999994)
+skew = -0.78365296
+shape = SubResource("RectangleShape2D_8j2a1")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=682293064]
+visible = false
 collision_layer = 64
 collision_mask = 0
 
