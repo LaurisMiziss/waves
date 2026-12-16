@@ -23,6 +23,7 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var energy_rps: float = 3.0
 
 @export_group("Attack set")
+# kodifikators
 @export var first_attack: AttackData
 @export var second_attack: AttackData
 @export var third_attack: AttackData
@@ -34,6 +35,7 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var dash_rotation_data: TransformData
 @export var dash_arrow_data: WarningZoneData
 @export var aoe_data: WarningZoneData
+@export var projectile_warning_data: WarningZoneData
 
 @export_group("Visuals")
 @export var has_left_side_sprite: bool = false
@@ -49,3 +51,7 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 
 @export_group("Combat positioning")
 @export var preferred_slots: Array[Combat_Slots.Slots] = []
+
+@export_group("Health Bar")
+@export var health_bar_position_x: float = 0.0
+@export var anchor_transform: TransformData

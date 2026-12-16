@@ -53,10 +53,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not flying or impacted:
 		return
-	if screen_notifier.is_on_screen():
-		print("Projectile")
-	else:
-		print("Null")
 	match projectile_config.behavior:
 		ProjectileData.Behaviors.BEAM:
 			update_beam_growth()
@@ -251,6 +247,17 @@ func setup(
 	):
 			shooter.got_hurt.connect(shooter_got_hurt)
 		
+	if shooter.is_in_group(&"Enemy") and projectile_config.behavior in [
+		ProjectileData.Behaviors.TRAVELING,
+		ProjectileData.Behaviors.THROUGH
+	]:
+		var warnings := get_tree().get_first_node_in_group(
+			&"ProjectileWarnings"
+		) as ProjectileWarnings
+		
+		if warnings:
+			warnings.track(screen_notifier, direction)
+			
 	flying = true
 	animation_player.play(&"Fly")
 	

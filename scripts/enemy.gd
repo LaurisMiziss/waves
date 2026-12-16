@@ -1,8 +1,6 @@
 class_name Enemy
 extends CharacterBody2D
 
-signal health_changed(current_hp: float, max_hp: float)
-signal got_hurt()
 signal died(enemy: Enemy)
 signal shoot(
 	pos: Vector2,
@@ -31,11 +29,15 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @onready var hitbox_cs: CollisionShape2D = $Hitbox/CollisionShape2D
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hurtbox_cs: CollisionShape2D = $Hurtbox/CollisionShape2D
-@onready var wz_dash_base_sprite: AnimatedSprite2D = $Visuals/WarningZones/DashBase
-@onready var wz_dash_rotation: Node2D = $Visuals/WarningZones/DashBase/DashRotation
-@onready var wz_dash_arrow_sprite: AnimatedSprite2D = $Visuals/WarningZones/DashBase/DashRotation/DashArrow
-@onready var wz_aoe_sprite: AnimatedSprite2D = $Visuals/WarningZones/AOE
+@onready var wz_dash_base_sprite: AnimatedSprite2D = $WarningVisuals/WarningZones/DashBase
+@onready var wz_dash_rotation: Node2D = $WarningVisuals/WarningZones/DashBase/DashRotation
+@onready var wz_dash_arrow_sprite: AnimatedSprite2D = $WarningVisuals/WarningZones/DashBase/DashRotation/DashArrow
+@onready var wz_aoe_sprite: AnimatedSprite2D = $WarningVisuals/WarningZones/AOE
 @onready var combat_slots: Node2D
+@onready var health_bar_anchor: Marker2D = $HealthBarAnchor
+@onready var health_bar: Control = $HealthBarAnchor/HealthBar
+@onready var damage_text_anchor: Marker2D = $DamageTextAnchor
+@onready var damage_text_scene: PackedScene = preload("res://scenes/damage_text.tscn")
 
 var walls: TileMapLayer
 var player: CharacterBody2D
@@ -133,6 +135,8 @@ func _ready() -> void:
 	nav_agent.avoidance_priority = data.avoidance_priority
 	nav_agent.max_speed = data.move_speed
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
+	
+	setup_health_bar()
 	
 	walls = get_tree().get_first_node_in_group(&"Walls")
 	player = get_tree().get_first_node_in_group(&"Player")
@@ -280,6 +284,7 @@ func update_animation() -> void:
 		
 	if sprite.flip_h != previous_flip:
 		Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
+		update_health_bar_position()
 		
 		if attacking and current_hitbox != null:
 			Helpers.apply_box(hitbox_cs, current_hitbox, sprite.flip_h)
@@ -437,16 +442,15 @@ func take_damage(amount: float) -> void:
 	
 	cleanup()
 	current_hp = maxf(current_hp - amount, 0.0)
-	got_hurt.emit()
+	health_bar.update_health(current_hp)
+	instantiate_damage_scene(amount)
 	
 	if current_hp > 0.0:
 		state = States.HURT
 		velocity = Vector2.ZERO
 		animation_player.stop()
 		animation_player.play(&"Hurt")
-
-	health_changed.emit(current_hp, data.max_hp)
-
+		
 	if current_hp <= 0.0:
 		die()
 
@@ -814,3 +818,25 @@ func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
 		"projectile": attack_data.projectile,
 		"beam": attack_data.beam
 	}
+
+
+func setup_health_bar() -> void:
+	if data == null:
+		return
+	
+	health_bar.position.x = data.health_bar_position_x
+	Helpers.apply_transform(health_bar_anchor, data.anchor_transform)
+	update_health_bar_position()
+	health_bar.setup(data.max_hp)
+
+
+# UTILITY
+func update_health_bar_position() -> void:
+	var facing := -1.0 if sprite.flip_h else 1.0
+	health_bar_anchor.position.x = data.anchor_transform.position.x * facing
+
+
+func instantiate_damage_scene(amount: float) -> void:
+	var damage_text: Label = damage_text_scene.instantiate() as Label
+	damage_text_anchor.add_child(damage_text)
+	damage_text.setup(amount)

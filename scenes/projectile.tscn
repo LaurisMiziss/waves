@@ -47,6 +47,7 @@ visible = false
 sprite_frames = SubResource("SpriteFrames_wtq4b")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1351515718]
+rect = Rect2(-23, -2, 46, 4)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

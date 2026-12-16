@@ -11,11 +11,17 @@
 [ext_resource type="Texture2D" uid="uid://8tifr78dxefa" path="res://graphics/entities/enemies/demon_b/projectile_textures/elipse.png" id="6_vba8j"]
 [ext_resource type="Texture2D" uid="uid://bti5mifvh7m3w" path="res://graphics/entities/enemies/demon_b/projectile_textures/arrow.png" id="7_w1syv"]
 [ext_resource type="Texture2D" uid="uid://cuhpwvwdlg63w" path="res://graphics/entities/enemies/demon_b/character_textures/attack_1.png" id="9_plv2q"]
+[ext_resource type="Script" uid="uid://cyqcd087mws0w" path="res://scripts/data/warning_zone_data.gd" id="10_3qvj0"]
 [ext_resource type="Texture2D" uid="uid://bcv7c5nrmc6i3" path="res://graphics/entities/enemies/demon_b/character_textures/attack_2.png" id="10_atj5i"]
+[ext_resource type="Texture2D" uid="uid://du8rt2ihws5v2" path="res://graphics/warning_zones/projectile/traveling_warning.png" id="11_ag7ro"]
 [ext_resource type="Texture2D" uid="uid://b4suc57rpkias" path="res://graphics/entities/enemies/demon_b/character_textures/death.png" id="11_vba8j"]
 [ext_resource type="Texture2D" uid="uid://bsso3ss8uwt3s" path="res://graphics/entities/enemies/demon_b/character_textures/hurt.png" id="12_w1syv"]
 [ext_resource type="Texture2D" uid="uid://yea16cw2nn8w" path="res://graphics/entities/enemies/demon_b/character_textures/idle.png" id="13_3qvj0"]
 [ext_resource type="Texture2D" uid="uid://dmxdsaabaod7j" path="res://graphics/entities/enemies/demon_b/character_textures/run.png" id="14_ag7ro"]
+
+[sub_resource type="Resource" id="Resource_w8i8w"]
+script = ExtResource("4_gm6as")
+metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i1afx"]
 radius = 5.0
@@ -110,7 +116,7 @@ animations = [{
 
 [sub_resource type="Resource" id="Resource_stesq"]
 script = ExtResource("6_b2nnx")
-speed = 250.0
+speed = 200.0
 projectile_sprite_frames = SubResource("SpriteFrames_b2nnx")
 elipse_sprite_frames = SubResource("SpriteFrames_knchs")
 default_hitbox = SubResource("Resource_oeh25")
@@ -122,7 +128,7 @@ metadata/_custom_type_script = "uid://15c7mxvyn7t0"
 
 [sub_resource type="Resource" id="Resource_4u7m6"]
 script = ExtResource("3_b2nnx")
-attack_range = 130.0
+attack_range = 240.0
 cooldown = 3.0
 min_attack_range = 28.0
 energy_cost = 20.0
@@ -130,6 +136,46 @@ requires_vertical_alignment = false
 hurtboxes = Array[ExtResource("2_o0ji1")]([SubResource("Resource_lkm8c")])
 projectile = SubResource("Resource_stesq")
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t60q"]
+atlas = ExtResource("11_ag7ro")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ni0w"]
+atlas = ExtResource("11_ag7ro")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_622eu"]
+atlas = ExtResource("11_ag7ro")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtq4b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t60q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ni0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_622eu")
+}],
+"loop": 0,
+"name": &"Projectile_Warning",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_3qvj0"]
+script = ExtResource("4_gm6as")
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
+[sub_resource type="Resource" id="Resource_otmr2"]
+script = ExtResource("10_3qvj0")
+sprite_frames = SubResource("SpriteFrames_wtq4b")
+animation = &"Projectile_Warning"
+transform = SubResource("Resource_3qvj0")
+metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6olyc"]
 size = Vector2(15, 20.5)
@@ -471,8 +517,11 @@ max_energy = 40.0
 energy_rps = 6.0
 first_attack = SubResource("Resource_4u7m6")
 second_attack = SubResource("Resource_ipns3")
+projectile_warning_data = SubResource("Resource_otmr2")
 sprite_frames = SubResource("SpriteFrames_251vf")
 animation_library = ExtResource("1_vox7v")
 avoidance_radius = 12.0
 avoidance_priority = 0.3
 preferred_slots = Array[int]([3, 8, 2, 4, 7, 9])
+health_bar_position_x = -108.0
+anchor_transform = SubResource("Resource_w8i8w")

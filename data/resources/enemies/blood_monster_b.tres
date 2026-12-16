@@ -14,6 +14,12 @@
 [ext_resource type="Texture2D" uid="uid://bqcc2dqswku28" path="res://graphics/entities/enemies/blood_monster_b/character_textures/idle_and_run.png" id="9_rtv1h"]
 [ext_resource type="Script" uid="uid://c802bcoenahic" path="res://scripts/data/transform_data.gd" id="10_yye3s"]
 
+[sub_resource type="Resource" id="Resource_upoor"]
+script = ExtResource("10_yye3s")
+position = Vector2(3, -27)
+scale = Vector2(0.1, 0.15)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_xpckg"]
 radius = 4.0
 
@@ -584,3 +590,5 @@ animation_library = ExtResource("1_7bjmk")
 avoidance_radius = 12.0
 avoidance_priority = 0.6
 preferred_slots = Array[int]([2, 4, 7, 9])
+health_bar_position_x = -108.0
+anchor_transform = SubResource("Resource_upoor")

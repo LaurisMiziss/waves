@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b7rr1aw07vuif"]
+
+[ext_resource type="FontFile" uid="uid://ylpfr0qrbkp5" path="res://graphics/fonts/m5x7.tres" id="1_6p0u7"]
+[ext_resource type="Script" uid="uid://wh7vf20keop7" path="res://scripts/damage_text.gd" id="2_6p0u7"]
+
+[node name="DamageText" type="Label" unique_id=1529564142]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("1_6p0u7")
+text = "0"
+script = ExtResource("2_6p0u7")

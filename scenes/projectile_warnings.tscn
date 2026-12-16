@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://chgw8fqnywxvi"]
+
+[ext_resource type="Script" uid="uid://dytoik1ee6b2d" path="res://scripts/projectile_warnings.gd" id="1_l3s1m"]
+[ext_resource type="Texture2D" uid="uid://rkr5optlv475" path="res://graphics/warning_zones/projectile/projectile_warning.png" id="2_vj6ku"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spf1y"]
+atlas = ExtResource("2_vj6ku")
+region = Rect2(0, 0, 42, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07gp5"]
+atlas = ExtResource("2_vj6ku")
+region = Rect2(42, 0, 42, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xln0l"]
+atlas = ExtResource("2_vj6ku")
+region = Rect2(84, 0, 42, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_knchs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_spf1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07gp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xln0l")
+}],
+"loop": 0,
+"name": &"Warning",
+"speed": 10.0
+}]
+
+[node name="ProjectileWarnings" type="Control" unique_id=1635524587 groups=["ProjectileWarnings"]]
+layout_mode = 3
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.97
+anchor_bottom = 0.93
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l3s1m")
+
+[node name="WarningIcon" type="AnimatedSprite2D" parent="." unique_id=636926713]
+visible = false
+sprite_frames = SubResource("SpriteFrames_knchs")
+animation = &"Warning"

@@ -3610,7 +3610,6 @@ offset = Vector2(0, -11)
 zoom = Vector2(5.2, 5.2)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=430016061]
-visible = false
 position = Vector2(0, -11)
 collision_layer = 0
 collision_mask = 64
@@ -3621,7 +3620,6 @@ scale = Vector2(10.5, 8.388)
 polygon = PackedVector2Array(-0.09523821, 5.126371, 1.4285712, 4.0534096, 1.6190474, 1.0729613, 0.09523797, 1.6690509, -0.38095236, 2.6227944)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1964732225]
-visible = false
 collision_layer = 32
 collision_mask = 0
 
