@@ -2,8 +2,6 @@ class_name ProjectileData
 extends Resource
 
 enum Behaviors { TRAVELING, BEAM, GROUND_HAZARD, THROUGH }
-#enum WallResponses { SHATTER, EXPLODE, BLOCK }
-#enum TargetResponses { HIT_ONCE, REPEAT_DAMAGE, EXPLODE }
 enum SwordResponses { SHATTER, REFLECT, RECOIL_PLAYER }
 
 @export var speed: float = 0.0
@@ -30,3 +28,6 @@ enum SwordResponses { SHATTER, REFLECT, RECOIL_PLAYER }
 @export var cluster_eruption_frames: Array[int] = []
 @export var first_crack_px: Vector2 = Vector2.ZERO
 @export var cluster_spacing_px: float = 0.0
+
+@export_group("Knockback")
+@export var knockback_power: KnockBackData.Types = KnockBackData.Types.MODERATE

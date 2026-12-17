@@ -28,3 +28,9 @@ var energy_cost: float = 10.0
 
 @export_group("Beam")
 @export var beam: BeamData
+
+@export_group("Knockback")
+@export var knockback_power: KnockBackData.Types = KnockBackData.Types.MODERATE
+
+@export_group("Shadows")
+@export var shadows: Array[TransformData] = []

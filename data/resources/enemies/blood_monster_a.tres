@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cjgfpws4j0h6v" path="res://scripts/data/attack_data.gd" id="3_vodcp"]
 [ext_resource type="Texture2D" uid="uid://cp7akbh1nqgp8" path="res://graphics/entities/enemies/blood_monster_a/character_textures/attack_1.png" id="5_nosh1"]
 [ext_resource type="Texture2D" uid="uid://jd7ko6xtptlj" path="res://graphics/entities/enemies/blood_monster_a/character_textures/attack_2.png" id="6_7bh1a"]
+[ext_resource type="Texture2D" uid="uid://diikq80nvj8jw" path="res://graphics/shadows/humanoid/idle.png" id="6_vodcp"]
 [ext_resource type="Texture2D" uid="uid://cwyygb28xvhxm" path="res://graphics/entities/enemies/blood_monster_a/character_textures/death.png" id="7_onair"]
 [ext_resource type="Texture2D" uid="uid://c35qua5225lfl" path="res://graphics/entities/enemies/blood_monster_a/character_textures/hurt.png" id="8_he18c"]
 [ext_resource type="Texture2D" uid="uid://7syl7rcuog7a" path="res://graphics/entities/enemies/blood_monster_a/character_textures/idle.png" id="9_cp0iv"]
@@ -20,6 +21,12 @@ script = ExtResource("2_w15cm")
 shape = SubResource("CircleShape2D_cjatv")
 position = Vector2(0, -6)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_w15cm"]
+script = ExtResource("11_c38pb")
+position = Vector2(19, -25)
+scale = Vector2(0.4, 0.4)
+metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w3ih3"]
 radius = 8.0
@@ -55,6 +62,7 @@ cooldown = 1.8
 energy_cost = 18.0
 y_tolerance = 12.0
 hitboxes = Array[ExtResource("2_w15cm")]([SubResource("Resource_jsean"), SubResource("Resource_fxbfq")])
+knockback_power = 4
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nosh1"]
@@ -95,7 +103,29 @@ energy_cost = 18.0
 y_tolerance = 12.0
 hitboxes = Array[ExtResource("2_w15cm")]([SubResource("Resource_us0er"), SubResource("Resource_accs0")])
 hurtboxes = Array[ExtResource("2_w15cm")]([SubResource("Resource_7sv8u")])
+knockback_power = 4
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nosh1"]
+atlas = ExtResource("6_vodcp")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j0cyh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nosh1")
+}],
+"loop": 0,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_g0wcc"]
+script = ExtResource("11_c38pb")
+position = Vector2(1, -10)
+scale = Vector2(1.4, 1.4)
+metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wjec0"]
 atlas = ExtResource("5_nosh1")
@@ -402,11 +432,17 @@ position = Vector2(0, -10)
 scale = Vector2(1.4, 1.4)
 metadata/_custom_type_script = "uid://c802bcoenahic"
 
+[sub_resource type="Resource" id="Resource_j0cyh"]
+script = ExtResource("11_c38pb")
+position = Vector2(3, -29)
+scale = Vector2(0.12, 0.15)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
 [resource]
 script = ExtResource("1_rcpi0")
 display_name = "Gorehulk"
-weight = 2
 transform = SubResource("Resource_knchs")
+shadow_transform = SubResource("Resource_g0wcc")
 body_collision = SubResource("Resource_fx64a")
 default_hurtbox = SubResource("Resource_3t2cs")
 move_speed = 50.0
@@ -419,6 +455,11 @@ second_attack = SubResource("Resource_jydmf")
 alternate_with_first_attack = true
 sprite_frames = SubResource("SpriteFrames_ms1o7")
 animation_library = ExtResource("1_ifumn")
+shadow_sprite_frames = SubResource("SpriteFrames_j0cyh")
 avoidance_radius = 12.0
 avoidance_priority = 0.4
 preferred_slots = Array[int]([0, 1, 5, 6])
+upper_bar_anchor_transform = SubResource("Resource_j0cyh")
+health_bar_position_x = -109.0
+damage_text_anchor_transform = SubResource("Resource_w15cm")
+weight = 5

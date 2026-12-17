@@ -19,10 +19,6 @@
 [ext_resource type="Texture2D" uid="uid://yea16cw2nn8w" path="res://graphics/entities/enemies/demon_b/character_textures/idle.png" id="13_3qvj0"]
 [ext_resource type="Texture2D" uid="uid://dmxdsaabaod7j" path="res://graphics/entities/enemies/demon_b/character_textures/run.png" id="14_ag7ro"]
 
-[sub_resource type="Resource" id="Resource_w8i8w"]
-script = ExtResource("4_gm6as")
-metadata/_custom_type_script = "uid://c802bcoenahic"
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_i1afx"]
 radius = 5.0
 
@@ -31,6 +27,12 @@ script = ExtResource("2_o0ji1")
 shape = SubResource("CircleShape2D_i1afx")
 position = Vector2(0, -5)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_bpr1d"]
+script = ExtResource("4_gm6as")
+position = Vector2(14, -23)
+scale = Vector2(0.4, 0.4)
+metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o0ji1"]
 radius = 5.5
@@ -162,18 +164,19 @@ animations = [{
 "texture": SubResource("AtlasTexture_622eu")
 }],
 "loop": 0,
-"name": &"Projectile_Warning",
+"name": &"Projectile",
 "speed": 5.0
 }]
 
 [sub_resource type="Resource" id="Resource_3qvj0"]
 script = ExtResource("4_gm6as")
+scale = Vector2(1.5, 1)
 metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="Resource" id="Resource_otmr2"]
 script = ExtResource("10_3qvj0")
 sprite_frames = SubResource("SpriteFrames_wtq4b")
-animation = &"Projectile_Warning"
+animation = &"Projectile"
 transform = SubResource("Resource_3qvj0")
 metadata/_custom_type_script = "uid://cyqcd087mws0w"
 
@@ -502,11 +505,16 @@ script = ExtResource("4_gm6as")
 position = Vector2(0, -7)
 metadata/_custom_type_script = "uid://c802bcoenahic"
 
+[sub_resource type="Resource" id="Resource_wtq4b"]
+script = ExtResource("4_gm6as")
+position = Vector2(2, -25)
+scale = Vector2(0.1, 0.15)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
 [resource]
 script = ExtResource("1_lqqgw")
 display_name = "Ashstalker"
 behavior = 1
-weight = 0
 transform = SubResource("Resource_nqata")
 body_collision = SubResource("Resource_b7k3n")
 default_hurtbox = SubResource("Resource_o0ji1")
@@ -517,11 +525,13 @@ max_energy = 40.0
 energy_rps = 6.0
 first_attack = SubResource("Resource_4u7m6")
 second_attack = SubResource("Resource_ipns3")
-projectile_warning_data = SubResource("Resource_otmr2")
 sprite_frames = SubResource("SpriteFrames_251vf")
 animation_library = ExtResource("1_vox7v")
 avoidance_radius = 12.0
 avoidance_priority = 0.3
 preferred_slots = Array[int]([3, 8, 2, 4, 7, 9])
-health_bar_position_x = -108.0
-anchor_transform = SubResource("Resource_w8i8w")
+upper_bar_anchor_transform = SubResource("Resource_wtq4b")
+health_bar_position_x = -109.0
+damage_text_anchor_transform = SubResource("Resource_bpr1d")
+projectile_warning_data = SubResource("Resource_otmr2")
+weight = 2

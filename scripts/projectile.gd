@@ -311,7 +311,8 @@ func _on_area_entered(area: Area2D) -> void:
 			if target in damaged_entities:
 				return
 			damaged_entities.append(target)
-			target.take_damage(damage)
+			#should test it
+			target_take_damage(target)
 			
 		ProjectileData.Behaviors.BEAM:
 			damaged_entities.append(target)
@@ -342,7 +343,7 @@ func impact(target: Node2D) -> void:
 	damage_active = false
 	
 	if is_instance_valid(target):
-		target.take_damage(damage)
+		target_take_damage(target)
 		
 	if projectile_config.explosion_data:
 		call_explode()
@@ -357,7 +358,7 @@ func through(target: Node2D) -> void:
 		
 	damaged_entities.append(target)
 	if is_instance_valid(target):
-		target.take_damage(damage)
+		target_take_damage(target)
 
 
 func try_beam_damage() -> void:
@@ -370,7 +371,7 @@ func try_beam_damage() -> void:
 	damage_timer.start(projectile_config.damage_interval)
 	
 	for entity in damaged_entities:
-		entity.take_damage(damage)
+		target_take_damage(entity)
 
 
 func _on_damage_timer_timeout() -> void:
@@ -602,3 +603,11 @@ func shooter_got_hurt() -> void:
 	damage_timer.stop()
 	animation_player.stop()
 	queue_free()
+
+
+func target_take_damage(target: Node2D) -> void:
+	target.take_damage(
+		damage,
+		global_position.direction_to(target.global_position),
+		KnockBackData.KNOCKBACK_POWERS[projectile_config.knockback_power]
+	)

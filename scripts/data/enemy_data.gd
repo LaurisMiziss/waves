@@ -8,10 +8,10 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var display_name: String = "Enemy"
 @export var behavior: CombatBehaviors = CombatBehaviors.BRAWLER
 @export var is_elite: bool = false
-@export var weight: Weights = Weights.MEDIUM
 
 @export_group("Setup")
 @export var transform: TransformData
+@export var shadow_transform: TransformData
 @export var body_collision: BoxData
 @export var default_hurtbox: BoxData
 
@@ -35,12 +35,12 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export var dash_rotation_data: TransformData
 @export var dash_arrow_data: WarningZoneData
 @export var aoe_data: WarningZoneData
-@export var projectile_warning_data: WarningZoneData
 
 @export_group("Visuals")
 @export var has_left_side_sprite: bool = false
 @export var sprite_frames: SpriteFrames
 @export var animation_library: AnimationLibrary
+@export var shadow_sprite_frames: SpriteFrames
 
 @export_group("Navigation Avoidance")
 @export var uses_avoidance: bool = true
@@ -52,6 +52,11 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 @export_group("Combat positioning")
 @export var preferred_slots: Array[Combat_Slots.Slots] = []
 
-@export_group("Health Bar")
-@export var health_bar_position_x: float = 0.0
-@export var anchor_transform: TransformData
+@export_group("Upper Bar")
+@export var upper_bar_anchor_transform: TransformData
+@export var health_bar_position_x: float
+@export var damage_text_anchor_transform: TransformData
+@export var projectile_warning_data: WarningZoneData
+
+@export_group("Physical properties")
+@export var weight: KnockBackData.Types = KnockBackData.Types.MODERATE

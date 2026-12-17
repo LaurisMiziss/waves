@@ -29,15 +29,18 @@ enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
 @onready var hitbox_cs: CollisionShape2D = $Hitbox/CollisionShape2D
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hurtbox_cs: CollisionShape2D = $Hurtbox/CollisionShape2D
-@onready var wz_dash_base_sprite: AnimatedSprite2D = $WarningVisuals/WarningZones/DashBase
-@onready var wz_dash_rotation: Node2D = $WarningVisuals/WarningZones/DashBase/DashRotation
-@onready var wz_dash_arrow_sprite: AnimatedSprite2D = $WarningVisuals/WarningZones/DashBase/DashRotation/DashArrow
-@onready var wz_aoe_sprite: AnimatedSprite2D = $WarningVisuals/WarningZones/AOE
-@onready var combat_slots: Node2D
-@onready var health_bar_anchor: Marker2D = $HealthBarAnchor
-@onready var health_bar: Control = $HealthBarAnchor/HealthBar
-@onready var damage_text_anchor: Marker2D = $DamageTextAnchor
+@onready var wz_dash_base_sprite: AnimatedSprite2D = $EnemyHUD/LowerHUD/DashBase
+@onready var wz_dash_rotation: Node2D = $EnemyHUD/LowerHUD/DashBase/DashRotation
+@onready var wz_dash_arrow_sprite: AnimatedSprite2D = $EnemyHUD/LowerHUD/DashBase/DashRotation/DashArrow
+@onready var wz_aoe_sprite: AnimatedSprite2D = $EnemyHUD/LowerHUD/AOE
+@onready var upper_bar_anchor: Marker2D = $EnemyHUD/UpperBarAnchor
+@onready var health_bar: Control = $EnemyHUD/UpperBarAnchor/HealthBar
+@onready var damage_text_anchor: Marker2D = $EnemyHUD/DamageTextAnchor
+@onready var wz_shot: AnimatedSprite2D = $EnemyHUD/UpperBarAnchor/ShotWarning
+@onready var shadow_sprite: AnimatedSprite2D = $EnemyHUD/LowerHUD/Shadows
 @onready var damage_text_scene: PackedScene = preload("res://scenes/damage_text.tscn")
+@onready var combat_slots: Node2D
+var knockback := Knockback.new()
 
 var walls: TileMapLayer
 var player: CharacterBody2D
@@ -73,6 +76,10 @@ var hitbox_active := false
 var current_hitbox: BoxData
 var current_hurtbox: BoxData
 
+var weight: float
+
+var current_shadow: TransformData
+
 
 func _ready() -> void:
 	if data == null:
@@ -84,14 +91,18 @@ func _ready() -> void:
 	hitbox.monitoring = false
 	hide_warning_zone()
 	Helpers.apply_transform(sprite, data.transform)
+	current_shadow = data.shadow_transform
+	Helpers.apply_transform(shadow_sprite, current_shadow)
 	Helpers.apply_box(collision_shape, data.body_collision, false)
 	current_hurtbox = data.default_hurtbox
 	Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
 	
 	current_hp = data.max_hp
 	current_energy = data.max_energy
+	weight = KnockBackData.ENTITY_WEIGHTS[data.weight]
 	
 	sprite.sprite_frames = data.sprite_frames
+	shadow_sprite.sprite_frames = data.shadow_sprite_frames
 	if animation_player.has_animation_library(&""):
 		animation_player.remove_animation_library(&"")
 	animation_player.add_animation_library(
@@ -136,7 +147,7 @@ func _ready() -> void:
 	nav_agent.max_speed = data.move_speed
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	
-	setup_health_bar()
+	setup_upper_bar()
 	
 	walls = get_tree().get_first_node_in_group(&"Walls")
 	player = get_tree().get_first_node_in_group(&"Player")
@@ -240,9 +251,11 @@ func update_behaviour() -> void:
 
 func update_velocity(delta: float) -> void:
 	match state:
-		States.DEAD, States.HURT, States.IDLE:
+		States.DEAD, States.IDLE:
 			current_move_speed = 0.0
 			velocity = Vector2.ZERO
+		States.HURT:
+			velocity = knockback.next_velocity(delta)
 		States.ATTACK:
 			velocity = direction * current_move_speed
 		States.CHASE, States.RETREAT:
@@ -284,7 +297,7 @@ func update_animation() -> void:
 		
 	if sprite.flip_h != previous_flip:
 		Helpers.apply_box(hurtbox_cs, current_hurtbox, sprite.flip_h)
-		update_health_bar_position()
+		update_visual_positions()
 		
 		if attacking and current_hitbox != null:
 			Helpers.apply_box(hitbox_cs, current_hitbox, sprite.flip_h)
@@ -436,7 +449,11 @@ func handle_resource_recovery(distance: float) -> bool:
 
 
 # HURT & DIE
-func take_damage(amount: float) -> void:
+func take_damage(
+	amount: float,
+	push_direction: Vector2 = Vector2.ZERO,
+	knockback_power: float = 0.0
+) -> void:
 	if state == States.DEAD or amount <= 0.0:
 		return
 	
@@ -444,6 +461,7 @@ func take_damage(amount: float) -> void:
 	current_hp = maxf(current_hp - amount, 0.0)
 	health_bar.update_health(current_hp)
 	instantiate_damage_scene(amount)
+	knockback.start(push_direction, knockback_power, weight)
 	
 	if current_hp > 0.0:
 		state = States.HURT
@@ -462,6 +480,7 @@ func die() -> void:
 	cleanup()
 	if assigned_slot != Combat_Slots.Slots.NULL:
 		combat_slots.release_slot(assigned_slot)
+	knockback.clear()
 	hurtbox.set_deferred("monitorable", false)
 	path_timer.stop()
 	nav_agent.avoidance_enabled = false
@@ -490,6 +509,8 @@ func cleanup() -> void:
 	hide_warning_zone()
 	allow_change_direction()
 	disable_attack_avoidance()
+	reset_shadow_transform()
+	show_shadow()
 	animation_player.stop()
 	
 	retreat_requested = false
@@ -518,6 +539,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 				begin_retreat()
 		&"Hurt":
 			if state == States.HURT:
+				knockback.clear()
 				state = States.IDLE
 		&"Death":
 			if state == States.DEAD:
@@ -525,7 +547,11 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	if not is_instance_valid(player) or area.get_parent() != player:
+	if (
+		not is_instance_valid(player)
+		or area.get_parent() != player
+		or active_attack == Attacks.NULL
+	):
 		return
 		
 	if state != States.ATTACK or not hitbox_active:
@@ -535,7 +561,12 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		return
 		
 	hit_player_this_attack = true
-	player.take_damage(attack_set[active_attack]["damage"])
+	
+	player.take_damage(
+		attack_set[active_attack]["damage"],
+		global_position.direction_to(player.global_position),
+		attack_set[active_attack]["knockback_power"]
+	)
 
 
 # NAVIGATION
@@ -687,26 +718,27 @@ func update_warning_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) 
 	if state != States.ATTACK or attack != active_attack:
 		return
 		
-	if attack != Attacks.THIRD_ATT and attack != Attacks.FOURTH_ATT:
-		return
-		
-	if attack == Attacks.THIRD_ATT:
-		Helpers.apply_arrow_zone_config(
-			wz_dash_base_sprite,
-			wz_dash_rotation,
-			wz_dash_arrow_sprite,
-			index,
-			direction
-		)
-	else:
-		var facing_sign := -1.0 if sprite.flip_h else 1.0
-		Helpers.apply_aoe_zone_config(wz_aoe_sprite, index, facing_sign, data.aoe_data.transform.position.x)
+	match attack:
+		Attacks.THIRD_ATT:
+			Helpers.apply_arrow_zone_config(
+				wz_dash_base_sprite,
+				wz_dash_rotation,
+				wz_dash_arrow_sprite,
+				index,
+				direction
+			)
+		Attacks.FOURTH_ATT:
+			var facing_sign := -1.0 if sprite.flip_h else 1.0
+			Helpers.apply_aoe_zone_config(wz_aoe_sprite, index, facing_sign, data.aoe_data.transform.position.x)
+		_:
+			Helpers.apply_shot_zone_config(wz_shot, index)
 
 
 func hide_warning_zone() -> void:
 	wz_dash_base_sprite.hide()
 	wz_dash_arrow_sprite.hide()
 	wz_aoe_sprite.hide()
+	wz_shot.hide()
 
 
 func apply_attack_hitbox(index: int) -> void:
@@ -802,6 +834,37 @@ func call_beam() -> void:
 			beam.emit(calc_pos, self, config)
 
 
+func update_shadow_transform(index: int) -> void:
+	if index < 0 or active_attack == Attacks.NULL:
+		push_error("Index can't be a negative number and active attack can't be NULL.")
+		reset_shadow_transform()
+		return
+		
+	var shadows: Array = attack_set[active_attack]["shadows"]
+	if index >= shadows.size():
+		push_error("Shadows array doesn't have config with given index.")
+		reset_shadow_transform()
+		return
+		
+	current_shadow = shadows[index]
+	Helpers.apply_transform(shadow_sprite, current_shadow)
+	update_visual_positions()
+
+
+func reset_shadow_transform() -> void:
+	current_shadow = data.shadow_transform
+	Helpers.apply_transform(shadow_sprite, current_shadow)
+	update_visual_positions()
+
+
+func show_shadow() -> void:
+	shadow_sprite.show()
+
+
+func hide_shadow() -> void:
+	shadow_sprite.hide()
+
+
 # SETUP FUNCTIONS
 func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
 	attack_set[attack] = {
@@ -816,24 +879,34 @@ func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
 		"hitboxes": attack_data.hitboxes,
 		"hurtboxes": attack_data.hurtboxes,
 		"projectile": attack_data.projectile,
-		"beam": attack_data.beam
+		"beam": attack_data.beam,
+		"knockback_power": KnockBackData.KNOCKBACK_POWERS[attack_data.knockback_power],
+		"shadows": attack_data.shadows
 	}
 
 
-func setup_health_bar() -> void:
+func setup_upper_bar() -> void:
 	if data == null:
 		return
 	
+	Helpers.apply_transform(upper_bar_anchor, data.upper_bar_anchor_transform)
+	Helpers.apply_transform(damage_text_anchor, data.damage_text_anchor_transform)
+	if data.projectile_warning_data:
+		Helpers.apply_danger_zone_config(wz_shot, data.projectile_warning_data)
 	health_bar.position.x = data.health_bar_position_x
-	Helpers.apply_transform(health_bar_anchor, data.anchor_transform)
-	update_health_bar_position()
+	update_visual_positions()
 	health_bar.setup(data.max_hp)
 
 
 # UTILITY
-func update_health_bar_position() -> void:
+func update_visual_positions() -> void:
 	var facing := -1.0 if sprite.flip_h else 1.0
-	health_bar_anchor.position.x = data.anchor_transform.position.x * facing
+	upper_bar_anchor.position.x = data.upper_bar_anchor_transform.position.x * facing
+	damage_text_anchor.position.x = (
+		data.damage_text_anchor_transform.position.x if facing > 1.0
+		else data.damage_text_anchor_transform.position.x - data.upper_bar_anchor_transform.position.x
+	)
+	shadow_sprite.position.x = current_shadow.position.x * facing
 
 
 func instantiate_damage_scene(amount: float) -> void:

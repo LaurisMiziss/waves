@@ -108,6 +108,7 @@ animation = &"Attack_2"
 attack_range = 28.0
 hitboxes = Array[ExtResource("2_2mrbs")]([SubResource("Resource_vqvmj"), SubResource("Resource_rnc6l")])
 hurtboxes = Array[ExtResource("2_2mrbs")]([SubResource("Resource_pqu4t")])
+knockback_power = 3.0
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_otmr2"]

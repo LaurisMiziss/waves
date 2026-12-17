@@ -37,6 +37,7 @@ enum Actions { NULL, DASH, ATTACK, HURT, HEALING, DEAD }
 @onready var hitbox_cp: CollisionPolygon2D = $Hitbox/CollisionPolygon2D
 @onready var hurtbox: Area2D = $Hurtbox
 @onready var hurtbox_cs: CollisionShape2D = $Hurtbox/CollisionShape2D
+var knockback := Knockback.new()
 
 var active_weapon_id: int = GALE_EDGE_ID
 var active_weapon_data: WeaponData
@@ -65,6 +66,7 @@ var combo_index := -1
 var combo_window_open := false
 var basic_queued := false
 
+var weight: float = KnockBackData.ENTITY_WEIGHTS[KnockBackData.Types.MEDIUM]
 
 func _ready() -> void:
 	hitbox.monitoring = false
@@ -132,9 +134,11 @@ func update_velocity(delta: float) -> void:
 			velocity = last_move_direction * current_move_speed
 		Actions.ATTACK:
 			velocity = attack_direction * current_move_speed
-		Actions.HURT, Actions.DEAD:
+		Actions.DEAD:
 			current_move_speed = 0.0
 			velocity = Vector2.ZERO
+		Actions.HURT:
+			velocity = knockback.next_velocity(delta)
 		_:
 			if direction.is_zero_approx():
 				current_move_speed = 0.0
@@ -281,6 +285,8 @@ func update_action_completion() -> void:
 	if animation_tree.get("parameters/OneShot/active"):
 		return
 		
+	if action == Actions.HURT:
+		knockback.clear()
 	var next_part := -1
 	if action == Actions.ATTACK and basic_queued and active_attack == WeaponData.Attacks.BASIC_ATT:
 		var count := active_weapon_data.basic_attacks.size()
@@ -317,7 +323,11 @@ func clear_action() -> void:
 	can_change_direction = true
 
 
-func take_damage(amount: float) -> void:
+func take_damage(
+	amount: float,
+	psuh_direction: Vector2,
+	knockback_power: float
+) -> void:
 	if action == Actions.DEAD or amount <= 0.0 or immunity_left > 0.0:
 		return
 	current_hp = maxf(current_hp - amount, 0.0)
@@ -326,6 +336,7 @@ func take_damage(amount: float) -> void:
 		action = Actions.DEAD
 		animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 		return
+	knockback.start(psuh_direction, knockback_power, weight)
 	immunity_left = HURT_IMMUNITY
 	action = Actions.HURT
 	current_facing = cardinal_direction(last_move_direction)
@@ -341,7 +352,11 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		return
 	if enemy.has_method(&"take_damage"):
 		enemies_that_were_hit.append(enemy)
-		enemy.call(&"take_damage", 10.0)
+		enemy.call(&"take_damage", 
+			10.0, 
+			global_position.direction_to(enemy.global_position),
+			active_weapon_data["basic_attacks"][0]["knockback_power"]
+		)
 
 
 func apply_attack_hitbox(index: int) -> void:

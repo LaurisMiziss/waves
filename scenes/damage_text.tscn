@@ -7,9 +7,12 @@
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -1914.0
+offset_bottom = -1067.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/outline_size = 4
+theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("1_6p0u7")
+theme_override_font_sizes/font_size = 16
 text = "0"
 script = ExtResource("2_6p0u7")

@@ -8,3 +8,6 @@ extends Resource
 
 @export var projectile: ProjectileData
 @export var sphere: SphereData
+
+@export_group("Knockback")
+@export_range(0.0, 100.0) var knockback_power: float = 0.0

@@ -10,6 +10,7 @@ const COLORS: Array[Color] = [
 
 
 func setup(damage: float) -> void:
+	position = Vector2(0.0, 0.0)
 	text = String.num(damage)
 	self_modulate = COLORS.pick_random()
 	

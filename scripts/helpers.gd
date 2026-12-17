@@ -150,5 +150,22 @@ static func apply_aoe_zone_config(
 	aoe.show()
 
 
+static func apply_shot_zone_config(
+	shot: AnimatedSprite2D,
+	index: int
+):
+	var aoe_frame_count := shot.sprite_frames \
+	.get_frame_count(&"Projectile")
+	
+	if index < 0 or index >= aoe_frame_count:
+		hide_warning_zone(shot)
+		push_error("Incorrect danger zone frame index.")
+		return
+		
+	shot.frame = index
+	
+	shot.show()
+
+
 static func hide_warning_zone(target: Node2D) -> void:
 	target.hide()
