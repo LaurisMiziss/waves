@@ -14,6 +14,7 @@ signal beam(
 	caster: Node2D,
 	beam_config: BeamData
 )
+signal got_hurt()
 
 enum States { IDLE, CHASE, ATTACK, RETREAT, HURT, DEAD }
 enum Attacks { NULL, FIRST_ATT, SECOND_ATT, THIRD_ATT, FOURTH_ATT }
@@ -148,6 +149,7 @@ func _ready() -> void:
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	
 	setup_upper_bar()
+	show_shadow()
 	
 	walls = get_tree().get_first_node_in_group(&"Walls")
 	player = get_tree().get_first_node_in_group(&"Player")
@@ -456,12 +458,13 @@ func take_damage(
 ) -> void:
 	if state == States.DEAD or amount <= 0.0:
 		return
-	
+		
 	cleanup()
 	current_hp = maxf(current_hp - amount, 0.0)
 	health_bar.update_health(current_hp)
 	instantiate_damage_scene(amount)
 	knockback.start(push_direction, knockback_power, weight)
+	got_hurt.emit()
 	
 	if current_hp > 0.0:
 		state = States.HURT
@@ -481,6 +484,7 @@ func die() -> void:
 	if assigned_slot != Combat_Slots.Slots.NULL:
 		combat_slots.release_slot(assigned_slot)
 	knockback.clear()
+	hide_shadow()
 	hurtbox.set_deferred("monitorable", false)
 	path_timer.stop()
 	nav_agent.avoidance_enabled = false
@@ -565,7 +569,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	player.take_damage(
 		attack_set[active_attack]["damage"],
 		global_position.direction_to(player.global_position),
-		attack_set[active_attack]["knockback_power"]
+		KnockBackData.KNOCKBACK_POWERS[attack_set[active_attack]["knockback_power"]]
 	)
 
 
@@ -866,25 +870,6 @@ func hide_shadow() -> void:
 
 
 # SETUP FUNCTIONS
-func add_attack_to_attack_set(attack: Attacks, attack_data: AttackData) -> void:
-	attack_set[attack] = {
-		"animation": attack_data.animation,
-		"damage": attack_data.damage,
-		"range": attack_data.attack_range,
-		"cooldown": attack_data.cooldown,
-		"minimal_speed": attack_data.minimal_speed,
-		"min_attack_range": attack_data.min_attack_range,
-		"requires_alignment": attack_data.requires_vertical_alignment,
-		"y_tolerance": attack_data.y_tolerance,
-		"hitboxes": attack_data.hitboxes,
-		"hurtboxes": attack_data.hurtboxes,
-		"projectile": attack_data.projectile,
-		"beam": attack_data.beam,
-		"knockback_power": KnockBackData.KNOCKBACK_POWERS[attack_data.knockback_power],
-		"shadows": attack_data.shadows
-	}
-
-
 func setup_upper_bar() -> void:
 	if data == null:
 		return

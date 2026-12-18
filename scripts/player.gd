@@ -66,7 +66,7 @@ var combo_index := -1
 var combo_window_open := false
 var basic_queued := false
 
-var weight: float = KnockBackData.ENTITY_WEIGHTS[KnockBackData.Types.MEDIUM]
+var weight: float = KnockBackData.ENTITY_WEIGHTS[KnockBackData.Types.MODERATE]
 
 func _ready() -> void:
 	hitbox.monitoring = false
@@ -325,7 +325,7 @@ func clear_action() -> void:
 
 func take_damage(
 	amount: float,
-	psuh_direction: Vector2,
+	push_direction: Vector2,
 	knockback_power: float
 ) -> void:
 	if action == Actions.DEAD or amount <= 0.0 or immunity_left > 0.0:
@@ -336,7 +336,7 @@ func take_damage(
 		action = Actions.DEAD
 		animation_tree.set("parameters/OneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 		return
-	knockback.start(psuh_direction, knockback_power, weight)
+	knockback.start(push_direction, knockback_power, weight)
 	immunity_left = HURT_IMMUNITY
 	action = Actions.HURT
 	current_facing = cardinal_direction(last_move_direction)

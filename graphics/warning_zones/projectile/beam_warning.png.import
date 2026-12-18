@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d01ieugenkl7n"
-path="res://.godot/imported/idle.png-793cc8c08ffd001ef9856af188338c25.ctex"
+uid="uid://bnj0bvckbncsc"
+path="res://.godot/imported/beam_warning.png-0a1ea0b917ee5111af522a44f07d2dd1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/shadows/flying_humanoid/idle.png"
-dest_files=["res://.godot/imported/idle.png-793cc8c08ffd001ef9856af188338c25.ctex"]
+source_file="res://graphics/warning_zones/projectile/beam_warning.png"
+dest_files=["res://.godot/imported/beam_warning.png-0a1ea0b917ee5111af522a44f07d2dd1.ctex"]
 
 [params]
 

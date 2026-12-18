@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://8km2o1cmhl2l" path="res://scenes/floor_and_objects.tscn" id="2_7ft05"]
 [ext_resource type="PackedScene" uid="uid://fwywgdp4iu8t" path="res://scenes/player.tscn" id="2_olpmc"]
 [ext_resource type="PackedScene" uid="uid://so26u564abu" path="res://scenes/enemy.tscn" id="4_xdvfk"]
-[ext_resource type="Resource" uid="uid://bd5fygccx34yf" path="res://data/resources/enemies/demoness_b.tres" id="5_4ag8t"]
+[ext_resource type="Resource" uid="uid://c1724q07o2i8g" path="res://data/resources/enemies/hellhound.tres" id="5_4ag8t"]
 [ext_resource type="PackedScene" uid="uid://chgw8fqnywxvi" path="res://scenes/projectile_warnings.tscn" id="7_dpxgc"]
 
 [node name="Arena" type="Node2D" unique_id=1023943585]

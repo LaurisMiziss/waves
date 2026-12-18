@@ -212,11 +212,32 @@ metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 atlas = ExtResource("9_h1qav")
 region = Rect2(0, 0, 100, 100)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_rtv1h"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1ycm"]
+atlas = ExtResource("9_h1qav")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtq4b"]
+atlas = ExtResource("9_h1qav")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjec0"]
+atlas = ExtResource("9_h1qav")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h1qav"]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j0cyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1ycm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtq4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjec0")
 }],
 "loop": 0,
 "name": &"Idle",
@@ -627,7 +648,7 @@ dash_rotation_data = SubResource("Resource_wtq4b")
 dash_arrow_data = SubResource("Resource_jjjpe")
 sprite_frames = SubResource("SpriteFrames_xdnp4")
 animation_library = ExtResource("1_7bjmk")
-shadow_sprite_frames = SubResource("SpriteFrames_rtv1h")
+shadow_sprite_frames = SubResource("SpriteFrames_h1qav")
 avoidance_radius = 12.0
 avoidance_priority = 0.6
 preferred_slots = Array[int]([2, 4, 7, 9])

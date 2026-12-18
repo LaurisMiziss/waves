@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://bd1c5ga1y43ut" path="res://graphics/entities/enemies/flame_golem/character_textures/death.png" id="7_ccwyw"]
 [ext_resource type="Texture2D" uid="uid://cvovmxlewl0xs" path="res://graphics/entities/enemies/flame_golem/character_textures/hurt.png" id="8_r1kfc"]
 [ext_resource type="Texture2D" uid="uid://kjrgd1ffd2hh" path="res://graphics/entities/enemies/flame_golem/character_textures/idle.png" id="9_dn25r"]
+[ext_resource type="Texture2D" uid="uid://diikq80nvj8jw" path="res://graphics/shadows/humanoid/idle.png" id="10_benuo"]
 [ext_resource type="Texture2D" uid="uid://b5uxoxhkewypo" path="res://graphics/entities/enemies/flame_golem/character_textures/run.png" id="10_ixaqb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2pwtc"]
@@ -67,6 +68,12 @@ script = ExtResource("1_t7rqr")
 shape = SubResource("CircleShape2D_wtq4b")
 position = Vector2(0, -18)
 metadata/_custom_type_script = "uid://utmx0mbxo21l"
+
+[sub_resource type="Resource" id="Resource_s8yx4"]
+script = ExtResource("4_dwgfe")
+position = Vector2(26, -60)
+scale = Vector2(0.4, 0.4)
+metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dn25r"]
 atlas = ExtResource("4_dn25r")
@@ -201,6 +208,7 @@ energy_cost = 20.0
 y_tolerance = 12.0
 hitboxes = Array[ExtResource("1_t7rqr")]([SubResource("Resource_ccwyw"), SubResource("Resource_r1kfc")])
 hurtboxes = Array[ExtResource("1_t7rqr")]([SubResource("Resource_hdbqm")])
+knockback_power = 7
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_benuo"]
@@ -244,7 +252,71 @@ cooldown = 8.0
 energy_cost = 38.0
 y_tolerance = 16.0
 hitboxes = Array[ExtResource("1_t7rqr")]([SubResource("Resource_2pwtc"), SubResource("Resource_rogs8"), SubResource("Resource_wrm80")])
+knockback_power = 8
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g5n3b"]
+atlas = ExtResource("10_benuo")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2a3m"]
+atlas = ExtResource("10_benuo")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqxvr"]
+atlas = ExtResource("10_benuo")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfv41"]
+atlas = ExtResource("10_benuo")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixaqb"]
+atlas = ExtResource("10_benuo")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6etg"]
+atlas = ExtResource("10_benuo")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c71we"]
+atlas = ExtResource("10_benuo")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ou6y5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g5n3b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2a3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqxvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfv41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixaqb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6etg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c71we")
+}],
+"loop": 0,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_g0wcc"]
+script = ExtResource("4_dwgfe")
+position = Vector2(2, -14)
+scale = Vector2(2, 2)
+metadata/_custom_type_script = "uid://c802bcoenahic"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_benuo"]
 atlas = ExtResource("4_qjgud")
@@ -722,6 +794,7 @@ energy_cost = 32.0
 y_tolerance = 20.0
 hitboxes = Array[ExtResource("1_t7rqr")]([SubResource("Resource_ixaqb"), SubResource("Resource_204f3"), SubResource("Resource_xuceq")])
 hurtboxes = Array[ExtResource("1_t7rqr")]([SubResource("Resource_0a11b")])
+knockback_power = 8
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
 [sub_resource type="Resource" id="Resource_wmbsb"]
@@ -730,11 +803,17 @@ position = Vector2(0, -14)
 scale = Vector2(2, 2)
 metadata/_custom_type_script = "uid://c802bcoenahic"
 
+[sub_resource type="Resource" id="Resource_wmsfe"]
+script = ExtResource("4_dwgfe")
+position = Vector2(3, -64)
+scale = Vector2(0.18, 0.15)
+metadata/_custom_type_script = "uid://c802bcoenahic"
+
 [resource]
 script = ExtResource("1_kugxn")
 display_name = "Furnaceborn"
-weight = 2
 transform = SubResource("Resource_wmbsb")
+shadow_transform = SubResource("Resource_g0wcc")
 body_collision = SubResource("Resource_w8i8w")
 default_hurtbox = SubResource("Resource_ygdkm")
 move_speed = 40.0
@@ -751,7 +830,12 @@ dash_arrow_data = SubResource("Resource_rpcto")
 aoe_data = SubResource("Resource_dn25r")
 sprite_frames = SubResource("SpriteFrames_xoub4")
 animation_library = ExtResource("1_w4fya")
+shadow_sprite_frames = SubResource("SpriteFrames_ou6y5")
 avoidance_radius = 36.0
 avoidance_neighbor_distance = 200.0
 avoidance_priority = 0.9
 preferred_slots = Array[int]([0, 1, 6, 6])
+upper_bar_anchor_transform = SubResource("Resource_wmsfe")
+health_bar_position_x = -109.0
+damage_text_anchor_transform = SubResource("Resource_s8yx4")
+weight = 8

@@ -22,9 +22,9 @@ const KNOCKBACK_POWERS: Dictionary[Types, float] = {
 	Types.MEDIUM: 9.0,
 	Types.STRONG: 13.0,
 	Types.HEAVY: 18.0,
-	Types.EXTREME: 24.0,
-	Types.DEVASTETING: 32.0,
-	Types.OVERWHELMING: 45.0
+	Types.EXTREME: 34.0,
+	Types.DEVASTETING: 52.0,
+	Types.OVERWHELMING: 75.0
 }
 
 const ENTITY_WEIGHTS : Dictionary[Types, float] = {

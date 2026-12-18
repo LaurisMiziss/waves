@@ -18,7 +18,7 @@ func start(push_dir: Vector2, base_px: float, weight: float) -> void:
 	if weight <= 0.0:
 		push_error("Knockback weight must be positive.")
 		return
-
+		
 	_offset = push_dir.normalized() * (base_px / sqrt(weight))
 	_time_left = DURATION
 

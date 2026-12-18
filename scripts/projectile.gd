@@ -119,7 +119,7 @@ func rotate_beam(delta) -> void:
 	if not shooter.is_in_group(&"Enemy") or not is_instance_valid(player):
 		return
 		
-	direction = global_position.direction_to(player.global_position)
+	direction = global_position.direction_to(player.get_node("Hurtbox/CollisionShape2D").global_position)
 	global_rotation = rotate_toward(
 		global_rotation,
 		direction.angle(), 
