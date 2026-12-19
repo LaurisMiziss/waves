@@ -248,15 +248,15 @@ region = Rect2(200, 0, 100, 100)
 atlas = ExtResource("9_xilnm")
 region = Rect2(300, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hyejq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sqdh"]
 atlas = ExtResource("9_xilnm")
 region = Rect2(400, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_v6etg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpe4p"]
 atlas = ExtResource("9_xilnm")
 region = Rect2(500, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c71we"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1d84"]
 atlas = ExtResource("9_xilnm")
 region = Rect2(600, 0, 100, 100)
 
@@ -276,13 +276,13 @@ animations = [{
 "texture": SubResource("AtlasTexture_yfv41")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hyejq")
+"texture": SubResource("AtlasTexture_1sqdh")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_v6etg")
+"texture": SubResource("AtlasTexture_hpe4p")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c71we")
+"texture": SubResource("AtlasTexture_c1d84")
 }],
 "loop": 0,
 "name": &"Idle",

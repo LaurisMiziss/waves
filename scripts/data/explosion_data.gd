@@ -2,6 +2,7 @@ class_name ExplosionData
 extends Resource
 
 @export var damage: float = 0.0
+@export var knockback_power: KnockBackData.Types = KnockBackData.Types.MODERATE
 
 @export_group("Collision")
 @export var default_hitbox: BoxData

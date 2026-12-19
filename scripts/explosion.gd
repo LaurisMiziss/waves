@@ -8,6 +8,7 @@ var entities_that_were_hit: Array[Node2D] = []
 var damage_active: bool = false
 var hitboxes: Array[BoxData] = []
 var damage: float = 0.0
+var knockback_power: float
 
 
 func _ready() -> void:
@@ -53,6 +54,7 @@ func setup(
 	global_position = explosion_position
 	hitboxes = explosion_data.hitboxes
 	damage = explosion_data.damage
+	knockback_power = KnockBackData.KNOCKBACK_POWERS[explosion_data.knockback_power]
 	
 	sprite.sprite_frames = explosion_data.sprite_frames
 	
@@ -95,7 +97,11 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 		
 	entities_that_were_hit.append(target)
-	target.take_damage(damage)
+	target.take_damage(
+		damage,
+		global_position.direction_to(target.get_node("Hurtbox/CollisionShape2D").global_position),
+		knockback_power
+	)
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:

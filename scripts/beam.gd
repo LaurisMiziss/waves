@@ -8,7 +8,7 @@ extends Area2D
 var config: BeamData
 var caster: Node2D
 var entities_that_were_hit: Array[Node2D] = []
-
+var knockback_power: float
 
 func _ready() -> void:
 	set_physics_process(false)
@@ -31,6 +31,7 @@ func setup(
 	config = beam_config
 	global_position = pos
 	caster = caster_scene
+	knockback_power = KnockBackData.KNOCKBACK_POWERS[config.knockback_power]
 	
 	if config.behaviour != config.BeamBehaviours.OFFSET:
 		sprite.hide()
@@ -107,7 +108,11 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 		
 	entities_that_were_hit.append(entity)
-	entity.take_damage(config.damage)
+	entity.take_damage(
+		config.damage,
+		global_position.direction_to(entity.get_node("Hurtbox/CollisionShape2D").global_position),
+		knockback_power
+	)
 
 
 func _finish_beam() -> void:

@@ -181,31 +181,31 @@ hitboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_ysqct"), SubReso
 hurtboxes = Array[ExtResource("2_dblim")]([SubResource("Resource_v11en"), SubResource("Resource_dil5d")])
 metadata/_custom_type_script = "uid://cjgfpws4j0h6v"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s1ycm"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xacq2"]
 atlas = ExtResource("9_migq7")
 region = Rect2(0, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rogs8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpe4p"]
 atlas = ExtResource("9_migq7")
 region = Rect2(100, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wjec0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1d84"]
 atlas = ExtResource("9_migq7")
 region = Rect2(200, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_i4rgx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q3rj"]
 atlas = ExtResource("9_migq7")
 region = Rect2(300, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2mchx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4psgw"]
 atlas = ExtResource("9_migq7")
 region = Rect2(400, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t3vcr"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3pyo"]
 atlas = ExtResource("9_migq7")
 region = Rect2(500, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qaulx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cq75n"]
 atlas = ExtResource("9_migq7")
 region = Rect2(600, 0, 100, 100)
 
@@ -213,25 +213,25 @@ region = Rect2(600, 0, 100, 100)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_s1ycm")
+"texture": SubResource("AtlasTexture_xacq2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rogs8")
+"texture": SubResource("AtlasTexture_hpe4p")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wjec0")
+"texture": SubResource("AtlasTexture_c1d84")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_i4rgx")
+"texture": SubResource("AtlasTexture_4q3rj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2mchx")
+"texture": SubResource("AtlasTexture_4psgw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t3vcr")
+"texture": SubResource("AtlasTexture_o3pyo")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qaulx")
+"texture": SubResource("AtlasTexture_cq75n")
 }],
 "loop": 0,
 "name": &"Idle",

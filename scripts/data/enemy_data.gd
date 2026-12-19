@@ -54,7 +54,6 @@ enum Weights { LIGHT, MEDIUM, HEAVY }
 
 @export_group("Upper Bar")
 @export var upper_bar_anchor_transform: TransformData
-@export var health_bar_position_x: float
 @export var damage_text_anchor_transform: TransformData
 @export var projectile_warning_data: WarningZoneData
 

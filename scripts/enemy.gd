@@ -150,6 +150,7 @@ func _ready() -> void:
 	
 	setup_upper_bar()
 	show_shadow()
+	health_bar.position.x = -109.0
 	
 	walls = get_tree().get_first_node_in_group(&"Walls")
 	player = get_tree().get_first_node_in_group(&"Player")
@@ -533,7 +534,7 @@ func reset_hurtbox() -> void:
 
 
 # SIGNALS
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:	
 	match anim_name:
 		&"Attack_1", &"Attack_2", &"Attack_3", &"Attack_4":
 			var should_retreat := retreat_requested
@@ -545,6 +546,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 			if state == States.HURT:
 				knockback.clear()
 				state = States.IDLE
+				current_move_speed = 0.0
 		&"Death":
 			if state == States.DEAD:
 				delete_corpse(3.0)
@@ -700,7 +702,10 @@ func on_shoot() -> void:
 		return
 		
 	var spawn_pos := sprite.global_position
-	var aim_pos := player.global_position + Vector2.UP * randf_range(0.0, 14.0)
+	var aim_pos: Vector2 = (
+		player.get_node("Hurtbox/CollisionShape2D").global_position 
+		+ Vector2.UP * randf_range(0.0, 14.0)
+	)
 	var shoot_direction := spawn_pos.direction_to(aim_pos)
 	
 	shoot.emit(
@@ -719,7 +724,7 @@ func request_retreat(distance: float, duration: float) -> void:
 
 
 func update_warning_zone_frame(index: int, attack: Attacks = Attacks.THIRD_ATT) -> void:
-	if state != States.ATTACK or attack != active_attack:
+	if state != States.ATTACK or attack == Attacks.NULL:
 		return
 		
 	match attack:
@@ -878,7 +883,6 @@ func setup_upper_bar() -> void:
 	Helpers.apply_transform(damage_text_anchor, data.damage_text_anchor_transform)
 	if data.projectile_warning_data:
 		Helpers.apply_danger_zone_config(wz_shot, data.projectile_warning_data)
-	health_bar.position.x = data.health_bar_position_x
 	update_visual_positions()
 	health_bar.setup(data.max_hp)
 
