@@ -13,6 +13,9 @@ enum Attacks { BASIC_ATT, FIRST_SP_ATT, SECOND_SP_ATT, ULT_ATT, NULL }
 @export_group("Attack set")
 @export var basic_attacks: Array[WeaponAttackData] = []
 
+@export_group("Visuals")
+@export var animation_library: AnimationLibrary
+
 @export var special_attacks: Dictionary[Attacks, WeaponAttackData] = {
 	Attacks.FIRST_SP_ATT: null,
 	Attacks.SECOND_SP_ATT: null,

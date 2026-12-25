@@ -564,6 +564,5 @@ shadow_sprite_frames = SubResource("SpriteFrames_gl5ke")
 avoidance_priority = 0.6
 preferred_slots = Array[int]([2, 4, 7, 9])
 upper_bar_anchor_transform = SubResource("Resource_1x4g4")
-health_bar_position_x = -109.0
 damage_text_anchor_transform = SubResource("Resource_2pwtc")
 weight = 2

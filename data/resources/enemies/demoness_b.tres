@@ -568,6 +568,5 @@ animation_library = ExtResource("1_k6dsp")
 shadow_sprite_frames = SubResource("SpriteFrames_62tag")
 preferred_slots = Array[int]([0, 1, 5, 6])
 upper_bar_anchor_transform = SubResource("Resource_s6r4u")
-health_bar_position_x = -109.0
 damage_text_anchor_transform = SubResource("Resource_mwr26")
 weight = 2

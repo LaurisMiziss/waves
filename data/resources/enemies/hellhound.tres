@@ -655,5 +655,4 @@ avoidance_radius = 14.0
 avoidance_priority = 0.6
 preferred_slots = Array[int]([0, 1, 5, 7])
 upper_bar_anchor_transform = SubResource("Resource_4ag8t")
-health_bar_position_x = -109.0
 damage_text_anchor_transform = SubResource("Resource_8ge6r")

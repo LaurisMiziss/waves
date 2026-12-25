@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cee1kqu8wc3gl"]
 
+[ext_resource type="AnimationLibrary" uid="uid://bc80j4pccp65e" path="res://data/libraries/gales_edge_swordsman_animations.res" id="1_3v0nl"]
 [ext_resource type="Script" uid="uid://utmx0mbxo21l" path="res://scripts/data/box_data.gd" id="1_7f5mm"]
 [ext_resource type="Script" uid="uid://ctshsaxpgxln4" path="res://scripts/data/weapon_data.gd" id="1_hlp1i"]
 [ext_resource type="Script" uid="uid://b54rq40iuw08a" path="res://scripts/data/weapon_attack_data.gd" id="1_igyix"]
@@ -824,6 +825,7 @@ id = 1
 display_name = "Gales's Edge"
 default_hurtbox = SubResource("Resource_qc8rs")
 basic_attacks = Array[ExtResource("1_igyix")]([SubResource("Resource_6stvo"), SubResource("Resource_3v0nl"), SubResource("Resource_tyo1v")])
+animation_library = ExtResource("1_3v0nl")
 special_attacks = Dictionary[int, ExtResource("1_igyix")]({
 1: SubResource("Resource_chxgp"),
 2: SubResource("Resource_khwu7"),

@@ -13,6 +13,8 @@ signal spawn_sphere(
 	sphere_config: SphereData
 )
 
+
+const WEAPON_LIBRARY_NAME: StringName = &"Weapon"
 const GALE_EDGE_ID: int = 1
 const DRAGON_TOOTH_ID: int = 2
 const MAX_MOVE_SPEED := 90.0
@@ -26,6 +28,7 @@ const BASIC_STATES: Array[StringName] = [
 enum Actions { NULL, DASH, ATTACK, HURT, HEALING, DEAD }
 
 @export var weapon_lib: WeaponLibrary
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var move_state_machine: AnimationNodeStateMachinePlayback = (
 	animation_tree.get("parameters/MoveStateMachine/playback")
@@ -68,8 +71,10 @@ var basic_queued := false
 
 var weight: float = KnockBackData.ENTITY_WEIGHTS[KnockBackData.Types.MODERATE]
 
+
 func _ready() -> void:
 	hitbox.monitoring = false
+	animation_tree.active = false
 	if weapon_lib != null:
 		active_weapon_data = weapon_lib.weapons.get(active_weapon_id) as WeaponData
 	if active_weapon_data == null:
@@ -77,7 +82,9 @@ func _ready() -> void:
 		set_physics_process(false)
 		queue_free()
 		return
-		
+	
+	try_take_weapon(2)
+	
 	var collision_polygon := $Hitbox/CollisionPolygon2D
 	collision_polygon.position = Vector2(-23, -23)
 	collision_polygon.scale = Vector2(10.5, 8.388)
@@ -131,6 +138,8 @@ func handle_action_input() -> void:
 func update_velocity(delta: float) -> void:
 	match action:
 		Actions.DASH:
+			# DASH SPEED SHOULD ALSO BE MULTIPLIED BY WWEAPON WEIGHT, 
+			# FOR EXAMPLE, LIGHT IS 1.0, HEAVY IS 0.6
 			velocity = last_move_direction * current_move_speed
 		Actions.ATTACK:
 			velocity = attack_direction * current_move_speed
@@ -256,18 +265,18 @@ func try_dash() -> void:
 	play_action_animation(&"Dash")
 
 
-func try_take_weapon(slot_id: int) -> void:
-	#scenario that first slot is gale edge and second is dragons tooth
-	#change should be queued for future, if now is unavailable
+func try_take_weapon(id: int) -> void:
 	if not can_make_action():
 		return
-	
-	if slot_id == 1:
-		active_weapon_id = 1
-	else:
-		active_weapon_id = 2
 		
+	active_weapon_id = id
 	active_weapon_data = weapon_lib.weapons[active_weapon_id]
+	
+	animation_tree.active = false
+	
+	update_weapon_animations()
+	
+	animation_tree.active = true
 
 
 func play_action_animation(animation_name: StringName) -> void:
@@ -462,4 +471,18 @@ func on_spawn_projectile() -> void:
 		aim_direction,
 		self,
 		sphere_data
+	)
+
+
+func update_weapon_animations() -> void:
+	if active_weapon_data.animation_library == null:
+		push_error("Missing weapon animation library.")
+		return
+		
+	if animation_player.has_animation_library(WEAPON_LIBRARY_NAME):
+		animation_player.remove_animation_library(WEAPON_LIBRARY_NAME)
+		
+	animation_player.add_animation_library(
+		WEAPON_LIBRARY_NAME,
+		active_weapon_data.animation_library
 	)

@@ -884,7 +884,6 @@ shadow_sprite_frames = SubResource("SpriteFrames_rta6n")
 avoidance_priority = 0.2
 preferred_slots = Array[int]([3, 8])
 upper_bar_anchor_transform = SubResource("Resource_cwl5r")
-health_bar_position_x = -109.0
 damage_text_anchor_transform = SubResource("Resource_rta6n")
 projectile_warning_data = SubResource("Resource_ofoea")
 weight = 0

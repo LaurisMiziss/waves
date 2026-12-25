@@ -9,16 +9,14 @@ extends Node2D
 @onready var projectiles_and_explosions: Node2D = $WorldObjects/ProjectilesAndExplosions
 
 func _ready() -> void:
-	#$WorldObjects/Enemies/Enemy.shoot.connect(instantiate_projectile)
-	#$WorldObjects/Enemies/Enemy.beam.connect(instantiate_beam)
-	#$WorldObjects/Enemies/Enemy2.shoot.connect(instantiate_projectile)
-	#$WorldObjects/Enemies/Enemy2.beam.connect(instantiate_beam)
-	#$WorldObjects/Enemies/Enemy3.shoot.connect(instantiate_projectile)
-	#$WorldObjects/Enemies/Enemy3.beam.connect(instantiate_beam)
-	$WorldObjects/Enemies/Enemy4.shoot.connect(instantiate_projectile)
-	$WorldObjects/Enemies/Enemy4.beam.connect(instantiate_beam)
-	$WorldObjects/Player.shoot.connect(instantiate_projectile)
-	$WorldObjects/Player.spawn_sphere.connect(instantiate_sphere)
+	var enemies: = $WorldObjects/Enemies.get_children()
+	for enemy in enemies:
+		enemy.shoot.connect(instantiate_projectile)
+		enemy.beam.connect(instantiate_beam)
+	var player: = $WorldObjects/Player
+	player.shoot.connect(instantiate_projectile)
+	player.spawn_sphere.connect(instantiate_sphere)
+
 
 func instantiate_projectile(
 		pos: Vector2,

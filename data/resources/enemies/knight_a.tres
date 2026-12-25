@@ -1003,6 +1003,5 @@ avoidance_radius = 16.0
 avoidance_neighbor_distance = 120.0
 preferred_slots = Array[int]([0, 1, 5, 6])
 upper_bar_anchor_transform = SubResource("Resource_g0wcc")
-health_bar_position_x = -109.0
 damage_text_anchor_transform = SubResource("Resource_tlhvv")
 weight = 6

@@ -598,7 +598,6 @@ avoidance_radius = 12.0
 avoidance_priority = 0.3
 preferred_slots = Array[int]([3, 8, 2, 4, 7, 9])
 upper_bar_anchor_transform = SubResource("Resource_bpr1d")
-health_bar_position_x = -109.0
 damage_text_anchor_transform = SubResource("Resource_ag7ro")
 projectile_warning_data = SubResource("Resource_otmr2")
 weight = 2
