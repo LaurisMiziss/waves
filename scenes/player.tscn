@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://plmed8bjw8he" path="res://graphics/entities/weapons/dragons_tooth/heroes/swordsman/run.png" id="11_ke2ow"]
 [ext_resource type="Texture2D" uid="uid://bu1ux6hfpl2u" path="res://graphics/entities/weapons/dragons_tooth/heroes/swordsman/second_sp_att.png" id="12_ujl30"]
 [ext_resource type="PackedScene" uid="uid://ca7g4i1qchjd6" path="res://scenes/CombatSlots.tscn" id="15_oprun"]
+[ext_resource type="AnimationLibrary" uid="uid://bm2rkkgcqfvx2" path="res://data/libraries/Weapon.res" id="21_a38lo"]
 
 [sub_resource type="Resource" id="Resource_3efhl"]
 script = ExtResource("2_jej6c")
@@ -5125,460 +5126,460 @@ animations = [{
 radius = 5.0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y4r1p"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_D_FP"
+animation = &"Weapon/Basic_Att_D_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jej6c"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_FP"
+animation = &"Weapon/Basic_Att_R_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f1ej7"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_FP"
+animation = &"Weapon/Basic_Att_L_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oprun"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_FP"
+animation = &"Weapon/Basic_Att_L_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a8ls1"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_FP"
+animation = &"Weapon/Basic_Att_L_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qfm1y"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_FP"
+animation = &"Weapon/Basic_Att_R_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fulsm"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_FP"
+animation = &"Weapon/Basic_Att_R_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d2wvv"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_D_FP"
+animation = &"Weapon/Basic_Att_D_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3v2ag"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_U_FP"
+animation = &"Weapon/Basic_Att_U_FP"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_4r5pv"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_y4r1p")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_Basic_Att_D_FP"
+blend_point_0/name = &"Basic_Att_D_FP 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_jej6c")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_Basic_Att_R_FP"
+blend_point_1/name = &"Basic_Att_R_FP"
 blend_point_2/node = SubResource("AnimationNodeAnimation_f1ej7")
 blend_point_2/pos = Vector2(-1, 0)
-blend_point_2/name = &"gales_edge_swordsman_animations_Basic_Att_L_FP"
+blend_point_2/name = &"Basic_Att_L_FP 2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_oprun")
 blend_point_3/pos = Vector2(-1, -1)
-blend_point_3/name = &"gales_edge_swordsman_animations_Basic_Att_L_FP 2"
+blend_point_3/name = &"Basic_Att_L_FP 3"
 blend_point_4/node = SubResource("AnimationNodeAnimation_a8ls1")
 blend_point_4/pos = Vector2(-1, 1)
-blend_point_4/name = &"gales_edge_swordsman_animations_Basic_Att_L_FP 3"
+blend_point_4/name = &"Basic_Att_L_FP"
 blend_point_5/node = SubResource("AnimationNodeAnimation_qfm1y")
 blend_point_5/pos = Vector2(1, 1)
-blend_point_5/name = &"gales_edge_swordsman_animations_Basic_Att_R_FP 2"
+blend_point_5/name = &"Basic_Att_R_FP 2"
 blend_point_6/node = SubResource("AnimationNodeAnimation_fulsm")
 blend_point_6/pos = Vector2(1, -1)
-blend_point_6/name = &"gales_edge_swordsman_animations_Basic_Att_R_FP 3"
+blend_point_6/name = &"Basic_Att_R_FP 3"
 blend_point_7/node = SubResource("AnimationNodeAnimation_d2wvv")
 blend_point_7/pos = Vector2(0, 1)
-blend_point_7/name = &"gales_edge_swordsman_animations_Basic_Att_D_FP 3"
+blend_point_7/name = &"Basic_Att_D_FP"
 blend_point_8/node = SubResource("AnimationNodeAnimation_3v2ag")
 blend_point_8/pos = Vector2(0, -1)
-blend_point_8/name = &"gales_edge_swordsman_animations_Basic_Att_U_FP"
+blend_point_8/name = &"Basic_Att_U_FP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_60mlk"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_D_SP"
+animation = &"Weapon/Basic_Att_D_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4ni07"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_SP"
+animation = &"Weapon/Basic_Att_R_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l71n6"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_SP"
+animation = &"Weapon/Basic_Att_L_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ke2ow"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_SP"
+animation = &"Weapon/Basic_Att_L_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ujl30"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_SP"
+animation = &"Weapon/Basic_Att_L_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_31cv2"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_SP"
+animation = &"Weapon/Basic_Att_R_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pf23h"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_SP"
+animation = &"Weapon/Basic_Att_R_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i4ail"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_D_SP"
+animation = &"Weapon/Basic_Att_D_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a38lo"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_U_SP"
+animation = &"Weapon/Basic_Att_U_SP"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_dt7fs"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_60mlk")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_Basic_Att_D_SP"
+blend_point_0/name = &"Basic_Att_D_SP 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_4ni07")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_Basic_Att_R_SP"
+blend_point_1/name = &"Basic_Att_R_SP"
 blend_point_2/node = SubResource("AnimationNodeAnimation_l71n6")
 blend_point_2/pos = Vector2(-1, 0)
-blend_point_2/name = &"gales_edge_swordsman_animations_Basic_Att_L_SP"
+blend_point_2/name = &"Basic_Att_L_SP"
 blend_point_3/node = SubResource("AnimationNodeAnimation_ke2ow")
 blend_point_3/pos = Vector2(-1, 1)
-blend_point_3/name = &"gales_edge_swordsman_animations_Basic_Att_L_SP 2"
+blend_point_3/name = &"Basic_Att_L_SP 2"
 blend_point_4/node = SubResource("AnimationNodeAnimation_ujl30")
 blend_point_4/pos = Vector2(-1, -1)
-blend_point_4/name = &"gales_edge_swordsman_animations_Basic_Att_L_SP 3"
+blend_point_4/name = &"Basic_Att_L_SP 3"
 blend_point_5/node = SubResource("AnimationNodeAnimation_31cv2")
 blend_point_5/pos = Vector2(1, 1)
-blend_point_5/name = &"gales_edge_swordsman_animations_Basic_Att_R_SP 2"
+blend_point_5/name = &"Basic_Att_R_SP 3"
 blend_point_6/node = SubResource("AnimationNodeAnimation_pf23h")
 blend_point_6/pos = Vector2(1, -1)
-blend_point_6/name = &"gales_edge_swordsman_animations_Basic_Att_R_SP 3"
+blend_point_6/name = &"Basic_Att_R_SP 2"
 blend_point_7/node = SubResource("AnimationNodeAnimation_i4ail")
 blend_point_7/pos = Vector2(0, 1)
-blend_point_7/name = &"gales_edge_swordsman_animations_Basic_Att_D_SP 3"
+blend_point_7/name = &"Basic_Att_D_SP"
 blend_point_8/node = SubResource("AnimationNodeAnimation_a38lo")
 blend_point_8/pos = Vector2(0, -1)
-blend_point_8/name = &"gales_edge_swordsman_animations_Basic_Att_U_SP"
+blend_point_8/name = &"Basic_Att_U_SP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wqfne"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_D_TP"
+animation = &"Weapon/Basic_Att_D_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_md1ol"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_TP"
+animation = &"Weapon/Basic_Att_R_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bj30b"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_TP"
+animation = &"Weapon/Basic_Att_R_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jc3p3"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_R_TP"
+animation = &"Weapon/Basic_Att_R_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hax0n"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_TP"
+animation = &"Weapon/Basic_Att_L_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t4otl"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_TP"
+animation = &"Weapon/Basic_Att_L_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wnwbv"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_D_TP"
+animation = &"Weapon/Basic_Att_D_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gl8cc"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_U_TP"
+animation = &"Weapon/Basic_Att_U_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_487ah"]
-animation = &"gales_edge_swordsman_animations/Basic_Att_L_TP"
+animation = &"Weapon/Basic_Att_L_TP"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_j2b1d"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_wqfne")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_Basic_Att_D_TP"
+blend_point_0/name = &"Basic_Att_D_TP 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_md1ol")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_Basic_Att_R_TP"
+blend_point_1/name = &"Basic_Att_R_TP"
 blend_point_2/node = SubResource("AnimationNodeAnimation_bj30b")
 blend_point_2/pos = Vector2(1, 1)
-blend_point_2/name = &"gales_edge_swordsman_animations_Basic_Att_R_TP 2"
+blend_point_2/name = &"Basic_Att_R_TP 2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_jc3p3")
 blend_point_3/pos = Vector2(1, -1)
-blend_point_3/name = &"gales_edge_swordsman_animations_Basic_Att_R_TP 3"
+blend_point_3/name = &"Basic_Att_R_TP 3"
 blend_point_4/node = SubResource("AnimationNodeAnimation_hax0n")
 blend_point_4/pos = Vector2(-1, 1)
-blend_point_4/name = &"gales_edge_swordsman_animations_Basic_Att_L_TP 2"
+blend_point_4/name = &"Basic_Att_L_TP 2"
 blend_point_5/node = SubResource("AnimationNodeAnimation_t4otl")
 blend_point_5/pos = Vector2(-1, -1)
-blend_point_5/name = &"gales_edge_swordsman_animations_Basic_Att_L_TP 3"
+blend_point_5/name = &"Basic_Att_L_TP 3"
 blend_point_6/node = SubResource("AnimationNodeAnimation_wnwbv")
 blend_point_6/pos = Vector2(0, 1)
-blend_point_6/name = &"gales_edge_swordsman_animations_Basic_Att_D_TP 3"
+blend_point_6/name = &"Basic_Att_D_TP"
 blend_point_7/node = SubResource("AnimationNodeAnimation_gl8cc")
 blend_point_7/pos = Vector2(0, -1)
-blend_point_7/name = &"gales_edge_swordsman_animations_Basic_Att_U_TP"
+blend_point_7/name = &"Basic_Att_U_TP"
 blend_point_8/node = SubResource("AnimationNodeAnimation_487ah")
 blend_point_8/pos = Vector2(-1, 0)
-blend_point_8/name = &"gales_edge_swordsman_animations_Basic_Att_L_TP"
+blend_point_8/name = &"Basic_Att_L_TP"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cs1tg"]
-animation = &"gales_edge_swordsman_animations/Dash_D"
+animation = &"Weapon/Dash_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fdfoy"]
-animation = &"gales_edge_swordsman_animations/Dash_R"
+animation = &"Weapon/Dash_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hhpqf"]
-animation = &"gales_edge_swordsman_animations/Dash_R"
+animation = &"Weapon/Dash_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g5jhy"]
-animation = &"gales_edge_swordsman_animations/Dash_L"
+animation = &"Weapon/Dash_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_holxr"]
-animation = &"gales_edge_swordsman_animations/Dash_L"
+animation = &"Weapon/Dash_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mx1m4"]
-animation = &"gales_edge_swordsman_animations/Dash_L"
+animation = &"Weapon/Dash_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4gjji"]
-animation = &"gales_edge_swordsman_animations/Dash_R"
+animation = &"Weapon/Dash_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2dvfe"]
-animation = &"gales_edge_swordsman_animations/Dash_D"
+animation = &"Weapon/Dash_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_giy8y"]
-animation = &"gales_edge_swordsman_animations/Dash_U"
+animation = &"Weapon/Dash_U"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_md1ol"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_cs1tg")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_Dash_D"
+blend_point_0/name = &"Dash_D 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_fdfoy")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_Dash_R 2"
+blend_point_1/name = &"Dash_R"
 blend_point_2/node = SubResource("AnimationNodeAnimation_hhpqf")
 blend_point_2/pos = Vector2(1, -1)
-blend_point_2/name = &"gales_edge_swordsman_animations_Dash_R 3"
+blend_point_2/name = &"Dash_R 2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_g5jhy")
 blend_point_3/pos = Vector2(-1, 0)
-blend_point_3/name = &"gales_edge_swordsman_animations_Dash_L 2"
+blend_point_3/name = &"Dash_L 2"
 blend_point_4/node = SubResource("AnimationNodeAnimation_holxr")
 blend_point_4/pos = Vector2(-1, -1)
-blend_point_4/name = &"gales_edge_swordsman_animations_Dash_L 3"
+blend_point_4/name = &"Dash_L 3"
 blend_point_5/node = SubResource("AnimationNodeAnimation_mx1m4")
 blend_point_5/pos = Vector2(-1, 1)
-blend_point_5/name = &"gales_edge_swordsman_animations_Dash_L"
+blend_point_5/name = &"Dash_L"
 blend_point_6/node = SubResource("AnimationNodeAnimation_4gjji")
 blend_point_6/pos = Vector2(1, 1)
-blend_point_6/name = &"gales_edge_swordsman_animations_Dash_R"
+blend_point_6/name = &"Dash_r"
 blend_point_7/node = SubResource("AnimationNodeAnimation_2dvfe")
 blend_point_7/pos = Vector2(0, 1)
-blend_point_7/name = &"gales_edge_swordsman_animations_Dash_D 3"
+blend_point_7/name = &"Dash_D"
 blend_point_8/node = SubResource("AnimationNodeAnimation_giy8y")
 blend_point_8/pos = Vector2(0, -1)
-blend_point_8/name = &"gales_edge_swordsman_animations_Dash_U"
+blend_point_8/name = &"Dash_U"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4r5pv"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_D"
+animation = &"Weapon/F_Sp_Att_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2a3c5"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_R"
+animation = &"Weapon/F_Sp_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_42b1b"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_L"
+animation = &"Weapon/F_Sp_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h7ic4"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_L"
+animation = &"Weapon/F_Sp_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_au7lq"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_L"
+animation = &"Weapon/F_Sp_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nubpm"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_R"
+animation = &"Weapon/F_Sp_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p21yu"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_R"
+animation = &"Weapon/F_Sp_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dt7fs"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_D"
+animation = &"Weapon/F_Sp_Att_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j2b1d"]
-animation = &"gales_edge_swordsman_animations/F_Sp_Att_U"
+animation = &"Weapon/F_Sp_Att_U"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_irpag"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_4r5pv")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_F_Sp_Att_D"
+blend_point_0/name = &"F_Sp_Att_D 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_2a3c5")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_F_Sp_Att_R"
+blend_point_1/name = &"F_Sp_Att_R 2"
 blend_point_2/node = SubResource("AnimationNodeAnimation_42b1b")
 blend_point_2/pos = Vector2(-1, 0)
-blend_point_2/name = &"gales_edge_swordsman_animations_F_Sp_Att_L"
+blend_point_2/name = &"F_Sp_Att_L 2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_h7ic4")
 blend_point_3/pos = Vector2(-1, 1)
-blend_point_3/name = &"gales_edge_swordsman_animations_F_Sp_Att_L 2"
+blend_point_3/name = &"F_Sp_Att_L"
 blend_point_4/node = SubResource("AnimationNodeAnimation_au7lq")
 blend_point_4/pos = Vector2(-1, -1)
-blend_point_4/name = &"gales_edge_swordsman_animations_F_Sp_Att_L 3"
+blend_point_4/name = &"F_Sp_Att_L 3"
 blend_point_5/node = SubResource("AnimationNodeAnimation_nubpm")
 blend_point_5/pos = Vector2(1, 1)
-blend_point_5/name = &"gales_edge_swordsman_animations_F_Sp_Att_R 2"
+blend_point_5/name = &"F_Sp_Att_R"
 blend_point_6/node = SubResource("AnimationNodeAnimation_p21yu")
 blend_point_6/pos = Vector2(1, -1)
-blend_point_6/name = &"gales_edge_swordsman_animations_F_Sp_Att_R 3"
+blend_point_6/name = &"F_Sp_Att_R 3"
 blend_point_7/node = SubResource("AnimationNodeAnimation_dt7fs")
 blend_point_7/pos = Vector2(0, 1)
-blend_point_7/name = &"gales_edge_swordsman_animations_F_Sp_Att_D 3"
+blend_point_7/name = &"F_Sp_Att_D"
 blend_point_8/node = SubResource("AnimationNodeAnimation_j2b1d")
 blend_point_8/pos = Vector2(0, -1)
-blend_point_8/name = &"gales_edge_swordsman_animations_F_Sp_Att_U"
+blend_point_8/name = &"F_Sp_Att_U"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u2ulf"]
-animation = &"gales_edge_swordsman_animations/Hurt_D"
+animation = &"Weapon/Hurt_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sc3ue"]
-animation = &"gales_edge_swordsman_animations/Hurt_R"
+animation = &"Weapon/Hurt_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lxlsd"]
-animation = &"gales_edge_swordsman_animations/Hurt_R"
+animation = &"Weapon/Hurt_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ha2mi"]
-animation = &"gales_edge_swordsman_animations/Hurt_R"
+animation = &"Weapon/Hurt_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_apa73"]
-animation = &"gales_edge_swordsman_animations/Hurt_L"
+animation = &"Weapon/Hurt_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_74r1k"]
-animation = &"gales_edge_swordsman_animations/Hurt_L"
+animation = &"Weapon/Hurt_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8svfe"]
-animation = &"gales_edge_swordsman_animations/Hurt_L"
+animation = &"Weapon/Hurt_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6e8lb"]
-animation = &"gales_edge_swordsman_animations/Hurt_D"
+animation = &"Weapon/Hurt_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2gdjj"]
-animation = &"gales_edge_swordsman_animations/Hurt_U"
+animation = &"Weapon/Hurt_U"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_smehm"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_u2ulf")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_Hurt_D"
+blend_point_0/name = &"Hurt_D 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_sc3ue")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_Hurt_R 2"
+blend_point_1/name = &"Hurt_R 2"
 blend_point_2/node = SubResource("AnimationNodeAnimation_lxlsd")
 blend_point_2/pos = Vector2(1, -1)
-blend_point_2/name = &"gales_edge_swordsman_animations_Hurt_R 3"
+blend_point_2/name = &"Hurt_R 3"
 blend_point_3/node = SubResource("AnimationNodeAnimation_ha2mi")
 blend_point_3/pos = Vector2(1, 1)
-blend_point_3/name = &"gales_edge_swordsman_animations_Hurt_R"
+blend_point_3/name = &"Hurt_R"
 blend_point_4/node = SubResource("AnimationNodeAnimation_apa73")
 blend_point_4/pos = Vector2(-1, 0)
-blend_point_4/name = &"gales_edge_swordsman_animations_Hurt_L"
+blend_point_4/name = &"Hurt_L 2"
 blend_point_5/node = SubResource("AnimationNodeAnimation_74r1k")
 blend_point_5/pos = Vector2(-1, -1)
-blend_point_5/name = &"gales_edge_swordsman_animations_Hurt_L 2"
+blend_point_5/name = &"Hurt_L 3"
 blend_point_6/node = SubResource("AnimationNodeAnimation_8svfe")
 blend_point_6/pos = Vector2(-1, 1)
-blend_point_6/name = &"gales_edge_swordsman_animations_Hurt_L 3"
+blend_point_6/name = &"Hurt_L"
 blend_point_7/node = SubResource("AnimationNodeAnimation_6e8lb")
 blend_point_7/pos = Vector2(0, 1)
-blend_point_7/name = &"gales_edge_swordsman_animations_Hurt_D 3"
+blend_point_7/name = &"Hurt_D"
 blend_point_8/node = SubResource("AnimationNodeAnimation_2gdjj")
 blend_point_8/pos = Vector2(0, -1)
-blend_point_8/name = &"gales_edge_swordsman_animations_Hurt_U"
+blend_point_8/name = &"Hurt_U"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_irpag"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_D"
+animation = &"Weapon/S_Sp_Att_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vx63k"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_R"
+animation = &"Weapon/S_Sp_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lw0jh"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_L"
+animation = &"Weapon/S_Sp_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ry8ed"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_L"
+animation = &"Weapon/S_Sp_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_au8ao"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_L"
+animation = &"Weapon/S_Sp_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w5j5w"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_R"
+animation = &"Weapon/S_Sp_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cbf1i"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_R"
+animation = &"Weapon/S_Sp_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bpsgo"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_D"
+animation = &"Weapon/S_Sp_Att_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jx8is"]
-animation = &"gales_edge_swordsman_animations/S_Sp_Att_U"
+animation = &"Weapon/S_Sp_Att_U"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_4vfid"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_irpag")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_S_Sp_Att_D"
+blend_point_0/name = &"S_Sp_Att_D 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_vx63k")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_S_Sp_Att_R"
+blend_point_1/name = &"S_Sp_Att_R 2"
 blend_point_2/node = SubResource("AnimationNodeAnimation_lw0jh")
 blend_point_2/pos = Vector2(-1, 0)
-blend_point_2/name = &"gales_edge_swordsman_animations_S_Sp_Att_L"
+blend_point_2/name = &"S_Sp_Att_L"
 blend_point_3/node = SubResource("AnimationNodeAnimation_ry8ed")
 blend_point_3/pos = Vector2(-1, 1)
-blend_point_3/name = &"gales_edge_swordsman_animations_S_Sp_Att_L 2"
+blend_point_3/name = &"S_Sp_Att_L 2"
 blend_point_4/node = SubResource("AnimationNodeAnimation_au8ao")
 blend_point_4/pos = Vector2(-1, -1)
-blend_point_4/name = &"gales_edge_swordsman_animations_S_Sp_Att_L 3"
+blend_point_4/name = &"S_Sp_Att_L 3"
 blend_point_5/node = SubResource("AnimationNodeAnimation_w5j5w")
 blend_point_5/pos = Vector2(1, -1)
-blend_point_5/name = &"gales_edge_swordsman_animations_S_Sp_Att_R 2"
+blend_point_5/name = &"S_Sp_Att_R 3"
 blend_point_6/node = SubResource("AnimationNodeAnimation_cbf1i")
 blend_point_6/pos = Vector2(1, 1)
-blend_point_6/name = &"gales_edge_swordsman_animations_S_Sp_Att_R 3"
+blend_point_6/name = &"S_Sp_Att_R"
 blend_point_7/node = SubResource("AnimationNodeAnimation_bpsgo")
 blend_point_7/pos = Vector2(0, 1)
-blend_point_7/name = &"gales_edge_swordsman_animations_S_Sp_Att_D 3"
+blend_point_7/name = &"S_Sp_Att_D"
 blend_point_8/node = SubResource("AnimationNodeAnimation_jx8is")
 blend_point_8/pos = Vector2(0, -1)
-blend_point_8/name = &"gales_edge_swordsman_animations_S_Sp_Att_U"
+blend_point_8/name = &"S_Sp_Att_U"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4vfid"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_D"
+animation = &"Weapon/Ult_Att_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gvmy4"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_R"
+animation = &"Weapon/Ult_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fcu33"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_L"
+animation = &"Weapon/Ult_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qmsq4"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_L"
+animation = &"Weapon/Ult_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5vs2b"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_L"
+animation = &"Weapon/Ult_Att_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a7i4v"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_R"
+animation = &"Weapon/Ult_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b5l0c"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_R"
+animation = &"Weapon/Ult_Att_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ljgr3"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_D"
+animation = &"Weapon/Ult_Att_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fr8ja"]
-animation = &"gales_edge_swordsman_animations/Ult_Att_U"
+animation = &"Weapon/Ult_Att_U"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_2a33p"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_4vfid")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_Ult_Att_D"
+blend_point_0/name = &"Ult_Att_D 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_gvmy4")
 blend_point_1/pos = Vector2(1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_Ult_Att_R"
+blend_point_1/name = &"Ult_Att_R 2"
 blend_point_2/node = SubResource("AnimationNodeAnimation_fcu33")
 blend_point_2/pos = Vector2(-1, 0)
-blend_point_2/name = &"gales_edge_swordsman_animations_Ult_Att_L"
+blend_point_2/name = &"Ult_Att_L 2"
 blend_point_3/node = SubResource("AnimationNodeAnimation_qmsq4")
 blend_point_3/pos = Vector2(-1, 1)
-blend_point_3/name = &"gales_edge_swordsman_animations_Ult_Att_L 2"
+blend_point_3/name = &"Ult_Att_L"
 blend_point_4/node = SubResource("AnimationNodeAnimation_5vs2b")
 blend_point_4/pos = Vector2(-1, -1)
-blend_point_4/name = &"gales_edge_swordsman_animations_Ult_Att_L 3"
+blend_point_4/name = &"Ult_Att_L 3"
 blend_point_5/node = SubResource("AnimationNodeAnimation_a7i4v")
 blend_point_5/pos = Vector2(1, 1)
-blend_point_5/name = &"gales_edge_swordsman_animations_Ult_Att_R 2"
+blend_point_5/name = &"Ult_Att_R"
 blend_point_6/node = SubResource("AnimationNodeAnimation_b5l0c")
 blend_point_6/pos = Vector2(1, -1)
-blend_point_6/name = &"gales_edge_swordsman_animations_Ult_Att_R 3"
+blend_point_6/name = &"Ult_Att_R 3"
 blend_point_7/node = SubResource("AnimationNodeAnimation_ljgr3")
 blend_point_7/pos = Vector2(0, 1)
-blend_point_7/name = &"gales_edge_swordsman_animations_Ult_Att_D 3"
+blend_point_7/name = &"Ult_Att_D"
 blend_point_8/node = SubResource("AnimationNodeAnimation_fr8ja")
 blend_point_8/pos = Vector2(0, -1)
-blend_point_8/name = &"gales_edge_swordsman_animations_Ult_Att_U"
+blend_point_8/name = &"Ult_Att_U"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hax0n"]
 
@@ -5644,9 +5645,9 @@ advance_mode = 2
 states/Basic_Att_FP/node = SubResource("AnimationNodeBlendSpace2D_4r5pv")
 states/Basic_Att_FP/position = Vector2(760.60706, 167.97781)
 states/Basic_Att_SP/node = SubResource("AnimationNodeBlendSpace2D_dt7fs")
-states/Basic_Att_SP/position = Vector2(809.40704, 289.76694)
+states/Basic_Att_SP/position = Vector2(760.4471, 315.23337)
 states/Basic_Att_TP/node = SubResource("AnimationNodeBlendSpace2D_j2b1d")
-states/Basic_Att_TP/position = Vector2(864.2231, 412.28677)
+states/Basic_Att_TP/position = Vector2(709.1702, 433.0868)
 states/Dash/node = SubResource("AnimationNodeBlendSpace2D_md1ol")
 states/Dash/position = Vector2(275.79205, 298.80002)
 states/End/position = Vector2(551.5201, 0.7743988)
@@ -5660,7 +5661,7 @@ states/Start/position = Vector2(-133.59999, 134.98752)
 states/Ult_Att/node = SubResource("AnimationNodeBlendSpace2D_2a33p")
 states/Ult_Att/position = Vector2(836.60706, -142.94514)
 transitions = ["Start", "Dash", SubResource("AnimationNodeStateMachineTransition_hax0n"), "Dash", "End", SubResource("AnimationNodeStateMachineTransition_tuyoq"), "Dash", "Hurt", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "Hurt", "Dash", SubResource("AnimationNodeStateMachineTransition_ujl30"), "Hurt", "End", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "Start", "Hurt", SubResource("AnimationNodeStateMachineTransition_md1ol"), "Basic_Att_FP", "Basic_Att_SP", SubResource("AnimationNodeStateMachineTransition_2a3c5"), "Basic_Att_SP", "Basic_Att_TP", SubResource("AnimationNodeStateMachineTransition_42b1b"), "Basic_Att_FP", "End", SubResource("AnimationNodeStateMachineTransition_h7ic4"), "Basic_Att_SP", "End", SubResource("AnimationNodeStateMachineTransition_au7lq"), "Basic_Att_TP", "End", SubResource("AnimationNodeStateMachineTransition_nubpm"), "S_Sp_Att", "End", SubResource("AnimationNodeStateMachineTransition_y4r1p"), "F_Sp_Att", "End", SubResource("AnimationNodeStateMachineTransition_d2wvv"), "Ult_Att", "End", SubResource("AnimationNodeStateMachineTransition_3v2ag"), "Basic_Att_FP", "F_Sp_Att", SubResource("AnimationNodeStateMachineTransition_jej6c"), "F_Sp_Att", "Basic_Att_FP", SubResource("AnimationNodeStateMachineTransition_f1ej7"), "S_Sp_Att", "F_Sp_Att", SubResource("AnimationNodeStateMachineTransition_oprun"), "F_Sp_Att", "S_Sp_Att", SubResource("AnimationNodeStateMachineTransition_qfm1y"), "Ult_Att", "S_Sp_Att", SubResource("AnimationNodeStateMachineTransition_fulsm"), "S_Sp_Att", "Ult_Att", SubResource("AnimationNodeStateMachineTransition_4r5pv"), "Hurt", "Ult_Att", SubResource("AnimationNodeStateMachineTransition_60mlk"), "Ult_Att", "Hurt", SubResource("AnimationNodeStateMachineTransition_i4ail")]
-graph_offset = Vector2(254.80707, 28.854858)
+graph_offset = Vector2(-18.192932, 9.854858)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_51ujp"]
 animation = &"Weapon/Idle_D"
@@ -5720,61 +5721,61 @@ blend_point_8/pos = Vector2(0, -1)
 blend_point_8/name = &"Idle_U"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qsb7e"]
-animation = &"gales_edge_swordsman_animations/Run_D"
+animation = &"Weapon/Run_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mwp2n"]
-animation = &"gales_edge_swordsman_animations/Run_L"
+animation = &"Weapon/Run_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0yhus"]
-animation = &"gales_edge_swordsman_animations/Run_L"
+animation = &"Weapon/Run_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jlll7"]
-animation = &"gales_edge_swordsman_animations/Run_R"
+animation = &"Weapon/Run_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qk6i7"]
-animation = &"gales_edge_swordsman_animations/Run_R"
+animation = &"Weapon/Run_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6c3st"]
-animation = &"gales_edge_swordsman_animations/Run_R"
+animation = &"Weapon/Run_R"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1da1t"]
-animation = &"gales_edge_swordsman_animations/Run_L"
+animation = &"Weapon/Run_L"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vau08"]
-animation = &"gales_edge_swordsman_animations/Run_D"
+animation = &"Weapon/Run_D"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qjsmb"]
-animation = &"gales_edge_swordsman_animations/Run_U"
+animation = &"Weapon/Run_U"
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_p21yu"]
 blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_qsb7e")
 blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"gales_edge_swordsman_animations_Run_D"
+blend_point_0/name = &"Run_D 2"
 blend_point_1/node = SubResource("AnimationNodeAnimation_mwp2n")
 blend_point_1/pos = Vector2(-1, 0)
-blend_point_1/name = &"gales_edge_swordsman_animations_Run_L 2"
+blend_point_1/name = &"Run_L 2"
 blend_point_2/node = SubResource("AnimationNodeAnimation_0yhus")
 blend_point_2/pos = Vector2(-1, -1)
-blend_point_2/name = &"gales_edge_swordsman_animations_Run_L 3"
+blend_point_2/name = &"Run_L 3"
 blend_point_3/node = SubResource("AnimationNodeAnimation_jlll7")
 blend_point_3/pos = Vector2(1, 0)
-blend_point_3/name = &"gales_edge_swordsman_animations_Run_R"
+blend_point_3/name = &"Run_R 2"
 blend_point_4/node = SubResource("AnimationNodeAnimation_qk6i7")
 blend_point_4/pos = Vector2(1, 1)
-blend_point_4/name = &"gales_edge_swordsman_animations_Run_R 2"
+blend_point_4/name = &"Run_R"
 blend_point_5/node = SubResource("AnimationNodeAnimation_6c3st")
 blend_point_5/pos = Vector2(1, -1)
-blend_point_5/name = &"gales_edge_swordsman_animations_Run_R 3"
+blend_point_5/name = &"Run_R 3"
 blend_point_6/node = SubResource("AnimationNodeAnimation_1da1t")
 blend_point_6/pos = Vector2(-1, 1)
-blend_point_6/name = &"gales_edge_swordsman_animations_Run_L"
+blend_point_6/name = &"Run_L"
 blend_point_7/node = SubResource("AnimationNodeAnimation_vau08")
 blend_point_7/pos = Vector2(0, 1)
-blend_point_7/name = &"gales_edge_swordsman_animations_Run_D 3"
+blend_point_7/name = &"Run_D"
 blend_point_8/node = SubResource("AnimationNodeAnimation_qjsmb")
 blend_point_8/pos = Vector2(0, -1)
-blend_point_8/name = &"gales_edge_swordsman_animations_Run_U"
+blend_point_8/name = &"Run_U"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_a8ls1"]
 advance_mode = 2
@@ -5787,7 +5788,7 @@ advance_mode = 2
 states/Idle/node = SubResource("AnimationNodeBlendSpace2D_f1ej7")
 states/Idle/position = Vector2(483.80365, 4.5999985)
 states/Run/node = SubResource("AnimationNodeBlendSpace2D_p21yu")
-states/Run/position = Vector2(483.9368, 157.40001)
+states/Run/position = Vector2(483.47192, 159.00002)
 states/Start/position = Vector2(199.2, 99.04)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_a8ls1"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_irpag"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_bpsgo")]
 graph_offset = Vector2(116, -47)
@@ -5795,7 +5796,6 @@ graph_offset = Vector2(116, -47)
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_fjrip"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ur7pv"]
-graph_offset = Vector2(-713.46533, -18.869019)
 nodes/output/position = Vector2(304, 208)
 nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_tuyoq")
 nodes/MoveStateMachine/position = Vector2(-432, 32)
@@ -5819,7 +5819,7 @@ weapon_lib = SubResource("Resource_3efhl")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1905267660]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_knchs")
-animation = &"Basic_Att_D"
+animation = &"Idle_D"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=990170732]
 visible = false
@@ -5827,6 +5827,7 @@ position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_d2wvv")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=580811420]
+libraries/Weapon = ExtResource("21_a38lo")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=103875424]
 tree_root = SubResource("AnimationNodeBlendTree_ur7pv")
@@ -5850,15 +5851,14 @@ offset = Vector2(0, -11)
 zoom = Vector2(5.2, 5.2)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=430016061]
-visible = false
 position = Vector2(0, -11)
 collision_layer = 0
 collision_mask = 64
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox" unique_id=1132971892]
-position = Vector2(-23, -23)
+position = Vector2(-21, -22)
 scale = Vector2(10.5, 8.388)
-polygon = PackedVector2Array(-0.09523821, 5.126371, 1.4285712, 4.0534096, 1.6190474, 1.0729613, 0.09523797, 1.6690509, -0.38095236, 2.6227944)
+polygon = PackedVector2Array(2.2857141, 1.3113971, 3.142857, 1.3113971, 3.142857, -0.23843575, 2.2857141, -0.23843575)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1964732225]
 visible = false
